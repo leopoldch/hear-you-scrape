@@ -112,6 +112,10 @@ The model mostly follows the vibration level and the speed of the gesture. This 
 | `synthetic.ipynb` | synthetic scrapes as training data |
 | `friction.ipynb` | predicting friction instead of a family |
 | `velocity_consistency.ipynb` | the proposal's experiment: BEATs fine-tuned with and without a penalty for answering differently at two speeds |
+| `freesound.ipynb` | Freesound scrapes (labeled by their tags) as a new setup and as training data |
+| `shared_beats.ipynb` | BEATs fully fine-tuned on every source + Freesound, tested on our phones |
+| `shared_clap.ipynb` | CLAP fully fine-tuned on the same mix, tested on our phones |
+| `clap_descriptions.ipynb` | CLAP trained with the words of the Freesound descriptions, tested on our phones |
 
 Heavy steps save their output in `cache/`, so a notebook is fast the second time.
 Tables and figures go to `results/`.
