@@ -293,8 +293,91 @@ def train(method, target, seed, steps=None, batch=24, rate=2e-5):
     return history
 
 
+
+
+def run_l6():
+    # L6: test D unchanged (CLAP trained to match each Freesound sound with its own words, no family label).
+    # D's training never sees a target other than Freesound, so it is trained once per seed; the checkpoint is chosen
+    # per target on held-out surfaces of that target's training sources (Freesound excluded, as in
+    # clap_descriptions.ipynb, because D trains on those sounds). Freesound as the target: D has no data left, the
+    # row is L0 (written as such).
+    folder = OUT / "L6"
+    folder.mkdir(parents=True, exist_ok=True)
+    words_part = described_data("not Freesound")
+    not_freesound = domain != "Freesound"
+    rng0 = np.random.default_rng(0)
+    free_recs = rng0.choice(np.unique(recording[domain == "Freesound"]), 300, replace=False)
+    reference_mask = not_freesound | np.isin(recording, free_recs)
+    for seed in SEEDS:
+        if all((folder / f"{t}_{seed}.csv").exists() for t in TARGETS_RUN):
+            continue
+        model.load_state_dict(original)
+        trained = list(model.audio_model.parameters()) + list(model.audio_projection.parameters())
+        for p in model.parameters():
+            p.requires_grad_(False)
+        for p in trained:
+            p.requires_grad_(True)
+        torch.manual_seed(seed)
+        rng = np.random.default_rng(seed)
+        optimizer = torch.optim.AdamW(trained, lr=1e-5, weight_decay=0.01)
+        schedule = torch.optim.lr_scheduler.OneCycleLR(optimizer, max_lr=1e-5, total_steps=STEPS, pct_start=0.1)
+        scaler = torch.amp.GradScaler("cuda")
+        scale = float(model.logit_scale_a.exp())
+        stored = {}
+        for step in range(1, STEPS + 1):
+            model.train()
+            sounds = rng.choice(words_part["has"], 16, replace=False)
+            rows = words_part["first"][sounds] + rng.integers(0, words_part["count"][sounds])
+            x = augment(torch.tensor(words_part["windows"][rows].astype(np.float32), device=device), rng)
+            logits = scale * sound_vectors(x) @ words_part["texts"][sounds].T
+            same = torch.arange(16, device=device)
+            loss = (torch.nn.functional.cross_entropy(logits, same) + torch.nn.functional.cross_entropy(logits.T, same)) / 2
+            optimizer.zero_grad()
+            scaler.scale(loss).backward()
+            scaler.step(optimizer)
+            scaler.update()
+            schedule.step()
+            if step in CHECKS:
+                model.eval()
+                stored[step] = recording_vectors(reference_mask)
+                print("L6", seed, step, flush=True)
+        for target in TARGETS_RUN:
+            done = folder / f"{target}_{seed}.csv"
+            if done.exists():
+                continue
+            if target == "Freesound":
+                pd.read_csv(OUT / "L0" / "Freesound_0.csv").assign(method="L6", seed=seed, note="L0: D not applicable").to_csv(done, index=False)
+                continue
+            is_training, is_validation, is_target = split_for(target)
+            val_recs = np.unique(recording[is_validation & not_freesound])
+            history = []
+            for step, vecs in stored.items():
+                part_all = vecs.loc[val_recs]
+                scores = []
+                for d in np.unique(domain_of(part_all.index)):
+                    part = part_all[domain_of(part_all.index) == d]
+                    a = read(part, part.to_numpy().mean(0))
+                    scores.append(balanced_accuracy_score(a.family, a.answer))
+                history.append({"method": "L6", "target": target, "seed": seed, "step": step, "validation": float(np.mean(scores))})
+            best = max(history, key=lambda h: h["validation"])["step"]
+            vecs = stored[best]
+            target_vectors = vecs.loc[np.unique(recording[is_target])]
+            trans = read(target_vectors, target_vectors.to_numpy().mean(0))
+            train_recs = np.unique(recording[is_training & reference_mask])
+            center, cos_center = inductive_reference(vecs.loc[train_recs])
+            ind = read(target_vectors, center, cos_center)
+            answers = trans.assign(answer_inductive=ind.answer.to_numpy())
+            target_vectors.to_csv(folder / f"{target}_{seed}_vectors.csv.gz")
+            pd.DataFrame(history).to_csv(folder / f"{target}_{seed}_history.csv", index=False)
+            answers.assign(method="L6", target=target, seed=seed).to_csv(done, index=False)
+            print("done L6", target, seed, round(balanced_accuracy_score(answers.family, answers.answer), 3),
+                  round(balanced_accuracy_score(answers.family, answers.answer_inductive), 3), flush=True)
+
+
 # ---------------------------------------------------------------- main
 def run(method):
+    if method == "L6":
+        return run_l6()
     folder = OUT / method
     folder.mkdir(parents=True, exist_ok=True)
     seeds = [0] if method == "L0" else SEEDS
