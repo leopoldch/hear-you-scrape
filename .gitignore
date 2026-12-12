@@ -29,3 +29,4 @@ __pycache__/
 
 # Logs of long runs
 /logs/
+results/lodo_smoke/
