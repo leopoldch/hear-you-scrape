@@ -1,0 +1,238 @@
+recording,dataset,surface,family,answer,seed
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,0
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,textile,0
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,textile,0
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,metal,0
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,wood,0
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,wood,0
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,metal,0
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,0
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,0
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,0
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,0
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,0
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,0
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,0
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,textile,0
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,metal,0
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,0
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,0
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,metal,0
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,0
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,metal,0
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,0
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,wood,0
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,wood,0
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,metal,0
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,textile,0
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,textile,0
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,polymer,0
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,textile,0
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,textile,0
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,metal,0
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,wood,0
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,0
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,metal,0
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,wood,0
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,wood,0
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,textile,0
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,0
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,metal,0
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,metal,0
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,metal,0
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,textile,0
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,0
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,textile,0
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,polymer,0
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,textile,0
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,textile,0
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,textile,0
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,textile,0
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,textile,0
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,textile,0
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,wood,0
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,0
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,polymer,0
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,textile,0
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,0
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,0
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,0
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,0
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,0
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,0
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,0
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,0
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,0
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,0
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,1
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,wood,1
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,textile,1
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,metal,1
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,wood,1
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,wood,1
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,polymer,1
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,1
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,1
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,1
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,1
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,1
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,1
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,1
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,textile,1
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,metal,1
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,1
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,1
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,metal,1
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,1
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,metal,1
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,1
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,polymer,1
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,wood,1
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,wood,1
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,textile,1
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,textile,1
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,polymer,1
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,textile,1
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,polymer,1
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,metal,1
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,wood,1
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,1
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,metal,1
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,wood,1
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,wood,1
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,textile,1
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,1
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,metal,1
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,metal,1
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,metal,1
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,textile,1
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,1
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,textile,1
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,polymer,1
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,textile,1
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,textile,1
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,textile,1
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,textile,1
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,textile,1
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,textile,1
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,wood,1
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,1
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,polymer,1
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,textile,1
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,1
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,1
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,1
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,1
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,1
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,1
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,1
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,1
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,1
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,1
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,1
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,1
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,1
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,1
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,textile,1
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,1
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,1
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,1
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,textile,1
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,1
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,textile,1
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,textile,1
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,1
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,textile,1
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,2
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,metal,2
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,textile,2
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,metal,2
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,wood,2
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,wood,2
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,metal,2
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,2
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,2
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,2
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,2
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,2
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,2
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,2
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,textile,2
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,metal,2
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,2
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,2
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,metal,2
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,2
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,metal,2
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,2
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,polymer,2
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,wood,2
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,metal,2
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,metal,2
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,textile,2
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,polymer,2
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,textile,2
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,metal,2
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,metal,2
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,wood,2
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,2
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,metal,2
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,wood,2
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,metal,2
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,textile,2
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,2
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,metal,2
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,metal,2
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,metal,2
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,textile,2
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,2
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,textile,2
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,polymer,2
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,textile,2
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,textile,2
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,textile,2
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,textile,2
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,textile,2
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,textile,2
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,wood,2
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,2
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,2
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,textile,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,2
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,2
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,2
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,2
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,2
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,textile,2
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,2
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,textile,2
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,2
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,textile,2
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,textile,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,textile,2

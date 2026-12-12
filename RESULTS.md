@@ -159,10 +159,28 @@ Cluster only, five folds of surfaces. 95 % intervals from drawing the surfaces a
 | Same, test at a speed never seen in training (60 mm/s) | 0.68 [0.62-0.74] / 0.68 [0.62-0.74] | no | no |
 | Per family (fine-tuned, new surfaces) | F1: wood 0.96, textile 0.92, metal 0.65, polymer 0.50 | - | no |
 
+## 9. Freesound and big models on every source (`freesound.ipynb`, `shared_beats.ipynb`, `shared_clap.ipynb`, `clap_descriptions.ipynb`)
+
+Plans and pass marks in [freesound/plan.md](freesound/plan.md). Freesound = 4413 scrapes labeled by their tags or
+text (about half of 40 checked by hand are scrapes of the right family). Training mix = the six public datasets with
+sound + Freesound. Test = our 79 phone recordings (pilot 26, colleague 28, F 25), never used for a choice.
+
+| Question | Result | Worked? | Rule first? |
+|---|---|---|---|
+| Test 1: Freesound as a new setup, CLAP + text, no label | **0.61 [0.59-0.63]**, mark 0.50. Probe on our six datasets 0.48, fine-tuned CLAP 0.52 | yes | yes |
+| Test 2: Freesound added to the training of a probe, tested on each of our six datasets | 0.31 to 0.35 (+0.04, mark +0.05), positive for 5 of 6. Freesound alone 0.37 | no | yes |
+| Test E: cleaner Freesound labels from the similarity search (1176 sounds) instead of the tags | -0.02 against the tag set, mark +0.03 | no | yes |
+| A: BEATs fully fine-tuned on everything (contrastive + source adversary), our phones | 0.45 [0.33-0.55]; plain 0.45; frozen BEATs 0.40. Mark 0.55 and frozen + 0.05 | no | yes |
+| B: same + 2 labeled recordings per family of each phone | 0.81 against frozen BEATs 0.76 (+0.05). Pilot 0.99, colleague 0.82, F 0.62 | yes | yes |
+| C: CLAP fully fine-tuned on everything, read with text, our phones | 0.56 [0.45-0.65] against 0.39 without Freesound. But CLAP with no training gives 0.58 | yes | yes |
+| D: CLAP trained with the words of 9083 Freesound descriptions, no family label, our phones | **0.62 [0.50-0.70]** against 0.58 before (+0.04, mark +0.05). Best score with no label of the phones | no | yes |
+
 ## In short
 
 - The penalty of our proposal (same answer at two speeds) changes nothing, and an unseen speed costs only 0.07.
 - No label of the new setup: nothing works reliably. Training on other setups makes CLAP worse (0.43 to 0.31).
 - Two labeled surfaces per family of the new setup: 0.64 on a locked test. Other setups do not help.
+- Thousands of Freesound scrapes in the training stop fine-tuning from making CLAP worse (0.39 to 0.56 on our
+  phones), but nothing clearly beats CLAP with text and no training (0.58). The best, 0.62, uses only the words.
 - What transfers depends on the kind of contact. Friction crosses from steel tip to finger, but not to the machine
   and not with sound.

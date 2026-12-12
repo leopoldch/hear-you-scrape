@@ -1,0 +1,475 @@
+recording,dataset,surface,family,answer,chance wood,chance metal,chance textile,chance polymer,version,seed
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,0.25847384,0.13465148,0.52145606,0.0854186,plain,0
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,wood,0.28944373,0.27671036,0.27056962,0.1632763,plain,0
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,textile,0.23626457,0.28071764,0.41036865,0.07264913,plain,0
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,polymer,0.21946447,0.13224004,0.3098934,0.33840206,plain,0
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,wood,0.4325105,0.11482514,0.26376542,0.18889892,plain,0
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,wood,0.6024271,0.1295566,0.14773004,0.12028623,plain,0
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,polymer,0.3699828,0.052691933,0.1775239,0.39980134,plain,0
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,0.116854094,0.100957915,0.6569483,0.12523966,plain,0
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,0.07223007,0.11726528,0.7132409,0.09726372,plain,0
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,0.087987386,0.18851584,0.47744316,0.24605364,plain,0
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,0.22446878,0.043583512,0.65069944,0.08124821,plain,0
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,0.184951,0.117746495,0.537338,0.15996447,plain,0
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,0.12784837,0.06757118,0.64449704,0.16008337,plain,0
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,0.16791986,0.15094374,0.5086179,0.1725185,plain,0
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,textile,0.36122826,0.16040125,0.40784395,0.07052654,plain,0
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,textile,0.12745665,0.35708672,0.3913246,0.12413202,plain,0
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,0.24371746,0.3593346,0.27960682,0.11734112,plain,0
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,0.24990425,0.52545595,0.18894456,0.03569524,plain,0
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,wood,0.8342403,0.07122027,0.06435128,0.030188175,plain,0
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,0.3151704,0.37066337,0.17331944,0.14084673,plain,0
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,metal,0.12303746,0.48309076,0.262562,0.13130975,plain,0
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,0.13628025,0.6066445,0.2000391,0.057036147,plain,0
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,textile,0.113079466,0.30406752,0.4001093,0.18274368,plain,0
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,metal,0.2051509,0.37557623,0.22816372,0.19110915,plain,0
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,metal,0.29029065,0.41314587,0.18166694,0.11489656,plain,0
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,metal,0.20259349,0.3570076,0.29120457,0.1491944,plain,0
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,wood,0.35717806,0.20748927,0.28468016,0.15065248,plain,0
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,textile,0.26079357,0.1281829,0.51066196,0.10036159,plain,0
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,polymer,0.11803878,0.16398805,0.2878817,0.43009147,plain,0
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.10545391,0.120830566,0.33543816,0.43827733,plain,0
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,wood,0.44170165,0.21684657,0.10123095,0.24022084,plain,0
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,wood,0.37026966,0.1696804,0.1395368,0.32051316,plain,0
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.3825632,0.22602911,0.13020529,0.26120242,plain,0
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,wood,0.29197505,0.24108958,0.21673952,0.2501959,plain,0
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.24844386,0.20213367,0.1626463,0.38677618,plain,0
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.43359888,0.25934806,0.10678475,0.20026833,plain,0
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.04767227,0.05300156,0.34209988,0.5572263,plain,0
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.014842716,0.06871201,0.2279217,0.68852353,plain,0
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,wood,0.40010643,0.074687384,0.24542904,0.27977717,plain,0
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.17541571,0.10975723,0.2584945,0.45633256,plain,0
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.3299497,0.12812963,0.34544182,0.19647883,plain,0
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.11939178,0.2304018,0.070814796,0.5793916,plain,0
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.10323589,0.060672164,0.32836977,0.5077222,plain,0
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.09853989,0.13531052,0.3372765,0.4288731,plain,0
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,textile,0.10226577,0.07892909,0.51219636,0.30660874,plain,0
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,polymer,0.085238285,0.16346069,0.25312462,0.49817643,plain,0
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,polymer,0.18202698,0.09153485,0.14177692,0.58466125,plain,0
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,textile,0.11187144,0.23945898,0.33007976,0.3185898,plain,0
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,textile,0.14130846,0.14869572,0.48603243,0.22396341,plain,0
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,polymer,0.15482174,0.24161203,0.20568635,0.39787987,plain,0
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,polymer,0.04731885,0.14022551,0.28031093,0.5321447,plain,0
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.4081709,0.21973155,0.088984296,0.2831132,plain,0
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.44494483,0.27774516,0.08191386,0.19539614,plain,0
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.28385365,0.36952108,0.28062922,0.06599605,plain,0
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.2193655,0.40406916,0.3310211,0.045544256,plain,0
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.21751362,0.45713544,0.15218994,0.17316099,plain,0
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.18357341,0.45716268,0.20105031,0.15821362,plain,0
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.13158421,0.4066285,0.2549866,0.20680068,plain,0
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.10656044,0.5352618,0.1758956,0.18228213,plain,0
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.11071224,0.6992025,0.17141028,0.01867503,plain,0
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.14798325,0.6228939,0.16480331,0.06431948,plain,0
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.039799273,0.6912395,0.15805939,0.11090183,plain,0
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.07301449,0.7783661,0.10790638,0.040713053,plain,0
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.08433077,0.84143406,0.04823698,0.025998188,plain,0
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.13071026,0.7388098,0.079955235,0.050524723,plain,0
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.28607896,0.4586003,0.11906502,0.13625568,plain,0
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.14310575,0.6331203,0.13996953,0.083804466,plain,0
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,0.06691529,0.36686298,0.17940775,0.38681397,plain,0
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.086407565,0.49318922,0.14788929,0.27251396,plain,0
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.059838858,0.49319017,0.20210695,0.24486403,plain,0
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.14181635,0.27100596,0.3036447,0.283533,plain,0
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.060121298,0.47706926,0.2670821,0.19572735,plain,0
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.051091563,0.36852783,0.25829148,0.3220891,plain,0
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0.2391241,0.19399372,0.28676054,0.28012165,plain,0
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.21055488,0.1777528,0.54622245,0.065469906,plain,0
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,wood,0.2940412,0.17873389,0.23621307,0.29101187,plain,0
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,wood,0.32895324,0.25598073,0.2598169,0.1552491,plain,0
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0.12840566,0.22879069,0.5252577,0.11754597,plain,0
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.25262433,0.25034365,0.3467026,0.15032941,plain,0
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,0.2439556,0.08313023,0.5782522,0.09466198,shared,0
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,textile,0.241395,0.2843121,0.3154205,0.15887238,shared,0
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,textile,0.29739064,0.23082584,0.41279638,0.05898716,shared,0
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,polymer,0.22029023,0.13409318,0.2857839,0.35983273,shared,0
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,wood,0.42540634,0.13579749,0.2586944,0.18010177,shared,0
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,wood,0.6125826,0.08525235,0.17026567,0.1318994,shared,0
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,polymer,0.3146955,0.056588236,0.17534706,0.45336923,shared,0
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,0.08374464,0.08351011,0.6905258,0.14221945,shared,0
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,0.050177258,0.09967857,0.73696035,0.113183804,shared,0
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,0.12055764,0.13024089,0.4940352,0.25516626,shared,0
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,0.18865317,0.061411794,0.66657907,0.083356015,shared,0
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,0.16499282,0.10245929,0.6081814,0.124366455,shared,0
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,0.1818127,0.05098779,0.6103646,0.15683487,shared,0
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,0.20205656,0.12420524,0.5830959,0.09064225,shared,0
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,textile,0.37332627,0.14700261,0.43329874,0.046372395,shared,0
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,metal,0.1473105,0.37806183,0.37715676,0.097470924,shared,0
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,0.23286584,0.43143746,0.2285541,0.10714261,shared,0
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,0.1871267,0.55406296,0.20622063,0.0525897,shared,0
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,wood,0.8467534,0.040816806,0.06461312,0.04781666,shared,0
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,0.22943078,0.40948078,0.17032701,0.19076139,shared,0
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,metal,0.1365457,0.4448711,0.27325752,0.14532569,shared,0
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,0.13865465,0.5736061,0.20961258,0.07812671,shared,0
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,textile,0.1863565,0.2084089,0.45009363,0.15514098,shared,0
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,textile,0.3237575,0.20799181,0.3535123,0.11473838,shared,0
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,metal,0.3293867,0.34934652,0.18316378,0.138103,shared,0
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,metal,0.19354257,0.346993,0.27639234,0.18307208,shared,0
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,wood,0.38003865,0.18136102,0.306168,0.13243233,shared,0
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,textile,0.20658599,0.122856505,0.58028334,0.09027414,shared,0
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,polymer,0.15383579,0.081239745,0.2630512,0.50187325,shared,0
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.13540983,0.0759117,0.33785987,0.4508186,shared,0
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,wood,0.42535368,0.20588873,0.16555399,0.2032036,shared,0
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,wood,0.39152953,0.094355844,0.18771541,0.32639924,shared,0
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.43130177,0.15572345,0.2022305,0.21074429,shared,0
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,wood,0.35407814,0.14980929,0.255697,0.24041556,shared,0
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.29145694,0.12624498,0.16595611,0.41634196,shared,0
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.49477446,0.1381677,0.12779862,0.23925924,shared,0
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.062942795,0.044961758,0.5025962,0.38949925,shared,0
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.018027082,0.06810393,0.27069503,0.643174,shared,0
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,wood,0.34255025,0.13249223,0.23761284,0.2873447,shared,0
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.2185726,0.1050551,0.2607609,0.41561142,shared,0
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,wood,0.36114684,0.206254,0.22325934,0.2093398,shared,0
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.16378777,0.1600916,0.17210959,0.5040111,shared,0
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.13225223,0.07264969,0.41588077,0.3792173,shared,0
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.101255424,0.11666193,0.42417717,0.35790548,shared,0
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,textile,0.14665268,0.06778485,0.48213238,0.3034301,shared,0
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,polymer,0.13308705,0.09566883,0.37717032,0.39407375,shared,0
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,polymer,0.18931009,0.043464985,0.25415406,0.5130709,shared,0
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,textile,0.1316461,0.17558703,0.42869103,0.26407585,shared,0
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,textile,0.1548319,0.109995514,0.47028822,0.26488438,shared,0
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,textile,0.19213927,0.2014373,0.3038888,0.3025346,shared,0
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,textile,0.039141424,0.14331208,0.41261247,0.404934,shared,0
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.39657322,0.16909999,0.09976949,0.33455732,shared,0
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.50771993,0.2201917,0.079200126,0.19288827,shared,0
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.3176915,0.33359256,0.24790484,0.10081107,shared,0
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.27732795,0.43230104,0.23146348,0.058907494,shared,0
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.275108,0.43396428,0.15549958,0.13542815,shared,0
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.2718007,0.38640743,0.17966092,0.16213095,shared,0
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.21703093,0.3440013,0.26500145,0.17396633,shared,0
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.1693411,0.51232994,0.1716954,0.14663354,shared,0
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.08402509,0.7397884,0.13895984,0.037226643,shared,0
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.12033605,0.6343677,0.14666672,0.09862955,shared,0
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.03630801,0.6561314,0.1778889,0.12967168,shared,0
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.067957826,0.7503552,0.11159455,0.07009242,shared,0
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.08668437,0.8325973,0.04182877,0.038889583,shared,0
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.12898579,0.74911505,0.08633614,0.035562996,shared,0
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.30421942,0.38193506,0.17029984,0.14354566,shared,0
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.12211077,0.60929424,0.16796972,0.10062527,shared,0
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,0.07557855,0.30388644,0.24207719,0.37845784,shared,0
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.08653304,0.40680042,0.21478583,0.29188073,shared,0
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.06358837,0.3402739,0.31054127,0.2855965,shared,0
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.09110917,0.1681714,0.4381252,0.3025942,shared,0
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.042243466,0.4162112,0.3457321,0.19581328,shared,0
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.043169256,0.2876272,0.39756054,0.27164298,shared,0
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,polymer,0.16256747,0.13249841,0.34679383,0.3581403,shared,0
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.13070525,0.11359105,0.6483284,0.10737528,shared,0
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,polymer,0.21102795,0.14973755,0.24967115,0.38956332,shared,0
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.19220218,0.16370215,0.38948917,0.2546065,shared,0
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0.11213926,0.16408907,0.57186383,0.15190786,shared,0
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.19612888,0.22257869,0.3668135,0.21447888,shared,0
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,0.18472339,0.15640262,0.5772347,0.08163928,plain,1
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,wood,0.29334882,0.28611156,0.29331666,0.12722297,plain,1
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,metal,0.18897764,0.34045097,0.32039025,0.15018114,plain,1
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,textile,0.1720279,0.10696209,0.38903812,0.33197185,plain,1
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,wood,0.39510593,0.17286915,0.25585744,0.17616744,plain,1
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,wood,0.7246905,0.08482711,0.12028704,0.0701953,plain,1
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,polymer,0.3197703,0.07309688,0.23657484,0.370558,plain,1
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,0.08767075,0.12718426,0.65863633,0.1265087,plain,1
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,0.06370759,0.09209604,0.7193768,0.12481953,plain,1
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,0.07359846,0.11449964,0.4979333,0.31396857,plain,1
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,0.18465796,0.10367449,0.6209705,0.09069709,plain,1
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,0.1571342,0.11892439,0.5499022,0.17403919,plain,1
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,0.16367923,0.09122187,0.55992573,0.18517314,plain,1
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,0.15627858,0.20190026,0.49743757,0.14438362,plain,1
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,wood,0.4597271,0.1757431,0.28109947,0.083430335,plain,1
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,textile,0.055000555,0.345859,0.49208996,0.10705051,plain,1
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,0.12937076,0.39875045,0.37071306,0.1011657,plain,1
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,0.2128637,0.48213422,0.24494928,0.060052846,plain,1
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,wood,0.8741732,0.04996418,0.05505337,0.020809224,plain,1
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,wood,0.35302436,0.33000457,0.22899865,0.08797241,plain,1
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,metal,0.13331686,0.4532425,0.23521027,0.17823032,plain,1
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,0.13197628,0.6423384,0.117172964,0.10851238,plain,1
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,textile,0.258945,0.21085238,0.3355781,0.19462448,plain,1
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,metal,0.28608802,0.34598953,0.20055604,0.16736643,plain,1
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,metal,0.2774324,0.35690194,0.25595376,0.109711856,plain,1
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,metal,0.113226846,0.3656311,0.31780285,0.2033392,plain,1
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,wood,0.35882536,0.16607709,0.3105878,0.16450976,plain,1
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,textile,0.33543962,0.07859291,0.4614599,0.12450759,plain,1
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,polymer,0.08967801,0.14308499,0.24693617,0.5203008,plain,1
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.11738798,0.14672104,0.29308426,0.4428067,plain,1
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,wood,0.43071985,0.2596962,0.09719337,0.21239059,plain,1
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,wood,0.3552836,0.18030892,0.20658618,0.25782132,plain,1
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.4011654,0.19322312,0.16558447,0.24002701,plain,1
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,polymer,0.27509212,0.18123965,0.22558232,0.3180859,plain,1
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,wood,0.3470453,0.1556108,0.15747371,0.33987015,plain,1
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.49605846,0.14223096,0.10602093,0.25568965,plain,1
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.07275019,0.063461706,0.37550452,0.48828354,plain,1
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.012908809,0.07594469,0.36745912,0.5436874,plain,1
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,wood,0.35634887,0.15613075,0.2248127,0.26270768,plain,1
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.175208,0.14321612,0.2924268,0.3891491,plain,1
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,metal,0.2662512,0.2873563,0.23461717,0.21177532,plain,1
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.11050477,0.21288042,0.118489414,0.5581254,plain,1
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.08304435,0.07214305,0.32744557,0.51736706,plain,1
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.09205582,0.16399407,0.31792966,0.4260204,plain,1
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,textile,0.18618448,0.05813417,0.47168803,0.28399333,plain,1
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,polymer,0.10414372,0.1211545,0.21644625,0.55825555,plain,1
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,polymer,0.18594144,0.07519366,0.1815654,0.5572995,plain,1
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,polymer,0.15402986,0.17741114,0.30372486,0.36483413,plain,1
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,textile,0.18505329,0.15480755,0.4662967,0.19384247,plain,1
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,polymer,0.2284624,0.31738487,0.112920634,0.34123212,plain,1
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,polymer,0.11957005,0.1425739,0.31705204,0.42080402,plain,1
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.3816776,0.1894965,0.0976114,0.3312145,plain,1
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.57982373,0.16379389,0.13849431,0.11788807,plain,1
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.1791833,0.51825196,0.2490694,0.053495355,plain,1
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.09287776,0.70647115,0.18268014,0.017970948,plain,1
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.20319702,0.6138837,0.088303804,0.09461551,plain,1
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.1572555,0.6213878,0.14755355,0.073803194,plain,1
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.14579408,0.6094667,0.14967096,0.09506831,plain,1
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.06899436,0.70915514,0.15811019,0.063740365,plain,1
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.019741798,0.7786434,0.19415078,0.0074640024,plain,1
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.03164601,0.7072419,0.2244448,0.036667272,plain,1
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.010113532,0.68974274,0.25891706,0.04122665,plain,1
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.025958344,0.7988935,0.12937616,0.045771997,plain,1
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.033733808,0.8752006,0.047242265,0.04382327,plain,1
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.07417666,0.84572244,0.053846586,0.026254347,plain,1
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.08849245,0.6092112,0.1825838,0.119712576,plain,1
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.0688052,0.59356546,0.28578925,0.05184009,plain,1
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.052035503,0.49261764,0.2126748,0.24267206,plain,1
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.067097366,0.49738568,0.26869532,0.16682166,plain,1
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.06973263,0.42457217,0.3256817,0.18001351,plain,1
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.07723329,0.26485124,0.5239768,0.13393864,plain,1
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.061870012,0.5022895,0.33130735,0.10453318,plain,1
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.049471665,0.39603946,0.3989232,0.1555657,plain,1
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,metal,0.1335355,0.499821,0.23848368,0.1281598,plain,1
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.11380032,0.38464722,0.44468066,0.05687177,plain,1
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,metal,0.21758397,0.3287531,0.2586123,0.1950506,plain,1
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,metal,0.19897781,0.53051454,0.20895898,0.061548647,plain,1
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0.14506644,0.29138932,0.45295438,0.110589884,plain,1
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,metal,0.21797302,0.43811437,0.25955057,0.08436199,plain,1
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,0.14204556,0.05878723,0.5268906,0.27227664,shared,1
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,wood,0.3196625,0.17430064,0.27529314,0.23074368,shared,1
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,textile,0.14711556,0.2921952,0.33075655,0.22993271,shared,1
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,polymer,0.17358364,0.14971595,0.24925141,0.427449,shared,1
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,wood,0.33095765,0.16882583,0.17353477,0.3266817,shared,1
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,wood,0.72251046,0.047217842,0.096370526,0.13390116,shared,1
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,polymer,0.23099346,0.09109229,0.19341347,0.4845008,shared,1
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,0.07460365,0.048702814,0.6894137,0.18727987,shared,1
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,0.041577905,0.04954526,0.6733578,0.23551904,shared,1
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,0.1126128,0.05954115,0.4644007,0.36344537,shared,1
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,0.18953627,0.048349775,0.5785175,0.18359643,shared,1
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,0.121765755,0.0771227,0.52481765,0.27629387,shared,1
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,0.095994465,0.03226823,0.5661771,0.30556014,shared,1
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,0.15233886,0.12584913,0.41620028,0.3056117,shared,1
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,wood,0.4069742,0.11307418,0.3097433,0.17020835,shared,1
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,textile,0.04659537,0.29879975,0.39097205,0.26363283,shared,1
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,0.09183422,0.40016633,0.27470648,0.23329298,shared,1
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,0.09264188,0.5454828,0.20685317,0.15502213,shared,1
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,wood,0.77494305,0.06530012,0.05836393,0.10139289,shared,1
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,0.2068178,0.4077441,0.2073595,0.17807859,shared,1
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,metal,0.1382693,0.471106,0.124314,0.2663107,shared,1
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,0.07085317,0.7019912,0.08118207,0.14597361,shared,1
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,textile,0.23198408,0.16129324,0.34546104,0.2612616,shared,1
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,polymer,0.25730592,0.25364873,0.21933803,0.26970732,shared,1
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,metal,0.1890808,0.3799444,0.20072407,0.23025069,shared,1
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,polymer,0.06819858,0.3726463,0.18123044,0.37792468,shared,1
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,polymer,0.22355886,0.20953603,0.23494697,0.33195814,shared,1
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,textile,0.2513682,0.102277525,0.36115786,0.28519642,shared,1
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,textile,0.16964252,0.12446015,0.41138768,0.29450965,shared,1
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,textile,0.17917013,0.09581754,0.44453958,0.28047276,shared,1
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,wood,0.4463781,0.21469875,0.16767074,0.17125241,shared,1
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,wood,0.33553645,0.11234707,0.2373274,0.3147891,shared,1
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.4373175,0.12145672,0.212383,0.22884278,shared,1
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,wood,0.31568015,0.12452823,0.31306174,0.24672991,shared,1
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,wood,0.38862178,0.096917436,0.19068445,0.32377636,shared,1
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.5311261,0.11189296,0.15778928,0.19919172,shared,1
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.08846918,0.05399885,0.58467615,0.2728558,shared,1
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.03310788,0.04843198,0.56853104,0.3499291,shared,1
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.29204485,0.16502973,0.34215656,0.20076883,shared,1
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.15264401,0.13171004,0.39800513,0.31764078,shared,1
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.23886083,0.18152398,0.38046017,0.19915502,shared,1
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.12472745,0.17459242,0.2202329,0.4804472,shared,1
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.0823076,0.053494427,0.44516394,0.41903403,shared,1
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.100548,0.10635465,0.5240627,0.26903465,shared,1
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,textile,0.11499893,0.03387353,0.63308734,0.2180402,shared,1
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,polymer,0.1490916,0.082339145,0.3440276,0.4245417,shared,1
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,polymer,0.17868628,0.045413006,0.21050844,0.56539226,shared,1
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,textile,0.11367616,0.16775668,0.45662227,0.2619449,shared,1
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,textile,0.18313184,0.07977031,0.53451335,0.20258449,shared,1
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,textile,0.2151111,0.21366669,0.28700265,0.28421956,shared,1
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,textile,0.089026056,0.11449571,0.48437235,0.31210586,shared,1
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.40658528,0.12679556,0.122923404,0.3436958,shared,1
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.59187514,0.12658873,0.13491598,0.14662017,shared,1
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.24825183,0.35489494,0.1480824,0.24877086,shared,1
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.18699966,0.5380917,0.14598902,0.12891959,shared,1
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.15426801,0.47815597,0.0974937,0.27008227,shared,1
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.20731287,0.4153455,0.13886864,0.238473,shared,1
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.15778822,0.40551108,0.16525461,0.27144608,shared,1
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.11730059,0.5188998,0.122763306,0.24103628,shared,1
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.0320969,0.78887695,0.11774724,0.061278906,shared,1
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.06697403,0.6534592,0.11666744,0.16289935,shared,1
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.01782753,0.6790022,0.16383003,0.13934015,shared,1
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.029385448,0.7933421,0.06705669,0.11021575,shared,1
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.07020161,0.8268443,0.033532225,0.06942189,shared,1
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.09425479,0.7702267,0.03612064,0.09939785,shared,1
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.075160354,0.55375546,0.08798308,0.28310108,shared,1
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.054210916,0.6330388,0.11093828,0.20181198,shared,1
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,0.023653269,0.3653608,0.1429189,0.46806702,shared,1
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.035044454,0.47470343,0.121768326,0.36848378,shared,1
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.022340704,0.46648365,0.15923451,0.35194114,shared,1
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,0.056598425,0.28659958,0.26222453,0.39457747,shared,1
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.018074974,0.4878445,0.23051767,0.26356283,shared,1
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.01839627,0.37995526,0.28861138,0.3130371,shared,1
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,polymer,0.099331476,0.29447794,0.21993452,0.38625607,shared,1
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.12643039,0.2515642,0.37471867,0.24728674,shared,1
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,polymer,0.14917742,0.28897536,0.121231936,0.4406153,shared,1
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,metal,0.15369298,0.36220017,0.1865449,0.29756197,shared,1
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0.09517637,0.20755756,0.41657883,0.28068724,shared,1
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,metal,0.17301019,0.3159884,0.23615438,0.27484706,shared,1
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,0.15887907,0.11610933,0.59101844,0.13399312,plain,2
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,metal,0.23107426,0.31161943,0.304279,0.15302731,plain,2
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,textile,0.23205471,0.29818124,0.36337203,0.10639203,plain,2
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,textile,0.16883916,0.13839827,0.4388599,0.25390267,plain,2
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,wood,0.30833793,0.23466125,0.29853368,0.15846714,plain,2
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,wood,0.6357129,0.08978103,0.20215295,0.072353095,plain,2
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,polymer,0.23562117,0.1307812,0.29085672,0.34274092,plain,2
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,0.05040954,0.104840085,0.6943254,0.15042494,plain,2
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,0.044417623,0.10853471,0.74260855,0.104439124,plain,2
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,0.06497946,0.12855685,0.49963874,0.30682498,plain,2
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,0.14765505,0.056617375,0.6401169,0.15561068,plain,2
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,0.14439823,0.10162159,0.53780454,0.2161756,plain,2
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,0.14950857,0.05828233,0.5515849,0.2406242,plain,2
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,0.17021006,0.1569361,0.4807689,0.19208497,plain,2
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,textile,0.27764437,0.15820843,0.4259536,0.13819362,plain,2
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,textile,0.05601536,0.3383995,0.44103992,0.16454521,plain,2
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,0.1745561,0.46776387,0.22530405,0.13237599,plain,2
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,0.2786176,0.51010245,0.1804104,0.030869568,plain,2
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,wood,0.87080324,0.041110467,0.074658364,0.013427896,plain,2
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,0.25446668,0.41930416,0.27639034,0.049838793,plain,2
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,metal,0.11545865,0.51637745,0.2320311,0.13613279,plain,2
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,0.22992139,0.5267798,0.1254431,0.11785573,plain,2
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,textile,0.23678495,0.21528055,0.36912796,0.17880653,plain,2
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,wood,0.32280976,0.24669552,0.2817084,0.14878632,plain,2
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,wood,0.41110504,0.3333736,0.19365513,0.06186622,plain,2
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,metal,0.20576777,0.3762143,0.26119143,0.15682647,plain,2
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,wood,0.45398366,0.15699506,0.273778,0.11524328,plain,2
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,textile,0.32647035,0.10870927,0.48256543,0.082254976,plain,2
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,polymer,0.23212405,0.1590546,0.18752794,0.4212934,plain,2
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.12606747,0.13869464,0.28626338,0.44897452,plain,2
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,wood,0.36153665,0.30330893,0.08112051,0.2540339,plain,2
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.27891648,0.18542601,0.15550885,0.38014865,plain,2
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.3461308,0.19092016,0.15575053,0.30719852,plain,2
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,polymer,0.27889514,0.19699626,0.22340047,0.30070812,plain,2
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.2917832,0.1549278,0.1302053,0.42308366,plain,2
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.4092536,0.22410618,0.10355017,0.26309004,plain,2
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.04147582,0.06470351,0.2068863,0.68693435,plain,2
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.012406576,0.057368103,0.1847075,0.7455178,plain,2
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.2814517,0.19317864,0.21842913,0.30694053,plain,2
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.19388455,0.16946028,0.31484908,0.32180607,plain,2
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,textile,0.21776198,0.2246982,0.31604132,0.24149849,plain,2
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.07550449,0.1600341,0.117560945,0.6469005,plain,2
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.0551306,0.09259733,0.21248132,0.6397907,plain,2
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.112651385,0.120826274,0.25016034,0.516362,plain,2
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,textile,0.08328537,0.04885232,0.5532494,0.3146129,plain,2
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,polymer,0.14431523,0.15023054,0.17803535,0.52741885,plain,2
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,polymer,0.13264859,0.03383546,0.2262224,0.60729355,plain,2
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,polymer,0.15628546,0.1813084,0.30070218,0.3617039,plain,2
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,textile,0.098943666,0.13718691,0.5523935,0.21147592,plain,2
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,polymer,0.19418362,0.2635645,0.20091037,0.34134153,plain,2
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,polymer,0.085881986,0.13534869,0.24473812,0.5340312,plain,2
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,polymer,0.3649106,0.17383851,0.086266086,0.3749848,plain,2
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.52472407,0.2077745,0.07957176,0.18792965,plain,2
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,textile,0.17079383,0.3576061,0.38775834,0.0838417,plain,2
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.11918906,0.47503588,0.35342205,0.05235303,plain,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.16311094,0.628602,0.11768241,0.090604626,plain,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.1654432,0.55838966,0.1938871,0.08228006,plain,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.0626082,0.61598,0.19380869,0.12760304,plain,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.04752528,0.66704226,0.19044846,0.09498401,plain,2
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.020283682,0.710192,0.25838816,0.011136143,plain,2
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.064129286,0.62887853,0.24110882,0.065883376,plain,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.0054163244,0.64612526,0.31579664,0.032661762,plain,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.042665657,0.7494931,0.14403842,0.0638028,plain,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.02707543,0.85629934,0.072456375,0.044168804,plain,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.038476046,0.7668378,0.1577337,0.036952473,plain,2
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.08685813,0.5179196,0.2183858,0.17683649,plain,2
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.06100462,0.5831516,0.2986025,0.057241283,plain,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.027810356,0.46136957,0.2861923,0.2246278,plain,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.02189098,0.545318,0.29965132,0.13313968,plain,2
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.020715553,0.38291696,0.3900749,0.20629258,plain,2
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.03907282,0.12429955,0.62716293,0.20946467,plain,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.009411684,0.35802078,0.5242856,0.108281866,plain,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.0077583124,0.28175926,0.60162014,0.108862326,plain,2
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0.050742507,0.24465819,0.4911948,0.21340454,plain,2
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.063280456,0.18253523,0.6619004,0.09228392,plain,2
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,polymer,0.16130456,0.17642651,0.28896216,0.37330678,plain,2
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.16295871,0.27220654,0.36088043,0.2039543,plain,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0.06868135,0.22068071,0.5268793,0.18375862,plain,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.12709808,0.23982646,0.443783,0.18929246,plain,2
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,0.12001082,0.09046657,0.63094497,0.1585776,shared,2
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,wood,0.28044564,0.22340323,0.22988465,0.2662665,shared,2
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,metal,0.18429434,0.3349092,0.25788495,0.22291149,shared,2
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,polymer,0.10952007,0.13163228,0.28810537,0.47074226,shared,2
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,polymer,0.24233738,0.18699397,0.23933306,0.33133557,shared,2
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,wood,0.5777796,0.09011219,0.16534097,0.16676727,shared,2
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,polymer,0.20669472,0.091155715,0.15646629,0.54568326,shared,2
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,0.06559781,0.072036944,0.6773868,0.18497841,shared,2
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,0.053391404,0.06519757,0.7292964,0.15211464,shared,2
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,0.06357259,0.08757966,0.5430329,0.30581483,shared,2
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,0.117837064,0.0323648,0.66189355,0.18790461,shared,2
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,0.12957886,0.08081691,0.5449937,0.24461056,shared,2
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,0.099574566,0.04397425,0.6065748,0.24987642,shared,2
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,0.13553926,0.11850584,0.5090612,0.23689367,shared,2
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,textile,0.29421118,0.12564255,0.4432704,0.13687587,shared,2
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,textile,0.058841683,0.28802332,0.39260784,0.26052713,shared,2
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,0.19229886,0.40801626,0.2261903,0.17349456,shared,2
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,0.1246198,0.5666317,0.17777443,0.1309741,shared,2
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,wood,0.8159714,0.04172455,0.05810979,0.08419428,shared,2
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,0.15907024,0.44880694,0.22214581,0.16997705,shared,2
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,metal,0.121431224,0.5105754,0.14475654,0.22323683,shared,2
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,0.2383979,0.5745671,0.06265778,0.12437724,shared,2
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,polymer,0.3104413,0.1854567,0.16802983,0.33607218,shared,2
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,wood,0.35681292,0.19308868,0.1525578,0.2975406,shared,2
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,wood,0.38136092,0.2841851,0.16667095,0.16778298,shared,2
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,metal,0.17549619,0.35956714,0.18373817,0.28119847,shared,2
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,wood,0.41525376,0.14399795,0.2339892,0.2067591,shared,2
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,textile,0.28517348,0.122376285,0.36990926,0.22254099,shared,2
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,polymer,0.20135993,0.08915633,0.2219697,0.48751405,shared,2
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.10582471,0.076348856,0.27217898,0.54564744,shared,2
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,wood,0.43720546,0.21543574,0.08147366,0.2658851,shared,2
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.360551,0.12796064,0.13620894,0.37527943,shared,2
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.4121666,0.14820762,0.11055062,0.32907516,shared,2
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,polymer,0.30487677,0.17484607,0.1738873,0.34638986,shared,2
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,polymer,0.34136665,0.06685236,0.12713675,0.46464425,shared,2
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,wood,0.38492334,0.12990859,0.11546037,0.3697077,shared,2
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.068133116,0.034319326,0.28734252,0.61020505,shared,2
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.0074044275,0.044878993,0.2641886,0.683528,shared,2
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,wood,0.31281736,0.14777663,0.2299183,0.3094877,shared,2
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.19889861,0.16816165,0.24528015,0.3876596,shared,2
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.255972,0.21372329,0.26468858,0.26561615,shared,2
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.055192396,0.19968879,0.08746452,0.65765435,shared,2
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.072906844,0.08466628,0.2318611,0.6105658,shared,2
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,polymer,0.1022675,0.10209755,0.29694787,0.49868706,shared,2
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,textile,0.07648259,0.03811903,0.50752234,0.37787604,shared,2
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,polymer,0.13283388,0.1490247,0.18828213,0.5298593,shared,2
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,polymer,0.12971298,0.020292308,0.14837247,0.70162225,shared,2
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,polymer,0.12088898,0.2147759,0.26929232,0.3950428,shared,2
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,textile,0.13961244,0.12321257,0.4415194,0.29565558,shared,2
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,polymer,0.1920897,0.2478947,0.20665626,0.3533593,shared,2
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,polymer,0.070819534,0.12748507,0.29914588,0.5025495,shared,2
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.39560753,0.11184153,0.09917483,0.39337608,shared,2
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,0.4186728,0.24142481,0.063461155,0.27644122,shared,2
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.21126893,0.3166815,0.21896623,0.25308332,shared,2
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.14250845,0.50836545,0.23457955,0.11454655,shared,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.28363863,0.48204303,0.08381618,0.15050213,shared,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.30991876,0.40378216,0.1238013,0.16249777,shared,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.17365049,0.4311351,0.1592853,0.23592909,shared,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,metal,0.0514013,0.6076336,0.13783282,0.20313227,shared,2
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.015765592,0.7251334,0.2246773,0.03442369,shared,2
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.03273945,0.6800392,0.20414162,0.083079755,shared,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.0071763243,0.6627312,0.256485,0.073607504,shared,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.029834049,0.7451262,0.12919475,0.095845036,shared,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.030577369,0.864133,0.033851694,0.07143797,shared,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,0.041664,0.7849092,0.106075376,0.067351386,shared,2
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.08134332,0.51148313,0.14203309,0.2651404,shared,2
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.058271267,0.65062886,0.16838169,0.12271816,shared,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,0.014644956,0.37796897,0.21337825,0.39400783,shared,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,0.022054508,0.5074859,0.19256361,0.27789596,shared,2
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,metal,0.01714966,0.36263844,0.2834807,0.3367312,shared,2
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.027893689,0.11092718,0.49241975,0.3687594,shared,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.009593426,0.29920763,0.4529516,0.23824733,shared,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,0.0074592642,0.27179545,0.499265,0.22148031,shared,2
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,polymer,0.030364107,0.14853518,0.33765033,0.48345035,shared,2
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.03537945,0.12086173,0.5849203,0.2588385,shared,2
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,polymer,0.06394133,0.18103059,0.22803599,0.5269921,shared,2
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,polymer,0.111787856,0.26049447,0.25679645,0.37092125,shared,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,0.053210907,0.1419844,0.5034763,0.30132836,shared,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,textile,0.1233337,0.21908672,0.38930804,0.2682715,shared,2

@@ -98,6 +98,18 @@ textures). No label of the new setup is used.
 It has clear limits: it fails with sound (0.28 and 0.03), and on the machine dataset the sign is inverted (-0.52).
 The model mostly follows the vibration level and the speed of the gesture. This part is exploratory.
 
+## 7. Thousands of Freesound scrapes help a little, not enough
+
+We took 4413 scrapes from Freesound, labeled by their tags, and trained big models on them mixed with the six public
+datasets, then tested on our 79 phone recordings only. Fully fine-tuned BEATs stays near chance (0.45). With
+Freesound in the mix, fine-tuning CLAP no longer makes it worse (0.39 to 0.56), but it does not beat CLAP with text
+and no training (0.58). Training CLAP to match each Freesound sound with its own description, without any family
+label, gives our best score with no label of the phones (0.62), just under its pass mark (+0.04 for +0.05).
+With 79 recordings the intervals are about ±0.10, so these differences are not proven. Two labeled recordings per
+family of each phone still do much better (0.81).
+
+![Big models on our phones](results/big_models_phones.png)
+
 ## Notebooks
 
 | Notebook | What it does |
