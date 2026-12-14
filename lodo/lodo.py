@@ -45,13 +45,19 @@ def sources_for(target):
     return [d for d in TARGETS if d != target and d != PARTNER.get(target)]
 
 
+SPLIT_MIN = 1  # B1 (PISTES_LEO_2026-12-14.md): methods named "...b" use 2 = hold out only cells with >= 2 surfaces
+
+
 def split_for(target, share=0.15):
     # training / validation (15 % of the surfaces of each source x family of the training sources)
+    # SPLIT_MIN = 1 (registered plan): a cell with a single surface loses it to validation (Phone F, Phone pilot)
     rng = np.random.default_rng(0)
     used = np.isin(domain, sources_for(target))
     surfaces = info[used].drop_duplicates("surface")
     held_out = set()
     for _, group in surfaces.groupby(["dataset", "family"]):
+        if len(group) < SPLIT_MIN:
+            continue
         held_out |= set(rng.choice(group.surface, max(1, round(share * len(group))), replace=False))
     is_validation = used & info.surface.isin(held_out).to_numpy()
     return used & ~is_validation, is_validation, domain == target
@@ -376,22 +382,26 @@ def run_l6():
 
 # ---------------------------------------------------------------- main
 def run(method):
+    global SPLIT_MIN
     if method == "L6":
         return run_l6()
+    base = method
+    if method.endswith("b"):  # B1 fix: same method, split that keeps the single-surface cells for training
+        SPLIT_MIN, base = 2, method[:-1]
     folder = OUT / method
     folder.mkdir(parents=True, exist_ok=True)
-    seeds = [0] if method == "L0" else SEEDS
+    seeds = [0] if base == "L0" else SEEDS
     for seed in seeds:
         for target in TARGETS_RUN:
             done = folder / f"{target}_{seed}.csv"
             if done.exists():
                 continue
             is_training, _, is_target = split_for(target)
-            if method == "L0":
+            if base == "L0":
                 model.load_state_dict(original)
                 history = []
             else:
-                history = train(method, target, seed)
+                history = train(base, target, seed)
             answers, vectors = evaluate(target, is_training, is_target)
             vectors.to_csv(folder / f"{target}_{seed}_vectors.csv.gz")
             pd.DataFrame(history).to_csv(folder / f"{target}_{seed}_history.csv", index=False)
