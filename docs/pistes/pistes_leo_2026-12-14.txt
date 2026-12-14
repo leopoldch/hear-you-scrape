@@ -1,0 +1,234 @@
+J’ai revérifié les cinq branches de hear-you-scrape⁠￼, notamment lodo au commit 83b3abc4, les notebooks de préparation, les expériences physiques et les anciens résultats. Les derniers CSV LODO ne sont pas encore sur GitHub, donc je prends ton récap comme référence pour ceux-ci.
+
+Je pense qu’il reste des expériences vraiment intéressantes. Mais je changerais radicalement la nature de ce qu’on donne au modèle.
+
+Vous avez énormément travaillé sur les représentations, les architectures et les fonctions de perte. Beaucoup moins sur l’identification du système physique qui produit le son.
+
+Et j’ai trouvé plusieurs choses dans votre code qui ouvrent des pistes concrètes.
+
+1. Retrouver les résonances du matériau cachées dans le frottement
+
+C’est probablement ma piste préférée.
+
+Un frottement peut être modélisé comme une succession de micro-impacts qui excitent les résonances de l’objet :
+
+x(t)=h_{\text{micro}}*h_{\text{objet}}*e_{\text{contact}}(t)+n(t)
+
+Le problème, c’est que vous essayez actuellement de classifier x(t), alors que ce qui vous intéresse particulièrement, c’est h_{\text{objet}}.
+
+Des travaux du MIT sur la synthèse physique des frottements utilisent justement cette décomposition. Un autre papier de 2026 étudie comment les propriétés des modes résonants permettent de distinguer les matériaux. 
+
+L’expérience : utiliser la Random Decrement Technique, issue de l’analyse vibratoire des structures mécaniques. Elle permet, sous certaines hypothèses sur l’excitation, d’estimer la réponse libre d’un système à partir de vibrations aléatoires. 
+
+Concrètement :
+
+1. Détecter des centaines de micro-impacts dans le frottement.
+2. Aligner et moyenner les réponses qui suivent ces événements.
+3. Extraire les fréquences résonantes, leurs facteurs de qualité Q, leurs amortissements et leur distribution.
+4. Classifier cette représentation.
+
+Le gros avantage : vous avez déjà de quoi vérifier si cette reconstruction fonctionne, puisque SENS3 et TUM contiennent des tapotements des mêmes surfaces.
+
+Avant même de classifier les familles, vérifier si l’on peut retrouver le vrai tapotement d’une surface à partir de son frottement parmi ceux des autres surfaces.
+
+Si ça fonctionne, vous avez découvert une représentation physiquement interprétable. Attention cependant : les résonances du support et de la sonde peuvent également apparaître.
+
+2. Exploiter une information que votre code supprime actuellement
+
+En lisant data.ipynb⁠￼, j’ai trouvé ceci dans la préparation de Cluster :
+
+return audio, accel, touchdown + 0.2, end - 0.15
+
+Vous détectez le choc initial de la sonde, puis vous supprimez les 200 premières millisecondes.
+
+Vous jetez potentiellement l’une des parties les plus informatives du signal. Il faut toutefois vérifier sur les signaux bruts que le transitoire correspond réellement au contact.
+
+Je lancerais une expérience indépendante :
+
+Entrée	Information recherchée
+200 ms initiales	Impact, rigidité, amortissement
+Glissement central	Texture, friction
+Fin du contact	Relâchement, résonances résiduelles
+Ensemble des trois	Complémentarité
+
+Avec une architecture à trois branches et une fusion tardive.
+
+Votre propre résultat sur SENS3, 0,42 → 0,66 avec les tapotements à k=2, justifie largement cette expérience, même si le transfert des tapotements seuls a échoué.
+
+3. La bicohérence : une représentation mathématiquement invariante au filtre
+
+C’est la piste la plus élégante mathématiquement.
+
+Vous avez montré que le changement de dispositif introduit une forte transformation fréquentielle. Le centrage spectral n’a pas suffi.
+
+Mais il existe une autre représentation : la bicohérence normalisée.
+
+b^2(f_1,f_2)=
+\frac{
+|\mathbb E[X_1X_2X_3^*]|^2
+}{
+\mathbb E[|X_1X_2|^2]\mathbb E[|X_3|^2]
+}
+
+avec f_3=f_1+f_2.
+
+Si le capteur applique un filtre linéaire fixe :
+
+Y(f)=H(f)X(f)
+
+alors, en substituant dans la formule, les facteurs du filtre se simplifient exactement :
+
+\boxed{b_Y^2(f_1,f_2)=b_X^2(f_1,f_2)}
+
+Sous ces hypothèses, hors bandes annulées et bruit additif.
+
+En plus, cette représentation mesure les interactions non linéaires entre fréquences, potentiellement intéressantes pour le stick-slip et les comportements frictionnels.
+
+Je testerais :
+
+* Bicohérence seule + SVM.
+* Carte de bicohérence + petit CNN.
+* Bicohérence + CLAP en fusion tardive.
+* Même expérience en vibration.
+
+Avec deux contrôles : appliquer artificiellement des filtres connus et randomiser les phases en conservant le spectre.
+
+Le risque est que le dispositif modifie aussi mécaniquement l’excitation. Mais contrairement au centrage précédent, on a ici une propriété d’invariance démontrable.
+
+4. Un JEPA physique qui prédit le changement de geste
+
+Audio-JEPA à 0,37 ne condamne absolument pas le principe de JEPA.
+
+Je propose quelque chose de différent : apprendre à prédire comment une surface réagit lorsqu’on change la façon de l’explorer.
+
+Cluster est exceptionnel pour ça : 118 surfaces, cinq vitesses, huit directions, deux forces et 18 880 enregistrements synchronisés. 
+
+L’architecture :
+
+flowchart LR
+    A["Frottement à 20 mm/s"] --> B["Encodeur"]
+    B --> C["Représentation latente"]
+    C --> D["Prédicteur"]
+    E["Nouvelle vitesse, force, direction"] --> D
+    D --> F["Représentation prédite"]
+    G["Vrai frottement à 60 mm/s"] --> H["Encodeur cible EMA"]
+    H --> I["Représentation réelle"]
+    F --> J["Loss prédictive"]
+    I --> J
+
+\mathcal L =
+\left\|
+P_\theta(E_\theta(x_a),u_a,u_b)
+-\operatorname{sg}(E_{\rm EMA}(x_b))
+\right\|^2
+
+Avec une régularisation anti-effondrement et u représentant les conditions d’exploration.
+
+La différence avec votre ancienne velocity consistency est fondamentale :
+
+* Ancienne méthode : deux vitesses doivent donner la même classification.
+* Nouvelle méthode : le modèle doit comprendre comment le signal se transforme avec la vitesse et la force.
+
+Ensuite, on gèle l’encodeur et on mesure le transfert.
+
+Pour le LODO, lorsqu’on teste Cluster, son pré-entraînement doit évidemment être exclu. Une version utilisant Cluster non étiqueté serait une expérience transductive distincte.
+
+5. Cross-Modal Distillation : apprendre avec les yeux, prédire avec les oreilles
+
+J’ai vérifié les publications des datasets : Cluster et SENS3 possèdent également des données visuelles, et Greatest Hits provient de vidéos. 
+
+Pourquoi ne pas utiliser DINOv2 ou DINOv3 comme professeur ?
+
+* Extraction de la représentation visuelle de chaque surface.
+* Extraction de la représentation acoustique.
+* Apprentissage d’une correspondance entre les deux sur les sources.
+* À l’inférence, utilisation exclusive du son.
+
+Mais je ne chercherais pas à reconstruire directement les embeddings visuels. J’utiliserais une distillation relationnelle :
+
+\mathcal L_{\rm relation}=
+\sum_{i,j}
+\left[
+\cos(a_i,a_j)-\cos(v_i,v_j)
+\right]^2
+
+Si deux surfaces sont visuellement similaires du point de vue de leur texture, on encourage une proximité acoustique comparable.
+
+Il faudra masquer l’arrière-plan, la sonde et les repères du laboratoire pour éviter les raccourcis.
+
+C’est intéressant parce qu’on apporte une source d’information extérieure au problème acoustique, sans avoir besoin de caméra lors du test.
+
+6. Une architecture qui raisonne par comparaison
+
+Votre modèle actuel traite essentiellement chaque enregistrement individuellement, avec éventuellement un centrage collectif.
+
+Je testerais un Set Transformer entraîné par épisodes de domaines inconnus.
+
+Pendant chaque épisode :
+
+1. Prendre un ensemble d’enregistrements d’un même setup source.
+2. Masquer toutes leurs familles en entrée.
+3. Donner au Transformer les embeddings de tous les enregistrements et les quatre prototypes textuels CLAP.
+4. Lui faire prédire simultanément toutes les familles.
+
+Au lieu d’apprendre :
+
+p(y_i\mid x_i)
+
+on apprend :
+
+p(y_i\mid x_i,\{x_1,\ldots,x_n\})
+
+Le réseau pourrait apprendre ce que signifie être relativement plus amorti, plus impulsif ou plus métallique que les autres objets du même dispositif.
+
+C’est plus général que Sinkhorn, qui impose essentiellement une contrainte sur les proportions.
+
+Cependant, vous avez peu de domaines indépendants : je commencerais avec un très petit Transformer sur embeddings gelés pour limiter le surapprentissage.
+
+7. Un test indispensable avant tout nouvel entraînement
+
+En regardant lodo.py⁠￼, j’ai relevé plusieurs points :
+
+* Chaque fenêtre de 0,5 seconde est répétée 20 fois pour alimenter CLAP pendant 10 secondes.
+* Chaque fenêtre est normalisée indépendamment en amplitude.
+* Les vecteurs des fenêtres sont ensuite moyennés.
+* data.ipynb ne conserve que 12 enregistrements par surface pour plusieurs datasets audio, via .head(12) après sélection.
+
+Vous perdez potentiellement la dynamique du geste, les variations naturelles d’énergie et une partie de la diversité expérimentale.
+
+Je testerais immédiatement, sans réentraîner CLAP :
+
+Expérience	Modification
+P0	Pipeline actuel
+P1	Signal continu réel, jusqu’à 10 s
+P2	Normalisation par enregistrement entier
+P3	Conservation des transitoires
+P4	Échantillonnage équilibré des conditions de geste
+P5	Combinaison des quatre
+
+Et je corrigerais deux points du benchmark :
+
+* Le split de validation réserve au moins une surface de chaque famille, même lorsqu’elle est unique. Cela exclut notamment les quatre objets de Phone F de l’entraînement lorsqu’il est source.
+* Le code consulte les familles présentes dans la cible pour restreindre les prédictions. Pour un k=0 strict, il faut aussi publier les résultats avec les quatre sorties systématiquement disponibles.
+
+Code du benchmark LODO⁠￼
+
+Mon classement final
+
+Priorité	Expérience	Potentiel estimé	Originalité	Coût
+1	Signal continu et transitoires	Élevé	★★★	Faible
+2	Reconstruction des résonances	Élevé	★★★★★	Moyen
+3	Bicohérence	Incertain mais intéressant	★★★★★	Faible
+4	JEPA physique conditionnel	Élevé	★★★★★	Élevé
+5	Distillation visuelle	Moyen à élevé	★★★★	Élevé
+6	Set Transformer par épisodes	Moyen	★★★★	Moyen
+
+Je garderais exactement les seuils de votre plan LODO⁠￼, sans les abaisser.
+
+Si je devais retenir une seule direction de recherche ambitieuse, ce serait de reconstruire la réponse mécanique de l’objet à partir du frottement, puis d’apprendre comment cette réponse évolue avec les conditions d’exploration.
+
+Vous pourriez même articuler une contribution scientifique autour de cette question :
+
+Can we hear how an object would respond to an impact by listening only to its friction sounds?
+
+Elle est physiquement motivée, vérifiable avec vos données existantes et suffisamment différente des dizaines de méthodes déjà essayées pour justifier une nouvelle campagne expérimentale.
