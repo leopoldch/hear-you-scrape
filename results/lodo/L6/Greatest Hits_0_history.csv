@@ -1,0 +1,5 @@
+method,target,seed,step,validation
+L6,Greatest Hits,0,500,0.5523933531746031
+L6,Greatest Hits,0,1000,0.48937251984126984
+L6,Greatest Hits,0,2000,0.5116815476190477
+L6,Greatest Hits,0,3000,0.5095982142857143

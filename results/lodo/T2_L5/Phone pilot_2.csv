@@ -1,0 +1,27 @@
+index,dataset,surface,family,answer,answer_inductive,method,target,seed
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,wood,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,polymer,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,polymer,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,textile,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,textile,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,textile,wood,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,textile,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,textile,metal,T2_L5,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,textile,wood,T2_L5,Phone pilot,2

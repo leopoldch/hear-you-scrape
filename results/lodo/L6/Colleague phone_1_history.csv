@@ -1,0 +1,5 @@
+method,target,seed,step,validation
+L6,Colleague phone,1,500,0.5237288176272451
+L6,Colleague phone,1,1000,0.515061609425377
+L6,Colleague phone,1,2000,0.5232392550619043
+L6,Colleague phone,1,3000,0.5050808477376995

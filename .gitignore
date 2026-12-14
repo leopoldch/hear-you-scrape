@@ -30,3 +30,4 @@ __pycache__/
 # Logs of long runs
 /logs/
 results/lodo_smoke/
+results/lodo/**/*_vectors.csv.gz

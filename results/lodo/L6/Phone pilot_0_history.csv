@@ -1,0 +1,5 @@
+method,target,seed,step,validation
+L6,Phone pilot,0,500,0.552238347836671
+L6,Phone pilot,0,1000,0.4543275836911508
+L6,Phone pilot,0,2000,0.4497315086110818
+L6,Phone pilot,0,3000,0.4604401576009808
