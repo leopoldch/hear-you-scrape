@@ -1,0 +1,26 @@
+recording,dataset,surface,family,answer,answer_inductive,answer4,method,target,seed
+Phone F | F/Metal cuilliere doigt 1.wav,Phone F,Phone F | metal spoon,metal,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Metal cuilliere doigt 2.wav,Phone F,Phone F | metal spoon,metal,metal,metal,metal,P6_set_transformer,Phone F,0
+Phone F | F/Metal cuilliere metal 1.wav,Phone F,Phone F | metal spoon,metal,wood,wood,wood,P6_set_transformer,Phone F,0
+Phone F | F/Metal cuilliere metal 2.wav,Phone F,Phone F | metal spoon,metal,wood,wood,wood,P6_set_transformer,Phone F,0
+Phone F | F/Metal cuilliere metal 3.wav,Phone F,Phone F | metal spoon,metal,wood,wood,wood,P6_set_transformer,Phone F,0
+Phone F | F/Metal cuilliere plastique 1.wav,Phone F,Phone F | metal spoon,metal,metal,metal,metal,P6_set_transformer,Phone F,0
+Phone F | F/Metal cuilliere plastique 2.wav,Phone F,Phone F | metal spoon,metal,wood,wood,wood,P6_set_transformer,Phone F,0
+Phone F | F/Metal cuilliere plastique 3.wav,Phone F,Phone F | metal spoon,metal,wood,wood,wood,P6_set_transformer,Phone F,0
+Phone F | F/Plastique regle doigt 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Plastique regle doigt 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Plastique regle metal 1.wav,Phone F,Phone F | plastic ruler,polymer,wood,wood,wood,P6_set_transformer,Phone F,0
+Phone F | F/Plastique regle metal 2.wav,Phone F,Phone F | plastic ruler,polymer,metal,metal,metal,P6_set_transformer,Phone F,0
+Phone F | F/Plastique regle metal 3.wav,Phone F,Phone F | plastic ruler,polymer,metal,metal,metal,P6_set_transformer,Phone F,0
+Phone F | F/Plastique regle plastique 1.wav,Phone F,Phone F | plastic ruler,polymer,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Plastique regle plastique 2.wav,Phone F,Phone F | plastic ruler,polymer,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Plastique regle plastique 3.wav,Phone F,Phone F | plastic ruler,polymer,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Textile Jean Metal 1.wav,Phone F,Phone F | jeans,textile,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Textile Jean doigt 1.wav,Phone F,Phone F | jeans,textile,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Textile Jean doigt 2.wav,Phone F,Phone F | jeans,textile,metal,metal,metal,P6_set_transformer,Phone F,0
+Phone F | F/Textile Jean metal 2.wav,Phone F,Phone F | jeans,textile,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Textile Jean plastic 1.wav,Phone F,Phone F | jeans,textile,metal,metal,metal,P6_set_transformer,Phone F,0
+Phone F | F/Textile Jean plastic 2.wav,Phone F,Phone F | jeans,textile,metal,metal,metal,P6_set_transformer,Phone F,0
+Phone F | F/Textile Jean plastic 3.wav,Phone F,Phone F | jeans,textile,polymer,polymer,polymer,P6_set_transformer,Phone F,0
+Phone F | F/Wood 1.wav,Phone F,Phone F | wood (unknown object),wood,wood,wood,wood,P6_set_transformer,Phone F,0
+Phone F | F/Wood 2.wav,Phone F,Phone F | wood (unknown object),wood,wood,wood,wood,P6_set_transformer,Phone F,0
