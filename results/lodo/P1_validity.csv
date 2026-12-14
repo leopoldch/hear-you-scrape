@@ -1,0 +1,3 @@
+dataset,surfaces,chance,top1,top1 / chance,excluded friction,excluded tap,note,mean rank,mean rank chance,control same-surface cos,control other-surface cos,pairs with 2 instances,pass
+TUM,0,,,0.0,372,1,every recording excluded (< 100 events): the test cannot be run,,,,,,False
+SENS3,29,0.034482758620689655,0.10344827586206896,3.0,2,11,,13.862068965517242,15.0,0.018475508004905144,-0.019416258196175314,38.0,True
