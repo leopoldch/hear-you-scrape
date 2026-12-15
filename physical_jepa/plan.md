@@ -117,3 +117,14 @@ Cet ajout est écrit avant tout résultat de J7c, alors que J7 est en cours. Il 
   - D disparaît dans les plis LMT108, LMT69 et SENS3, où il ne reste au plus qu'un jeu du groupe.
   - **Comparaison principale** : J7c contre J7b sur l'intersection des cibles où D existe (ne contient pas 0 → effet de D). Les contrôles C1 et C2 restent ceux de J7.
 - **Test de forme** avant le run : nombre d'arêtes D, appariement des noms de `measured_friction.csv` avec les surfaces du banc (les noms non appariés sont comptés et écrits).
+
+### Confirmation et précisions de J7c (15/12, 12:30 EST, avant tout résultat de J7c)
+
+- **Confirmé par Léo le 15/12 à 17:15 UTC** (« oui go on continues et le but c'est de respecter les plans au mieux », relayé par sa session). Groupe D : HaTT, LMT69, SENS3, Devillard ; TUM et Cluster exclus.
+- **Ce qui entre réellement dans J7c**, sur les fenêtres du banc, mêmes 10 cibles que J7b :
+  - HaTT n'a pas de son (accélération, force et position seulement) : aucune arête audio.
+  - Devillard n'est pas dans les fenêtres du banc : l'ajouter changerait le jeu d'entraînement de J7c par rapport à J7b et casserait la comparaison. Il sera traité dans un ajout séparé.
+  - Les arêtes D de J7c sont donc LMT69 ↔ SENS3. Les noms de `measured_friction.csv` correspondent aux identifiants du banc : 20 sur 20 pour LMT69, 30 sur 30 pour SENS3.
+- **Calcul du rang centile** : sur toutes les surfaces du jeu dans `measured_friction.csv` (69 pour LMT69, 50 pour SENS3), pas seulement celles du banc.
+- **Tirage** : le tirage hiérarchique de J7b, où D devient un niveau de plus pour la paire de dispositifs LMT69–SENS3.
+- **Lancement** après la fin de J7 et des mesures. Test de forme sur Cluster, avec comptage des arêtes D par pli.

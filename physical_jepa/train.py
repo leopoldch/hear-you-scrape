@@ -28,7 +28,8 @@ device = H.device
 OUT = Path("results/physical_jepa")
 FAMILIES = lodo.FAMILIES
 TARGETS = lodo.TARGETS
-WEIGHT = {"A": 1.0, "B": 1.0, "C": 0.6}
+WEIGHT = {"A": 1.0, "B": 1.0, "C": 0.6, "D": 0.3}
+D_GROUP = ["HaTT", "LMT69", "SENS3", "Devillard"]  # plan addendum 15/12 11:00, confirmed by Léo 17:15 UTC
 assert len(H.TWIN_PAIRS) == 20, "run with TWINS20=1 (the 20th twin is confirmed, plan 15/12)"
 
 # ------------------------------------------------------------------ recordings, tools, edges
@@ -57,6 +58,31 @@ def fold_edges(target):
     drop = {target} | set(H.partner(target))
     e = e[e.a.isin(bench) & e.b.isin(bench) & ~e.dataset_a.isin(drop) & ~e.dataset_b.isin(drop)]
     return e.reset_index(drop=True)
+
+
+def d_edges():
+    """Level D (plan addendum 15/12): same bench family, two datasets of D_GROUP, |delta friction percentile| <= 0.05,
+    the percentile taken inside each dataset over every surface of cache/measured_friction.csv."""
+    m = pd.read_csv("cache/measured_friction.csv")
+    m = m[m.dataset.isin(D_GROUP)].copy()
+    m["rank"] = m.groupby("dataset").friction.rank(pct=True)
+    m["surface"] = m.dataset + " | " + m.surface.astype(str)
+    fam = info.drop_duplicates("surface").set_index("surface").family
+    m = m[m.surface.isin(fam.index)]
+    m["family"] = fam.loc[m.surface].to_numpy()
+    rows = []
+    for a in m.itertuples():
+        for b in m.itertuples():
+            if a.dataset < b.dataset and a.family == b.family and a.family in FAMILIES and abs(a.rank - b.rank) <= 0.05:
+                rows.append({"level": "D", "a": a.surface, "b": b.surface, "dataset_a": a.dataset, "dataset_b": b.dataset})
+    return pd.DataFrame(rows, columns=["level", "a", "b", "dataset_a", "dataset_b"])
+
+
+def fold_edges_with_d(target):
+    drop = {target} | set(H.partner(target))
+    d = d_edges()
+    d = d[~d.dataset_a.isin(drop) & ~d.dataset_b.isin(drop)]
+    return pd.concat([fold_edges(target), d], ignore_index=True)
 
 
 # ------------------------------------------------------------------ samplers (each returns draw(n) -> (a, b, w))
@@ -321,7 +347,7 @@ def j6():
 def sampler_for(arm, target, rng):
     if arm == "J7d":
         return family_sampler(target, rng)
-    e = fold_edges(target)
+    e = fold_edges_with_d(target) if arm == "J7c" else fold_edges(target)
     if arm == "J7a":
         e = e[e.level.isin(["A", "B"])]
     return graph_sampler(e, rng, weighted=arm == "J7bw", random_partner=arm == "C1", intra=arm in ("C2", "SUP"))
@@ -387,6 +413,17 @@ def smoke():
         Z = train(twin_sampler(arm, H.TWIN_PAIRS, np.ones(len(info), bool), rng), 0, predictor=arm.split("-")[1], steps=20,
                   allowed=np.ones(len(info), bool))
         print("smoke", arm, Z.shape, flush=True)
+    if len(sys.argv) > 2:  # smoke of the arms named on the command line only (e.g. J7c after the addendum)
+        for arm in sys.argv[2:]:
+            draw = sampler_for(arm, "Cluster", rng)
+            a, b, w = draw(8)
+            Z = train(draw, 0, steps=20)
+            print("smoke", arm, Z.shape, "pairs", list(zip(dataset[a[:3]], dataset[b[:3]])), flush=True)
+        d = d_edges()
+        print("D edges", len(d), d.groupby(["dataset_a", "dataset_b"]).size().to_dict(), flush=True)
+        for t in TARGETS:
+            print("fold", t, fold_edges_with_d(t).level.value_counts().to_dict(), flush=True)
+        return
     for arm in ["J7a", "J7b", "J7bw", "J7d", "C1", "C2", "SUP"]:
         draw = sampler_for(arm, "SENS3", rng)
         a, b, w = draw(8)
