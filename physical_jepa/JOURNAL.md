@@ -27,3 +27,12 @@ Ce journal commence avec la mission du 15/12 ; il garde aussi les résultats né
   - les autres plis gardent les 70 arêtes.
 - **Le niveau B** n'existe qu'à l'intérieur d'un même téléphone : l'outil change, le micro non. Le téléphone du collègue n'est pas compté, parce que ses noms désignent un matériau et non un objet.
 - **Conséquence (§14) :** on ne fabrique pas de correspondances. J7a-J7c ne peuvent relier que des dispositifs à outil rigide. Les transferts vers le doigt (SENS3) et vers les téléphones devront venir des objectifs indépendants du graphe (J9-J11), ou de nouvelles acquisitions (même objet, plusieurs téléphones et outils). Il faudra aussi revoir le graphe quand Cluster brut, Devillard et HaTT arriveront.
+
+## 15/12, après-midi : plan verrouillé, puis lancement de J6 et J7
+
+- **Phase 1 close.** La règle d'arrêt s'applique à J5 : il ne bat pas J0-apparié avec le CNN à 20 jumelles (+0,047 [−0,008 ; 0,108]), et la part du jeu ne baisse pas. Détails dans `PHYSICAL_LEJEPA_2026-12-15.md` (14:50), commit 02eb2d2.
+- **`physical_jepa/plan.md` verrouillé** au commit ff9f702, avant tout résultat : J6 (P1, P2 contre J0m-P1), J7a, J7b, J7b-w, J7d, contrôles C1 et C2, et une référence supervisée. J7c n'est pas calculable, car le niveau D est vide.
+- **`physical_jepa/train.py`** au commit 1f3fd6d. Test de forme de 20 pas : les 10 bras passent.
+  - Arêtes par pli : 20 A, 8 B et entre 23 et 59 C. Les plis LMT n'ont plus d'arête A.
+  - Bug corrigé pendant le test, avant tout résultat : le contexte FiLM de P2 piochait dans les surfaces retenues, ce qui faisait aussi un tirage vide. Il se limite désormais aux fenêtres autorisées du run, conformément au plan.
+- **Lancé à 07:30 EST sur le hub** (pid de la chaîne : 1939006) : J6, puis J7 (C2, J7b, C1, J7a, J7d, J7b-w, SUP), puis les mesures. Journaux : `logs/pj_{j6,j7,measures}.log`.
