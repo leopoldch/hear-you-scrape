@@ -216,3 +216,12 @@ Cet ajout est écrit avant tout run qui utilise Devillard. Il ne change aucun br
   - chaque bras contre Dev-J5 (J6-Dev, déjà mesuré).
   - Un gain doit avoir une borne basse > 0.
   - On rapporte aussi la part de la personne dans z_mat, et la prédiction de v et F depuis z_mat comparée à z_setup : un z_mat qui code le geste est un raccourci.
+
+### J8a : vérification des amplitudes (15/12, 17:30 EST, avant le run, aucun score regardé)
+- Pli Cluster, 200 pas. Norme moyenne du gradient de chaque terme pondéré sur l'encodeur :
+  - L_pred : 0,577 ;
+  - 0,5 L_mat : 0,066, soit 0,115 fois L_pred ;
+  - 0,02 SIGReg : 0,754, soit 1,3 fois L_pred.
+- Tous les termes sont dans la bande [0,1 ; 10] × L_pred : **les coefficients de la mission sont gardés** (1 ; 0,5 ; 0,02).
+- Lignes autorisées pour le contexte et l'entraînement : celles de J7, c'est-à-dire tous les jeux sauf la cible et son partenaire. C'était `lodo.split_for` dans la première version, corrigé au test de forme.
+- Fichier : `results/physical_jepa/J8a_amplitudes.csv`.
