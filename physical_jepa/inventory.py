@@ -32,8 +32,12 @@ GENERIC = {"fabric", "textile", "cloth", "wood", "wooden", "metal", "plastic", "
 
 # What each dataset records, from the archives listed on 15/12 (PHYSICAL_LEJEPA V2) and the dataset descriptions.
 SETUPS = {
-    "Cluster": dict(contact_type="unknown", tool_material="unknown", available_modalities="audio (raw data not on the hub yet)",
-                    available_actions="sliding", available_physical_properties="unknown", metadata_source="families.csv"),
+    "Cluster": dict(contact_type="machine-driven probe (Ender S1 3-axis machine, load cell)", tool_material="unknown (probe)",
+                    available_modalities="audio 44.1 kHz (noise cancelled);acceleration 3 axes 6 kHz "
+                                         "(raw audio, force, position, images exist but are not on the hub)",
+                    available_actions="sliding: 8 directions x 5 speeds (20-60 mm/s) x 2 normal forces (0.5, 1 N) x 2 passes",
+                    available_physical_properties="static and dynamic friction coefficients (texture_list.xlsx)",
+                    metadata_source="families.csv;texture_list.xlsx;README.md (raw data, 15/12)"),
     "LMT108": dict(contact_type="hand-held tool", tool_material="unknown (rigid tip)",
                    available_modalities="audio;acceleration(3 axes);friction force(FSR1,FSR2);metal detection;reflectance;photos",
                    available_actions="sliding;tapping", available_physical_properties="friction force;metal detection;reflectance",
@@ -117,11 +121,20 @@ def main():
     with open(ROOT / "families.csv") as f:
         fam = list(csv.DictReader(f))
     names = {"cluster": "Cluster", "lmt108": "LMT108", "sens3": "SENS3", "hatt": "HaTT"}
+    raw = ROOT / "data/cluster/cluster_haptic_texture_dataset"
+    cluster = pd.read_excel(raw / "texture_list.xlsx").set_index("Texture_id") if (raw / "texture_list.xlsx").exists() else None
     for r in fam:
         if r["dataset"] in names:
             d = names[r["dataset"]]
             family = r["family"] or family_of.get(f"{d} | {r['surface']}", "")
-            add(d, r["surface"], r["name"].strip(), family)
+            extra = {}
+            if d == "Cluster" and cluster is not None and int(r["surface"]) in cluster.index:  # key = Texture_id (names repeat)
+                t = cluster.loc[int(r["surface"])]
+                extra = dict(source_category=str(t["Category"]).strip(), source_subcategory=str(t["Sub Category"]).strip(),
+                             static_friction=float(t["Static friction coefficient"]),
+                             dynamic_friction=float(t["Dynamic friction coefficient"]),
+                             raw_recordings_on_hub=len(list((raw / "sensor_data/audio" / str(int(r["surface"]))).glob("*.wav"))))
+            add(d, r["surface"], r["name"].strip(), family, **extra)
     # LMT69: its names are LMT codes (no families.csv rows)
     for s in sorted(info[info.dataset == "LMT69"].surface.unique()):
         n = s.split(" | ")[1]
