@@ -170,9 +170,112 @@ def smoke():
         print("smoke", arm, Z.shape, S.shape, flush=True)
 
 
+# ------------------------------------------------------------------ Devillard (J8b, J8c)
+DEV_ARMS = {"Dev-J8a": ["pred", "mat", "sigreg"], "Dev-J8b": ["pred", "mat", "sigreg", "action"],
+            "Dev-J8c": ["pred", "mat", "sigreg", "action", "decorr"]}
+
+
+def dev_setup():
+    """Switch the module to Devillard: setup = person, the context excludes the texture to predict."""
+    global group_of_rows, owner_of_rows
+    import devillard as D
+    group_of_rows, owner_of_rows = D.subject, D.texture
+    f, v = D.d["force"], D.d["speed"]
+    ok = np.isfinite(f) & np.isfinite(v) & (f > 0) & (v > 0)
+    u = np.zeros((len(f), 3), np.float32)
+    u[ok, 0], u[ok, 1], u[ok, 2] = np.log(v[ok] + 1e-3), np.log(f[ok] + 1e-3), 1.0
+    return D, u
+
+
+def dev_draw(D, allowed, seed):
+    base = D.sampler("Dev-J5", allowed, np.random.default_rng(seed + 100))
+    return lambda n: (*base(n), np.ones(n))
+
+
+DEV_COEF = {"mat": 5.0, "action": 1.0, "decorr": 0.1}  # amplitude rule of the plan (15/12 18:20), applied once
+
+
+def dev(arms=None):
+    D, u = dev_setup()
+    COEF.update(DEV_COEF)
+    arms = arms or list(DEV_ARMS)
+    (D.OUT / "runs").mkdir(parents=True, exist_ok=True)
+    for seed in [0, 1, 2]:
+        for f, held in enumerate(D.folds()):
+            for arm in arms:
+                out = D.OUT / "runs" / f"{arm}_{seed}_{f}.csv"
+                if out.exists():
+                    continue
+                allowed = ~np.isin(D.subject, held)
+                Z, _ = fit(dev_draw(D, allowed, seed), D.AUDIO, allowed, seed, DEV_ARMS[arm], gesture_of=u if arm != "Dev-J8a" else None)
+                D.evaluate(Z, held).assign(method=arm, seed=seed, fold=f).to_csv(out, index=False)
+                print("done", arm, seed, f, flush=True)
+    rows = []
+    for seed in [0, 1, 2]:
+        for arm in arms:
+            everything = np.ones(len(D.subject), bool)
+            Z, S = fit(dev_draw(D, everything, seed), D.AUDIO, everything, seed, DEV_ARMS[arm], gesture_of=u if arm != "Dev-J8a" else None)
+            rows.append({"representation": f"{arm} seed {seed}", "person variance share (z_mat)": D.person_share(Z),
+                         "person probe bacc (z_mat)": D.person_probe(Z), "effective rank (z_mat)": D.effective_rank(Z),
+                         **gesture_r2(Z, S, u, D)})
+            print(rows[-1], flush=True)
+    pd.DataFrame(rows).to_csv(D.OUT / "J8dev_measures.csv", index=False)
+    dev_summary()
+
+
+def gesture_r2(Z, S, u, D):
+    """How well log speed and log force are read from z_mat and from z_setup (ridge, 5 folds grouped by person)."""
+    from sklearn.linear_model import RidgeCV
+    from sklearn.model_selection import GroupKFold, cross_val_predict
+    from sklearn.metrics import r2_score
+    ok = u[:, 2] == 1
+    out = {}
+    for name, X in [("z_mat", Z), ("z_setup", S)]:
+        for k, var in [(0, "log speed"), (1, "log force")]:
+            pred = cross_val_predict(RidgeCV(alphas=np.logspace(-2, 3, 6)), X[ok], u[ok, k], groups=D.subject[ok], cv=GroupKFold(5))
+            out[f"R2 {var} from {name}"] = r2_score(u[ok, k], pred)
+    return out
+
+
+def dev_summary():
+    import devillard as D
+    t = pd.concat(pd.read_csv(p) for p in sorted((D.OUT / "runs").glob("*.csv")))
+    t["correct"] = t.texture == t.answer
+    cells = t.groupby(["method", "texture", "subject"]).correct.mean().unstack(0).reset_index()
+    rng = np.random.default_rng(0)
+    rows = []
+    for arm, ctrl in [("Dev-J8b", "Dev-J8a"), ("Dev-J8c", "Dev-J8b"), ("Dev-J8a", "Dev-J5"), ("Dev-J8b", "Dev-J5"), ("Dev-J8c", "Dev-J5")]:
+        if arm not in cells or ctrl not in cells:
+            continue
+        bacc = lambda c, col: c.groupby("texture")[col].mean().mean()  # noqa: E731
+        boot = [bacc(pick, arm) - bacc(pick, ctrl) for pick in (cells.iloc[rng.integers(0, len(cells), len(cells))] for _ in range(2000))]
+        rows.append({"arm": arm, "control": ctrl, "bacc arm": bacc(cells, arm), "bacc control": bacc(cells, ctrl),
+                     "diff": bacc(cells, arm) - bacc(cells, ctrl), "low": np.percentile(boot, 2.5), "high": np.percentile(boot, 97.5)})
+    s = pd.DataFrame(rows)
+    s["beats"] = s.low > 0
+    s.to_csv(D.OUT / "J8dev_summary.csv", index=False)
+    print(s.round(3).to_string(index=False))
+
+
+def dev_amplitudes():
+    D, u = dev_setup()
+    held = D.folds()[0]
+    allowed = ~np.isin(D.subject, held)
+    t = fit(dev_draw(D, allowed, 0), D.AUDIO, allowed, 0, DEV_ARMS["Dev-J8c"], gesture_of=u, steps=200, report=True)
+    print("Devillard J8c, gradient norm on the encoder of each weighted term (mean over steps 0-200):")
+    print(t.mean().round(4).to_string())
+    print("windows with a measured gesture:", int(u[:, 2].sum()), "of", len(u))
+    t.to_csv(T.OUT / "J8dev_amplitudes.csv", index=False)
+    for arm in DEV_ARMS:
+        Z, S = fit(dev_draw(D, allowed, 0), D.AUDIO, allowed, 0, DEV_ARMS[arm], gesture_of=u if arm != "Dev-J8a" else None, steps=20)
+        print("smoke", arm, Z.shape, S.shape, len(D.evaluate(Z, held)), flush=True)
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
-    {"amplitudes": amplitudes, "smoke": smoke}.get(c, lambda: None)()
+    {"amplitudes": amplitudes, "smoke": smoke, "dev_amplitudes": dev_amplitudes, "dev_summary": dev_summary}.get(c, lambda: None)()
+    if c == "dev":
+        dev(sys.argv[2:] or None)
     if c == "j8a":
         j8a(sys.argv[2:])
     elif c == "measures":

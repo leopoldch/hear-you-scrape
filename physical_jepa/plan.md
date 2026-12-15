@@ -225,3 +225,17 @@ Cet ajout est écrit avant tout run qui utilise Devillard. Il ne change aucun br
 - Tous les termes sont dans la bande [0,1 ; 10] × L_pred : **les coefficients de la mission sont gardés** (1 ; 0,5 ; 0,02).
 - Lignes autorisées pour le contexte et l'entraînement : celles de J7, c'est-à-dire tous les jeux sauf la cible et son partenaire. C'était `lodo.split_for` dans la première version, corrigé au test de forme.
 - Fichier : `results/physical_jepa/J8a_amplitudes.csv`.
+
+### J8b et J8c (Devillard) : vérification des amplitudes (15/12, 18:20 EST, avant le run, aucun score regardé)
+- Pli de personnes 0, bras Dev-J8c (tous les termes), 200 pas. Norme du gradient de chaque terme pondéré sur l'encodeur :
+  - L_pred : 0,622 ;
+  - 0,5 L_mat : 0,032, soit 0,051 fois L_pred ;
+  - 0,02 SIGReg : 0,804, soit 1,29 fois L_pred ;
+  - 0,1 L_action : 0,027, soit 0,044 fois L_pred ;
+  - 0,01 L_decorr : 0,041, soit 0,065 fois L_pred.
+- Le geste est mesuré dans 7 522 fenêtres sur 8 000 ; les autres sont masquées.
+- **Règle appliquée, une seule fois** : les termes sous 0,1 × L_pred ont leur coefficient multiplié par 10.
+  - Sur Devillard : **L_mat 5, L_action 1, L_decorr 0,1** ; SIGReg reste à 0,02.
+  - Le banc (J8a) garde 0,5 pour L_mat, puisque sa vérification était dans la bande.
+- Fichier : `results/physical_jepa/J8dev_amplitudes.csv`.
+- Lancement : après J8a et ses mesures (même GPU).
