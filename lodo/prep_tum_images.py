@@ -47,7 +47,9 @@ def download(names):
         if not signals.exists():
             kept = {f: getattr(recording, f) for f in SIGNALS + PHYSICS + LABELS if hasattr(recording, f)}
             np.savez(signals, has_physics=True, **kept)
-        np.savez(photos, **{f: small(getattr(recording, f)) for f in PHOTOS if hasattr(recording, f)},
+        kept = {f: getattr(recording, f) for f in PHOTOS if hasattr(recording, f)}
+        kept = {f: v for f, v in kept.items() if np.asarray(v).ndim == 3 and min(np.asarray(v).shape[:2]) > 0}  # some are empty
+        np.savez(photos, **{f: small(v) for f, v in kept.items()},
                  materialID=str(getattr(recording, "materialID", "")), instance=str(getattr(recording, "instance", "")))
         print(photos.name, flush=True)
 
