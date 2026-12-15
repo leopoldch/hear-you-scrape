@@ -1,0 +1,100 @@
+# Physical JEPA : plan verrouillé, partie 1 (J6, J7, référence supervisée)
+
+**Verrouillé le 15/12/2026, avant tout résultat de J6 ou de J7.** Référence : `PHYSICAL_JEPA_MISSION.md`. Ce qui
+s'y oppose ici est une erreur de ma part, et c'est la mission qui l'emporte. Toute modification après un résultat sera
+datée et justifiée dans `physical_jepa/JOURNAL.md`, et ne touchera jamais un seuil.
+
+Ce qui est déjà acquis et ne sera pas refait :
+- J0, J0-apparié et J5 (têtes CLAP et CNN, 19 et 20 jumelles). La ligne J5 est fermée par la règle d'arrêt (`PHYSICAL_LEJEPA_2026-12-15.md`, 15/12 14:50).
+- L'inventaire et le graphe (`results/physical_jepa/{inventory,graph}`).
+
+Statut : **étude comparative exploratoire**. Les résultats LODO du banc sont déjà connus. Une validation confirmatoire demandera de nouvelles acquisitions (§13 de la mission).
+
+## 1. Encodeur, prédicteur, perte (communs)
+
+- **Encodeur E1** = le CNN de `lodo/lejepa_cnn.py` : log-mel 64 bandes, 4 blocs conv, sortie de 256 dimensions. C'est la représentation évaluée.
+- **Projecteur** : MLP 256 → 1 024 → 1 024 → 128, avec BatchNorm et ReLU.
+- **Fenêtres** : celles du banc (0,5 s, 16 kHz, `cache/sound_windows.npz` et autres, via `mixed_sources.load_everything`). On n'utilise que les surfaces du banc : les arêtes vers des surfaces hors banc sont retirées et comptées.
+- **Prédicteurs (§5.2)** :
+  - P0 = identité. C'est l'alignement direct, comme LeJEPA.
+  - P1 = MLP résiduel à deux couches, z + W2·GELU(W1·z), cachée 512, sur l'espace projeté (128).
+  - P2 = P1 modulé par FiLM, avec le contexte du dispositif de la vue prédite. **Contexte du dispositif d = la moyenne des projections d'un tirage de 32 fenêtres d'AUTRES surfaces de d** (sans gradient), tiré à chaque pas.
+- **Perte (§5.3)** :
+  - L_pred = ½ [‖P(z_A, c_B) − z_B‖² + ‖P(z_B, c_A) − z_A‖²] / 128, pondérée par les poids des arêtes : Σ w_i L_i / Σ w_i.
+  - Plus λ · SIGReg sur z_A et z_B (avant le prédicteur), avec λ = 0,02.
+  - SIGReg est recopié de `stable_pretraining` (`lodo/lejepa_heads.py`). Avec P0, c'est la perte J5 : la moyenne des deux vues comme centre, au facteur ½ près.
+- **Entraînement (§9)** :
+  - AdamW, lr 1e-3, weight decay 0,05 ;
+  - lr en cosinus avec 5 % de warmup ;
+  - lots de 128 paires, 3 000 pas, clipping 1,0 ;
+  - bf16 en autocast sur le GPU ;
+  - graines 0, 1, 2 ;
+  - on garde le dernier état (aucune sélection sur une cible).
+- **Reprise** : chaque run (bras, cible, graine) écrit son fichier ; un fichier existant est sauté.
+- **Test de forme de 20 pas** avant chaque bras.
+
+## 2. Expériences
+
+| ID | Paires positives | Prédicteur | Données |
+|---|---|---|---|
+| J0m-P1 | contrôle C2 de J6 : deux fenêtres d'un même enregistrement, mêmes surfaces jumelles | P1 | jumelles LMT69 et LMT108 (20) |
+| J6-P1 | même surface jumelle, LMT69 ↔ LMT108 | P1 | idem |
+| J6-P2 | idem | P2 | idem |
+| J7a | arêtes A + B du graphe du pli (même surface physique entre dispositifs ; même objet nommé, outils différents dans un téléphone) | P0 | graphe du pli |
+| J7b | A + B + C (plus « même matériau précis, objets différents ») | P0 | graphe du pli |
+| J7b-w | J7b, tirage pondéré par la confiance (au lieu d'uniforme par paire de dispositifs) | P0 | graphe du pli |
+| J7c | J7b + D | P0 | **non calculable** : D est vide (aucune propriété comparable entre jeux). On l'écrit, on ne le lance pas. |
+| J7d | E seulement (même famille, deux jeux différents) : contrôle faiblement supervisé | P0 | sources du pli |
+| C1 | paires aléatoires : pour J7b, le partenaire de chaque surface est remplacé par une surface au hasard du même dispositif partenaire (mêmes paires de dispositifs, même budget) | P0 | graphe du pli |
+| C2 | contrôle apparié de J7b : mêmes surfaces, paires intra-enregistrement | P0 | surfaces touchées par J7b |
+| SUP | référence supervisée (§8) : même encodeur, mêmes fenêtres sources que C2, même budget, entropie croisée sur la famille (tête linéaire 256 → 4), équilibrée par famille | — | surfaces touchées par J7b |
+
+- **Tirage hiérarchique (§4.4)**, pour J7a, J7b, C1 et C2 : une paire de dispositifs (uniforme), puis un niveau présent pour cette paire (uniforme), puis une arête, puis un enregistrement de chaque surface, puis une fenêtre de chaque.
+- **J7b-w** : tirage d'une arête avec une probabilité proportionnelle à son poids (A 1,0, B 1,0, C 0,6), puis enregistrement et fenêtre.
+- **J7d** : une paire de jeux, une famille commune, une surface de chaque, puis enregistrement et fenêtre.
+- **Arêtes B** : les deux vues sont deux enregistrements du même objet faits avec deux outils différents. Les « dispositifs » de B sont les couples (téléphone, outil).
+
+## 3. Évaluation (identique pour toutes les expériences)
+
+- **Pour chaque cible des 10** (Cluster, LMT108, LMT69, SENS3, TUM, Greatest Hits, Freesound, téléphone pilote, téléphone du collègue, Phone F) :
+  - le graphe est reconstruit sans la cible et sans son partenaire (LMT69 ↔ LMT108) ;
+  - l'encodeur est appris sur les sources seules.
+  - Un pli sans paire valide est écrit « non calculable ». Les comparaisons se font alors sur l'intersection exacte des cibles, avec la couverture indiquée.
+- **Lecture** : encodeur gelé, puis un vecteur par enregistrement (moyenne des fenêtres), puis la sonde de L7 (logistique C = 0,1, équilibrée, StandardScaler) apprise sur les enregistrements d'entraînement de `lodo.split_for(cible)`.
+  - **Inductif** : aucune statistique de la cible ; le StandardScaler est ajusté sur les sources.
+  - **Transductif** : chaque jeu, cible comprise, est centré sur sa propre moyenne avant la sonde. Aucune étiquette n'est utilisée.
+  - Les deux sont rapportés séparément, jamais mélangés.
+  - **Sortie stricte à 4 familles (lecture principale)** ; la convention historique (familles présentes) est rapportée à côté.
+- **Mesures** :
+  - balanced accuracy matériau ;
+  - précision de la sonde « jeu » (5 plis groupés par surface) ;
+  - part de variance du jeu et part de variance de la famille (sur les vecteurs par enregistrement de tout le banc, avec un encodeur appris sans pli) ;
+  - retrouvaille des jumelles (percentile, sur les 20 jumelles, 5 plis, comme pour J5) ;
+  - rang effectif (exponentielle de l'entropie des valeurs singulières normalisées) ;
+  - CKA linéaire LMT69 ↔ LMT108 sur les jumelles.
+- **Intervalles** : bootstrap apparié par objet physique (la surface ; pour Greatest Hits, la vidéo), 2 000 tirages, moyenne des 3 graines.
+
+## 4. Critères
+
+**Classement (seuils inchangés du plan LODO)**, contre L0, en lecture stricte à 4 sorties et séparément en inductif et en transductif :
+- Public-6 ≥ 0,50 ;
+- Hard (Cluster, SENS3, TUM) ≥ 0,40 ;
+- Worst ≥ 0,35 ;
+- gain Macro ≥ +0,05 avec une borne basse > 0 ;
+- au moins 7 cibles sur 10 améliorées.
+
+On rapporte aussi le gain contre la meilleure référence qui utilise exactement les mêmes données (C2 et SUP).
+
+**Scientifique :**
+- **J6** (apport du prédicteur) : J6-P1 ou J6-P2 bat J0m-P1 si la retrouvaille des jumelles s'améliore (borne basse de la différence appariée > 0), si la part du jeu baisse et si la part de la famille ne baisse pas.
+- **J7 (H1)** : J7b bat C1 **et** C2 en balanced accuracy LODO (Macro strict, borne basse > 0, sur l'intersection des cibles calculables), sans baisse de la part de la famille.
+  - J7a et J7d permettent de séparer l'apport des correspondances exactes de celui de la famille seule.
+  - Si J7d fait aussi bien que J7b, le gain vient de la supervision faible, pas des correspondances physiques.
+- **Une baisse de l'information sur le dispositif sans gain sur la matière n'est pas un succès.**
+
+## 5. Ordre et budget
+
+1. **J6 et J0m-P1** : alignement des jumelles (5 plis × 3 graines × 3 bras) et information sur le capteur. Pas de lecture LODO, car les jumelles disparaissent dans les plis LMT et le prédicteur n'est pas évalué en classification.
+2. **J7a, J7b, J7b-w, J7d, C1, C2, SUP** : LODO, 10 cibles × 3 graines (environ 3 min par run sur la tranche MIG), puis les mesures de représentation.
+3. Si J6 montre un apport du prédicteur, J7b-P1 ou J7b-P2 sera pré-enregistré à part.
+4. E2 (CNN 1D + Transformer) seulement pour confirmer un résultat intéressant, pré-enregistré à part.
