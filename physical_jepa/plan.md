@@ -128,3 +128,44 @@ Cet ajout est écrit avant tout résultat de J7c, alors que J7 est en cours. Il 
 - **Calcul du rang centile** : sur toutes les surfaces du jeu dans `measured_friction.csv` (69 pour LMT69, 50 pour SENS3), pas seulement celles du banc.
 - **Tirage** : le tirage hiérarchique de J7b, où D devient un niveau de plus pour la paire de dispositifs LMT69–SENS3.
 - **Lancement** après la fin de J7 et des mesures. Test de forme sur Cluster, avec comptage des arêtes D par pli.
+
+## Ajout daté du 15/12/2026, 13:15 EST : Devillard (J6-Dev maintenant, J9-Dev après J8)
+
+Cet ajout est écrit avant tout run qui utilise Devillard. Il ne change aucun bras de J6 ni de J7.
+
+**Données** : `~/hys-prep/devillard/windows.npz`, produit par `physical_jepa/prep_devillard.py`.
+- 10 personnes × 10 textures × 5 essais × 16 fenêtres de 0,5 s, soit 8 000 fenêtres.
+- Canal son 0 (micro dirigé vers la texture) et canal de vibration 2, à 16 kHz, chaque fenêtre divisée par son RMS.
+- Les noms des textures viennent de Fig. 2 de Sci Data 2025.
+
+### J6-Dev : même surface, autre doigt (question de J6 avec de vraies correspondances nombreuses)
+
+- **Encodeur** : E1 appris depuis zéro sur le son de Devillard seul, avec le même projecteur, la même SIGReg (λ = 0,02), le même optimiseur et le même budget que J6 (3 000 pas, 128 paires). P0, car J6 n'a montré aucun apport du prédicteur.
+- **Bras** :
+  - Dev-J0m : deux fenêtres du même essai (contrôle apparié) ;
+  - Dev-J5 : même texture, deux personnes différentes ;
+  - Dev-C1 : texture au hasard, personne différente (mêmes marges) ;
+  - Dev-SUP : entropie croisée sur les 10 textures, même encodeur et même budget, pour situer l'apport des paires par rapport à la supervision directe.
+- **Plis** : 5 plis de personnes (2 personnes tenues à l'écart), graines 0, 1 et 2. Les personnes tenues à l'écart ne servent jamais à l'entraînement.
+- **Mesure principale** : reconnaissance de la texture pour les personnes tenues à l'écart.
+  - Un vecteur moyen par essai ; plus proche centroïde (cosinus) parmi les 10 textures, centroïdes calculés sur les essais des personnes d'entraînement ; hasard 0,10.
+  - Balanced accuracy, intervalle par bootstrap apparié sur les cellules (texture, personne), 2 000 tirages, moyenne des 3 graines.
+- **Mesures secondaires** :
+  - part de variance de la personne (l'équivalent du « dispositif » ici) ;
+  - sonde « personne » (5 plis groupés par texture) ;
+  - rang effectif.
+- **Critère** : Dev-J5 bat Dev-J0m ET Dev-C1 si la différence appariée a une borne basse > 0. Il est rapporté à côté de Dev-SUP.
+  - Une baisse de l'information sur la personne sans gain sur la texture n'est pas un succès.
+- **Limite connue** : Dev-J5 utilise l'identité de la texture pour former ses paires, donc c'est une supervision faible. La question est de savoir si l'alignement de vues se généralise à de nouveaux doigts aussi bien que la supervision, pas s'il bat le hasard.
+
+### J9-Dev : son ↔ vibration du même contact (après J8, ordre §14 de la mission)
+
+- **Deux encodeurs E1 appris depuis zéro**, un pour le son (canal 0) et un pour la vibration (canal 2), chacun avec son projecteur.
+- **Perte** : L_AV = ½ [‖P_a→v(z_a) − z_v‖² + ‖P_v→a(z_v) − z_a‖²] / 128, avec P = P1 (MLP résiduel), plus SIGReg sur z_a et z_v.
+- **Bras** :
+  - synchrones (même fenêtre temporelle) ;
+  - même surface, autre essai de la même personne ;
+  - paires au hasard (contrôle).
+- **Plis et mesure** : les mêmes que J6-Dev, appliqués à l'encodeur du son seul. Le son est la seule entrée à l'inférence.
+- **Mesure secondaire** : retrouver la vibration synchrone parmi 64 fenêtres, chez les personnes tenues à l'écart.
+- **Critère** : les paires synchrones battent les paires au hasard et les paires « même surface », avec une borne basse > 0.
