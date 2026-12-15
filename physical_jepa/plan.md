@@ -169,3 +169,50 @@ Cet ajout est écrit avant tout run qui utilise Devillard. Il ne change aucun br
 - **Plis et mesure** : les mêmes que J6-Dev, appliqués à l'encodeur du son seul. Le son est la seule entrée à l'inférence.
 - **Mesure secondaire** : retrouver la vibration synchrone parmi 64 fenêtres, chez les personnes tenues à l'écart.
 - **Critère** : les paires synchrones battent les paires au hasard et les paires « même surface », avec une borne basse > 0.
+
+## Ajout daté du 15/12/2026, 16:50 EST : J8 (représentation factorisée, mission §6), avant tout run de J8
+
+État de départ, connu au moment d'écrire : H1 n'est pas soutenue sur le banc (J7b ne bat ni C1 ni C2), et J6-Dev passe sur Devillard. La mission (§6.6) demande d'ajouter les pertes une à une : J8a, puis J8b, puis J8c.
+
+**Contrainte de données** : les fenêtres Cluster du banc (« Cluster 0 k ») ne portent ni vitesse, ni force, ni direction : la correspondance avec les fichiers bruts n'est pas connue.
+- Le geste u n'est donc mesuré que pour Devillard (force normale et vitesse du doigt par fenêtre ; pas d'angle) et pour les données brutes de Cluster (hors banc).
+- J8a se fait sur le banc, sans geste. J8b et J8c se font sur Devillard. Un J8b sur Cluster brut demandera un ajout séparé.
+
+### J8a : matière et dispositif, banc LODO (10 cibles × 3 graines)
+- **Encodeur E1** (sortie 256), avec deux têtes linéaires :
+  - z_mat de 128 dimensions ;
+  - z_setup de 64 dimensions.
+  - Le projecteur JEPA (256 → 1 024 → 1 024 → 128) donne z, la représentation de l'observation complète.
+- **Contexte du dispositif B** : moyenne des z_setup de K = 8 fenêtres de 8 surfaces différentes de B. Ces surfaces sont toujours autres que celle à prédire (§6.2), et jamais prises dans la cible du pli. Le contexte est calculé avec gradient (c'est la branche dispositif qui apprend).
+  - Dispositif = le jeu ; pour Phone pilot et Phone F, le jeu aussi.
+- **Prédicteur** : MLP 192 → 512 → 128 (GELU), qui prend [z_mat^A, c_B] et prédit z_B (et réciproquement).
+- **Perte** = L_pred + 0,5 L_mat + 0,02 SIGReg(z_A, z_B) :
+  - L_pred = ½ [‖P(z_mat^A, c_B) − z_B‖² + ‖P(z_mat^B, c_A) − z_A‖²] / 128 ;
+  - L_mat = ‖z_mat^A − z_mat^B‖² / 128.
+  - Pas de décorrélation, pas de perte « dispositif », pas de perte « geste ».
+- **Paires** : le tirage de J7b (A + B + C, même budget : 3 000 pas, 128 paires).
+- **Lecture** : celle du plan §3, mais la sonde ne voit **que z_mat**.
+- **Bras** :
+  - J8a ;
+  - J8a-C1 (paires au hasard de C1, même architecture et même perte).
+- **Critère** : J8a bat J7b ET J8a-C1 en Macro strict transductif (borne basse > 0, intervalle apparié), avec une part du jeu dans z_mat plus basse que dans J7b et une part de la famille qui ne baisse pas.
+- **Vérification des amplitudes (§6.6)** avant le run, sur les sources du pli Cluster, 200 pas :
+  - normes des gradients de chaque terme sur l'encodeur ;
+  - si un terme pondéré dépasse 10 fois L_pred, ou reste sous un dixième de L_pred, son coefficient est divisé ou multiplié par 10 une seule fois, et c'est noté ici avant le run.
+  - Aucun score n'est regardé à cette étape.
+
+### J8b et J8c : avec le geste, sur Devillard (même découpage et même mesure que J6-Dev)
+- **Geste** : u = [log(v + ε), log(F + ε), masque], avec v la vitesse et F la force mesurées sur la fenêtre cible. Il n'y a pas d'angle mesuré.
+  - Le geste entre dans le prédicteur, jamais dans l'encodeur, et il vient de la fenêtre cible (§6.3 : pas extrait du signal cible).
+- **Contexte** : K = 8 fenêtres de la même personne que B, sur d'autres textures que celle à prédire.
+- **Paires** : les mêmes que Dev-J5 (même texture, autre personne).
+- **Bras** :
+  - Dev-J8a : J8a sur Devillard, sans geste ;
+  - Dev-J8b : Dev-J8a avec u dans le prédicteur, plus 0,1 L_action (Huber de û, prédit depuis z_setup, contre u ; métadonnée source déclarée) ;
+  - Dev-J8c : Dev-J8b plus 0,01 L_decorr (covariance entre z_mat et z_setup).
+- **Critère** : comparaisons appariées sur la texture reconnue chez de nouvelles personnes, à partir de z_mat :
+  - Dev-J8b contre Dev-J8a (apport du geste) ;
+  - Dev-J8c contre Dev-J8b (apport de la décorrélation) ;
+  - chaque bras contre Dev-J5 (J6-Dev, déjà mesuré).
+  - Un gain doit avoir une borne basse > 0.
+  - On rapporte aussi la part de la personne dans z_mat, et la prédiction de v et F depuis z_mat comparée à z_setup : un z_mat qui code le geste est un raccourci.
