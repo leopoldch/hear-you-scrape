@@ -3,7 +3,7 @@ devillard,7t,Corrugated cardboard,,paper: outside the 4 families
 devillard,10t,Cotton (T-shirt),textile,same as cluster Cotton
 devillard,18t,Backside carpet,,same as lmt108 G6Carpet (excluded)
 devillard,39t,Medium rubber foam,,foams excluded (lmt108 G7*Foam)
-devillard,44t,Fine copper wire mesh,,meshes excluded (cluster Mesh, lmt108 FineAluminumMesh)
+devillard,44t,Fine copper wire mesh,,"meshes excluded (cluster Mesh, lmt108 FineAluminumMesh)"
 devillard,54t,Kitchen cloth,textile,same as lmt108 G6Towel
 devillard,59t,Sanding cloth Sianor J P 60,,same as cluster Sandpaper (excluded)
 devillard,83t,Ribbed aluminium block,metal,metal

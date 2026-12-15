@@ -1,7 +1,7 @@
 dataset,surfaces,in_bench,recordings_in_bench,generic_names,families
 Cluster,118,72,864,2,unknown:46;wood:35;textile:18;polymer:10;metal:9
 Colleague phone,28,28,28,28,textile:9;metal:9;wood:6;polymer:4
-Devillard,1,0,0,1,unknown:1
+Devillard,10,0,0,0,unknown:7;textile:2;metal:1
 Freesound,4413,4413,4413,4413,metal:2049;wood:1444;polymer:713;textile:207
 Greatest Hits,503,503,1195,503,metal:147;wood:141;polymer:113;textile:102
 HaTT,43,0,0,10,textile:22;polymer:13;metal:5;wood:3
