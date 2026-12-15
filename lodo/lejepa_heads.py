@@ -1,5 +1,6 @@
-"""J0 / J5 of PHYSICAL_LEJEPA_2026-12-15.md: a LeJEPA head on frozen CLAP windows; only the positive pairs change.
-Settings fixed before any score (journal of the plan, 15/12 10:05).
+"""J0 / J0-matched / J5 of PHYSICAL_LEJEPA_2026-12-15.md: a LeJEPA head on frozen CLAP windows; only the positive pairs change.
+Settings fixed before any score (journal of the plan, 15/12 10:05; J0-matched and the 20th twin: 15/12 10:45).
+The CNN of the plan (point 4) reuses align() and lodo_reading() with another trainer (lodo/lejepa_cnn.py).
 
 python lodo/lejepa_heads.py align     cross-sensor alignment on held-out LMT twins + sensor information
 python lodo/lejepa_heads.py lodo      LODO reading with the common probe of L7 -> results/lodo/J0_clap_head, J5_clap_head
@@ -27,7 +28,11 @@ X = np.load(CACHE / "lodo_frozen_clap.npy").astype(np.float32)
 assert len(X) == len(info)
 X /= np.linalg.norm(X, axis=1, keepdims=True) + 1e-12
 XT = torch.tensor(X, device=device)
-TWINS = sorted({s.split(" | ")[1] for s in surface[dataset == "LMT69"]} & {s.split(" | ")[1] for s in surface[dataset == "LMT108"]})
+_exact = sorted({s.split(" | ")[1] for s in surface[dataset == "LMT69"]} & {s.split(" | ")[1] for s in surface[dataset == "LMT108"]})
+TWIN_PAIRS = [(f"LMT69 | {t}", f"LMT108 | {t}") for t in _exact]  # 19 exact names
+if lodo.os.environ.get("TWINS20"):  # added only if the accelerometer check of the plan (15/12 10:45, point 3) passes
+    TWIN_PAIRS.append(("LMT69 | G4Beech", "LMT108 | G4Beech_0"))
+TWIN_NAMES = [a for a, _ in TWIN_PAIRS] + [b for _, b in TWIN_PAIRS]
 
 
 # ---------------------------------------------------- SIGReg, copied from stable_pretraining/methods/lejepa.py
@@ -80,37 +85,48 @@ def head():
 
 # ---------------------------------------------------- positive pairs
 def pairs_j0(allowed, rng):
+    """Two different windows of one recording (bad views)."""
     rows = np.flatnonzero(allowed)
-    groups = pd.Series(rows).groupby(recording[rows]).apply(np.array)
-    groups = [g for g in groups if len(g) >= 2]
+    groups = [g for g in pd.Series(rows).groupby(recording[rows]).apply(np.array) if len(g) >= 2]
+    if not groups:
+        return None
     def draw(n):
         pick = rng.integers(0, len(groups), n)
-        a = np.empty(n, int); b = np.empty(n, int)
+        a, b = np.empty(n, int), np.empty(n, int)
         for k, g in enumerate(pick):
             a[k], b[k] = rng.choice(groups[g], 2, replace=False)
         return a, b
     return draw
 
 
-def pairs_j5(twins, allowed, rng):
-    by = {}
-    for t in twins:
-        left = np.flatnonzero(allowed & (surface == f"LMT69 | {t}"))
-        right = np.flatnonzero(allowed & (surface == f"LMT108 | {t}"))
+def pairs_j0_matched(pairs, allowed, rng):
+    """J0 on exactly the data of J5: the windows of these twin surfaces, positives inside one recording."""
+    names = [a for a, _ in pairs] + [b for _, b in pairs]
+    return pairs_j0(allowed & np.isin(surface, names), rng)
+
+
+def pairs_j5(pairs, allowed, rng):
+    """One window of the surface in LMT69 and one of the same surface in LMT108 (good views)."""
+    by = []
+    for left_name, right_name in pairs:
+        left = np.flatnonzero(allowed & (surface == left_name))
+        right = np.flatnonzero(allowed & (surface == right_name))
         if len(left) and len(right):
-            by[t] = (left, right)
-    names = list(by)
-    if not names:
+            by.append((left, right))
+    if not by:
         return None
     def draw(n):
-        pick = rng.integers(0, len(names), n)
-        a = np.array([rng.choice(by[names[k]][0]) for k in pick])
-        b = np.array([rng.choice(by[names[k]][1]) for k in pick])
-        return a, b
+        pick = rng.integers(0, len(by), n)
+        return np.array([rng.choice(by[k][0]) for k in pick]), np.array([rng.choice(by[k][1]) for k in pick])
     return draw
 
 
-def train(draw, seed, steps=2000, batch=256):
+ARMS = {"J0": lambda pairs, allowed, rng: pairs_j0(allowed, rng),
+        "J0m": pairs_j0_matched,
+        "J5": pairs_j5}
+
+
+def train_head(draw, seed, steps=2000, batch=256):
     torch.manual_seed(seed)
     net, sigreg = head().to(device), SlicedEppsPulley().to(device)
     opt = torch.optim.AdamW(net.parameters(), lr=1e-3, weight_decay=0.05)
@@ -125,6 +141,9 @@ def train(draw, seed, steps=2000, batch=256):
     net.eval()
     with torch.no_grad():
         return np.concatenate([net(XT[i : i + 4096]).cpu().numpy() for i in range(0, len(X), 4096)])
+
+
+train = train_head  # kept for the run launched at 10:05
 
 
 def recording_means(Z):
@@ -148,13 +167,14 @@ def dataset_probe(means):
     return balanced_accuracy_score(lab.dataset, pred)
 
 
-def twin_percentiles(Z, test_twins):
+def twin_percentiles(Z, test_pairs):
     m = pd.DataFrame(Z).groupby(surface).mean()
-    L = m.loc[[f"LMT69 | {t}" for t in test_twins]].to_numpy()
-    Rr = m.loc[[f"LMT108 | {t}" for t in test_twins]].to_numpy()
-    L /= np.linalg.norm(L, axis=1, keepdims=True); Rr /= np.linalg.norm(Rr, axis=1, keepdims=True)
+    L = m.loc[[a for a, _ in test_pairs]].to_numpy()
+    Rr = m.loc[[b for _, b in test_pairs]].to_numpy()
+    L /= np.linalg.norm(L, axis=1, keepdims=True)
+    Rr /= np.linalg.norm(Rr, axis=1, keepdims=True)
     s = L @ Rr.T
-    n = len(test_twins)
+    n = len(test_pairs)
     out = []
     for i in range(n):
         others = [j for j in range(n) if j != i]
@@ -162,52 +182,59 @@ def twin_percentiles(Z, test_twins):
     return np.array(out)
 
 
-def align():
+def align(trainer=train_head, prefix="heads", frozen=X, arms=("J0", "J0m", "J5")):
+    tag = f"{prefix}_{len(TWIN_PAIRS)}twins"
     rng = np.random.default_rng(0)
-    fold = np.arange(len(TWINS)) % 5
+    fold = np.arange(len(TWIN_PAIRS)) % 5
     rng.shuffle(fold)
     rows = []
     for seed in [0, 1, 2]:
         for f in range(5):
-            test = [t for t, k in zip(TWINS, fold) if k == f]
-            train_twins = [t for t, k in zip(TWINS, fold) if k != f]
-            held = np.isin(surface, [f"LMT69 | {t}" for t in test] + [f"LMT108 | {t}" for t in test])
-            r = np.random.default_rng(seed)
-            for name, draw in [("J0", pairs_j0(~held, r)), ("J5", pairs_j5(train_twins, ~held, r))]:
-                Z = train(draw, seed)
-                for t, p in zip(test, twin_percentiles(Z, test)):
-                    rows.append({"method": name, "seed": seed, "fold": f, "twin": t, "percentile": p})
-            if seed == 0:
-                for t, p in zip(test, twin_percentiles(X, test)):
-                    rows.append({"method": "CLAP frozen", "seed": 0, "fold": f, "twin": t, "percentile": p})
-            print("align", seed, f, flush=True)
+            test = [p for p, k in zip(TWIN_PAIRS, fold) if k == f]
+            train_pairs = [p for p, k in zip(TWIN_PAIRS, fold) if k != f]
+            held = np.isin(surface, [a for a, _ in test] + [b for _, b in test])
+            for name in arms:
+                Z = trainer(ARMS[name](train_pairs, ~held, np.random.default_rng(seed)), seed)
+                rows += [{"method": name, "seed": seed, "fold": f, "twin": a, "percentile": p}
+                         for (a, _), p in zip(test, twin_percentiles(Z, test))]
+            if seed == 0 and frozen is not None:
+                rows += [{"method": "frozen", "seed": 0, "fold": f, "twin": a, "percentile": p}
+                         for (a, _), p in zip(test, twin_percentiles(frozen, test))]
+            print("align", tag, seed, f, flush=True)
     table = pd.DataFrame(rows)
-    table.to_csv(R / "J0J5_align_twins.csv", index=False)
+    table.to_csv(R / f"{tag}_align_twins.csv", index=False)
     per = table.groupby(["method", "twin"]).percentile.mean().unstack(0)
-    diff = (per["J5"] - per["J0"]).to_numpy()
-    boot = np.array([diff[rng.integers(0, len(diff), len(diff))].mean() for _ in range(2000)])
-    info_rows = []
-    for name, Z in [("CLAP frozen", X)] + [(f"{m} seed {s}", train(d, s)) for s in [0, 1, 2]
-                                          for m, d in [("J0", pairs_j0(np.ones(len(X), bool), np.random.default_rng(s))),
-                                                       ("J5", pairs_j5(TWINS, np.ones(len(X), bool), np.random.default_rng(s)))]]:
+    sensor_rows = [] if frozen is None else [("frozen", frozen)]
+    for s in [0, 1, 2]:
+        for name in arms:
+            sensor_rows.append((f"{name} seed {s}", trainer(ARMS[name](TWIN_PAIRS, np.ones(len(info), bool), np.random.default_rng(s)), s)))
+    sensor = []
+    for name, Z in sensor_rows:
         means = recording_means(Z)
-        info_rows.append({"representation": name, "dataset variance share": variance_share(means), "dataset probe bacc": dataset_probe(means)})
-        print(info_rows[-1], flush=True)
-    sensor = pd.DataFrame(info_rows)
-    sensor.to_csv(R / "J0J5_sensor_information.csv", index=False)
-    share = {m: sensor[sensor.representation.str.startswith(m)]["dataset variance share"].mean() for m in ["J0", "J5"]}
-    summary = pd.DataFrame([{"twins": len(TWINS), "CLAP frozen": per["CLAP frozen"].mean(), "J0": per["J0"].mean(), "J5": per["J5"].mean(),
-                             "J5 - J0": diff.mean(), "low": np.percentile(boot, 2.5), "high": np.percentile(boot, 97.5),
-                             "share J0": share["J0"], "share J5": share["J5"],
-                             "J5 beats J0": bool(np.percentile(boot, 2.5) > 0 and share["J5"] < share["J0"])}])
-    summary.to_csv(R / "J0J5_align.csv", index=False)
+        sensor.append({"representation": name, "dataset variance share": variance_share(means), "dataset probe bacc": dataset_probe(means)})
+        print(sensor[-1], flush=True)
+    sensor = pd.DataFrame(sensor)
+    sensor.to_csv(R / f"{tag}_sensor_information.csv", index=False)
+    share = {m: sensor[sensor.representation.str.startswith(m + " ")]["dataset variance share"].mean() for m in arms}
+    out = {"twins": len(TWIN_PAIRS), **{m: per[m].mean() for m in per.columns}, **{f"share {m}": share[m] for m in arms}}
+    for control, label in [("J0m", "main"), ("J0", "secondary")]:
+        if control in per and "J5" in per:
+            diff = (per["J5"] - per[control]).to_numpy()
+            boot = np.array([diff[rng.integers(0, len(diff), len(diff))].mean() for _ in range(2000)])
+            out |= {f"J5 - {control}": diff.mean(), f"J5 - {control} low": np.percentile(boot, 2.5),
+                    f"J5 - {control} high": np.percentile(boot, 97.5),
+                    f"J5 beats {control} ({label})": bool(np.percentile(boot, 2.5) > 0 and share["J5"] < share[control])}
+    summary = pd.DataFrame([out])
+    summary.to_csv(R / f"{tag}_align.csv", index=False)
     print(summary.round(3).T.to_string())
 
 
-def lodo_reading():
+def lodo_reading(trainer=train_head, prefix="clap_head", arms=("J0", "J0m", "J5")):
     labels_of = lodo.labels_of
-    for name in ["J0", "J5"]:
-        folder = R / f"{name}_clap_head"
+    suffix = "" if len(TWIN_PAIRS) == 19 else f"_{len(TWIN_PAIRS)}twins"
+    for name in arms:
+        method = f"{name}_{prefix}{suffix}"
+        folder = R / method
         folder.mkdir(parents=True, exist_ok=True)
         for seed in [0, 1, 2]:
             for target in lodo.TARGETS:
@@ -216,12 +243,11 @@ def lodo_reading():
                     continue
                 is_training, _, is_target = lodo.split_for(target)
                 used = np.isin(dataset, [d for d in lodo.TARGETS if d != target and d not in partner(target)])
-                r = np.random.default_rng(seed)
-                draw = pairs_j0(used, r) if name == "J0" else pairs_j5(TWINS, used, r)
+                draw = ARMS[name](TWIN_PAIRS, used, np.random.default_rng(seed))
                 if draw is None:
-                    print("J5", target, "no pair left: not computable", flush=True)
+                    print(name, target, "no pair left: not computable", flush=True)
                     continue
-                means = recording_means(train(draw, seed))
+                means = recording_means(trainer(draw, seed))
                 train_recs, test_recs = np.unique(recording[is_training]), np.unique(recording[is_target])
                 part = labels_of.loc[test_recs].rename_axis("recording").reset_index()
                 present = [f for f in lodo.FAMILIES if f in set(part.family)]
@@ -240,8 +266,8 @@ def lodo_reading():
                     answers[reading + "4"] = chances.idxmax(axis=1).to_numpy()
                 part.assign(answer=answers["transductive"], answer_inductive=answers["inductive"],
                             answer4=answers["transductive4"], answer4_inductive=answers["inductive4"],
-                            method=f"{name}_clap_head", target=target, seed=seed).to_csv(done, index=False)
-                print("done", name, target, seed, round(balanced_accuracy_score(part.family, answers["transductive"]), 3),
+                            method=method, target=target, seed=seed).to_csv(done, index=False)
+                print("done", method, target, seed, round(balanced_accuracy_score(part.family, answers["transductive"]), 3),
                       round(balanced_accuracy_score(part.family, answers["inductive"]), 3), flush=True)
 
 

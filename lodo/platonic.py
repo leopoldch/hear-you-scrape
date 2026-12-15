@@ -101,7 +101,29 @@ def centred_by_dataset(frame, dataset):
 
 def procrustes(A, B):
     u, _, vt = np.linalg.svd(A.T @ B, full_matrices=False)
-    return u @ vt  # (512, 1024), columns orthonormal: A @ W lives in the image space
+    return u @ vt  # (512, 1024) with orthonormal ROWS (W W^T = I): A @ W lives in the image space
+
+
+KS = [None, 16, 32, 64]  # None = full 512 -> 1024; k = PCA to k dimensions on each side first (plan, 15/12 10:45, point 2)
+
+
+def pca_basis(M, k):
+    mean = M.mean(0)
+    return mean, np.linalg.svd(M - mean, full_matrices=False)[2][:k].T  # (d, k)
+
+
+def spaces(A_fit, B_fit, k):
+    """Functions sending audio and image vectors to the space where they are compared, fitted on A_fit/B_fit only."""
+    if k is None:
+        return (lambda a: a), (lambda b: b), A_fit.shape[1], B_fit.shape[1]
+    ma, Pa = pca_basis(A_fit, k)
+    mb, Pb = pca_basis(B_fit, k)
+    return (lambda a: (a - ma) @ Pa), (lambda b: (b - mb) @ Pb), k, k
+
+
+def random_orthogonal(rng, d_in, d_out):
+    q, _ = np.linalg.qr(rng.standard_normal((max(d_in, d_out), min(d_in, d_out))))
+    return q if d_in >= d_out else q.T  # (d_in, d_out) with orthonormal rows or columns
 
 
 def load_pairs(info):
@@ -150,75 +172,87 @@ def align():
     for d in np.unique(dataset):
         rows = np.flatnonzero(dataset == d)
         fold[rng.permutation(rows)] = np.arange(len(rows)) % 5
-    truth = np.full(len(common), np.nan)
-    random_rot, shuffled = np.zeros((100, len(common))), np.zeros((100, len(common)))
-    cka, knn, cka_null, knn_null = [], [], [], []
-    for f in range(5):
-        tr, te = fold != f, fold == f
-        W = procrustes(A[tr], B[tr])
-        truth[te] = percentile_of_truth(A[te] @ W, B[te], dataset[te])
-        cka.append(linear_cka(A[te], B[te]))
-        knn.append(mutual_knn(A[te], B[te]))
-        for k in range(100):
-            q, _ = np.linalg.qr(rng.standard_normal((B.shape[1], A.shape[1])))
-            random_rot[k, te] = percentile_of_truth(A[te] @ q.T, B[te], dataset[te])
-            perm = np.arange(len(common))
-            for d in np.unique(dataset):
-                rows = np.flatnonzero(tr & (dataset == d))
-                perm[rows] = rng.permutation(rows)
-            shuffled[k, te] = percentile_of_truth(A[te] @ procrustes(A[perm[tr]], B[tr]), B[te], dataset[te])
-            mix = rng.permutation(np.flatnonzero(te))
-            cka_null.append(linear_cka(A[mix], B[te]))
-            knn_null.append(mutual_knn(A[mix], B[te]))
-    boot = np.array([np.nanmean(truth[rng.integers(0, len(truth), len(truth))]) for _ in range(2000)])
-    rows = []
-    for name, rows_of in [("all", np.ones(len(common), bool))] + [(d, dataset == d) for d in np.unique(dataset)]:
-        rows.append({"surfaces": name, "n": int(rows_of.sum()), "percentile of the true image": np.nanmean(truth[rows_of]),
-                     "random rotation mean": np.nanmean(random_rot[:, rows_of]),
-                     "random rotation p95": np.nanpercentile(np.nanmean(random_rot[:, rows_of], 1), 95),
-                     "shuffled pairs mean": np.nanmean(shuffled[:, rows_of]),
-                     "shuffled pairs p95": np.nanpercentile(np.nanmean(shuffled[:, rows_of], 1), 95)})
-    table = pd.DataFrame(rows)
-    table.loc[0, "low"], table.loc[0, "high"] = np.percentile(boot, [2.5, 97.5])
-    table.loc[0, "pass"] = bool(table.loc[0, "low"] > max(table.loc[0, "random rotation p95"], table.loc[0, "shuffled pairs p95"]))
-    table.loc[0, "CKA held-out"], table.loc[0, "CKA shuffled p95"] = np.mean(cka), np.percentile(cka_null, 95)
-    table.loc[0, "mutual 5-NN held-out"], table.loc[0, "mutual 5-NN shuffled p95"] = np.mean(knn), np.percentile(knn_null, 95)
-    table.to_csv(R / "TJ2_align.csv", index=False)
-    pd.DataFrame({"surface": common, "fold": fold, "percentile": truth}).to_csv(R / "TJ2_align_surfaces.csv", index=False)
-    print(table.round(3).T.to_string())
+    tables, per_surface = [], []
+    for k in KS:
+        rng = np.random.default_rng(0)
+        truth = np.full(len(common), np.nan)
+        random_rot, shuffled = np.zeros((100, len(common))), np.zeros((100, len(common)))
+        cka, knn, cka_null, knn_null = [], [], [], []
+        for f in range(5):
+            tr, te = fold != f, fold == f
+            fa, fb, da, db = spaces(A[tr], B[tr], k)
+            a_tr, b_tr, a_te, b_te = fa(A[tr]), fb(B[tr]), fa(A[te]), unit(fb(B[te]))
+            W = procrustes(a_tr, b_tr)
+            truth[te] = percentile_of_truth(a_te @ W, b_te, dataset[te])
+            cka.append(linear_cka(a_te, b_te))
+            knn.append(mutual_knn(a_te, b_te))
+            for j in range(100):
+                random_rot[j, te] = percentile_of_truth(a_te @ random_orthogonal(rng, da, db), b_te, dataset[te])
+                perm = np.arange(len(common))
+                for d in np.unique(dataset):
+                    rows = np.flatnonzero(tr & (dataset == d))
+                    perm[rows] = rng.permutation(rows)
+                shuffled[j, te] = percentile_of_truth(a_te @ procrustes(fa(A[perm[tr]]), b_tr), b_te, dataset[te])
+                mix = rng.permutation(np.flatnonzero(te))
+                cka_null.append(linear_cka(fa(A[mix]), b_te))
+                knn_null.append(mutual_knn(fa(A[mix]), b_te))
+        boot = np.array([np.nanmean(truth[rng.integers(0, len(truth), len(truth))]) for _ in range(2000)])
+        name = "full 512->1024" if k is None else f"PCA {k}"
+        rows = []
+        for group, sel in [("all", np.ones(len(common), bool))] + [(d, dataset == d) for d in np.unique(dataset)]:
+            rows.append({"space": name, "surfaces": group, "n": int(sel.sum()),
+                         "percentile of the true image": np.nanmean(truth[sel]),
+                         "random rotation mean": np.nanmean(random_rot[:, sel]),
+                         "random rotation p95": np.nanpercentile(np.nanmean(random_rot[:, sel], 1), 95),
+                         "shuffled pairs mean": np.nanmean(shuffled[:, sel]),
+                         "shuffled pairs p95": np.nanpercentile(np.nanmean(shuffled[:, sel], 1), 95)})
+        t = pd.DataFrame(rows)
+        t.loc[0, "low"], t.loc[0, "high"] = np.percentile(boot, [2.5, 97.5])
+        t.loc[0, "pass"] = bool(t.loc[0, "low"] > max(t.loc[0, "random rotation p95"], t.loc[0, "shuffled pairs p95"]))
+        t.loc[0, "CKA held-out"], t.loc[0, "CKA shuffled p95"] = np.mean(cka), np.percentile(cka_null, 95)
+        t.loc[0, "mutual 5-NN held-out"], t.loc[0, "mutual 5-NN shuffled p95"] = np.mean(knn), np.percentile(knn_null, 95)
+        tables.append(t)
+        per_surface.append(pd.DataFrame({"space": name, "surface": common, "fold": fold, "percentile": truth}))
+        print(t.round(3).T.to_string(), flush=True)
+    pd.concat(tables).to_csv(R / "TJ2_align.csv", index=False)
+    pd.concat(per_surface).to_csv(R / "TJ2_align_surfaces.csv", index=False)
 
 
 # ------------------------------------------------------------------ LODO reading through the image space
 def lodo():
+    from sklearn.metrics import balanced_accuracy_score
     info = bench()
     common, dataset, A, B, clap = load_pairs(info)
     recs = pd.DataFrame(clap).groupby(info.recording.to_numpy()).mean()
     labels = info.drop_duplicates("recording").set_index("recording")
-    folder = R / "TJ2_clap_to_dino"
-    folder.mkdir(parents=True, exist_ok=True)
     common = np.array(common)
     fam_of = info.drop_duplicates("surface").set_index("surface").family
-    for target in TARGETS:
-        sources = [d for d in WITH_IMAGES if d != target and d != PARTNER.get(target)]
-        use = np.isin(dataset, sources)
-        W = procrustes(A[use], B[use])
-        fams = fam_of.loc[common[use]].to_numpy()
-        protos = unit(np.stack([B[use][fams == f].mean(0) if (fams == f).any() else np.zeros(B.shape[1]) for f in FAMILIES]))
-        mine = labels.index[labels.dataset == target]
-        x = recs.loc[mine].to_numpy()
-        source_recs = labels.index[labels.dataset.isin(sources)]
-        part = labels.loc[mine].rename_axis("recording").reset_index()
-        present = [FAMILIES.index(f) for f in FAMILIES if f in set(part.family)]
-        out = {}
-        for reading, centre in [("answer", x.mean(0)), ("answer_inductive", recs.loc[source_recs].to_numpy().mean(0))]:
-            s = unit(unit(x - centre) @ W) @ protos.T
-            s[:, [i for i in range(4) if not (fams == FAMILIES[i]).any()]] = -np.inf  # a family no source surface has
-            out[reading] = np.array(FAMILIES)[np.array(present)[s[:, present].argmax(1)]]
-            out[reading.replace("answer", "answer4")] = np.array(FAMILIES)[s.argmax(1)]
-        part.assign(**out, method="TJ2_clap_to_dino", target=target, seed=0).to_csv(folder / f"{target}_0.csv", index=False)
-        from sklearn.metrics import balanced_accuracy_score
-        print("done TJ2", target, sources, round(balanced_accuracy_score(part.family, out["answer"]), 3),
-              round(balanced_accuracy_score(part.family, out["answer_inductive"]), 3), flush=True)
+    for k in KS:
+        method = "TJ2_clap_to_dino" + ("" if k is None else f"_pca{k}")
+        folder = R / method
+        folder.mkdir(parents=True, exist_ok=True)
+        for target in TARGETS:
+            sources = [d for d in WITH_IMAGES if d != target and d != PARTNER.get(target)]
+            use = np.isin(dataset, sources)
+            fa, fb, _, _ = spaces(A[use], B[use], k)
+            W = procrustes(fa(A[use]), fb(B[use]))
+            fams = fam_of.loc[common[use]].to_numpy()
+            b_src = unit(fb(B[use]))
+            protos = unit(np.stack([b_src[fams == f].mean(0) if (fams == f).any() else np.zeros(b_src.shape[1]) for f in FAMILIES]))
+            mine = labels.index[labels.dataset == target]
+            x = recs.loc[mine].to_numpy()
+            source_recs = labels.index[labels.dataset.isin(sources)]
+            part = labels.loc[mine].rename_axis("recording").reset_index()
+            present = [FAMILIES.index(f) for f in FAMILIES if f in set(part.family)]
+            out = {}
+            for reading, centre in [("answer", x.mean(0)), ("answer_inductive", recs.loc[source_recs].to_numpy().mean(0))]:
+                s_ = unit(fa(unit(x - centre)) @ W) @ protos.T
+                s_[:, [i for i in range(4) if not (fams == FAMILIES[i]).any()]] = -np.inf  # a family no source surface has
+                out[reading] = np.array(FAMILIES)[np.array(present)[s_[:, present].argmax(1)]]
+                out[reading.replace("answer", "answer4")] = np.array(FAMILIES)[s_.argmax(1)]
+            part.assign(**out, method=method, target=target, seed=0).to_csv(folder / f"{target}_0.csv", index=False)
+            print("done", method, target, sources, round(balanced_accuracy_score(part.family, out["answer"]), 3),
+                  round(balanced_accuracy_score(part.family, out["answer_inductive"]), 3), flush=True)
 
 
 if __name__ == "__main__":
