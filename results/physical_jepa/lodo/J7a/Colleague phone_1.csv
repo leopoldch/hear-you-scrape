@@ -1,0 +1,29 @@
+recording,dataset,surface,family,answer,answer_inductive,answer4,answer4_inductive,method,target,seed
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,textile,textile,textile,J7a,Colleague phone,1
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,metal,textile,metal,textile,J7a,Colleague phone,1
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,polymer,polymer,polymer,polymer,J7a,Colleague phone,1
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,metal,metal,metal,metal,J7a,Colleague phone,1
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,metal,metal,metal,metal,J7a,Colleague phone,1
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,metal,metal,metal,metal,J7a,Colleague phone,1
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,metal,metal,metal,metal,J7a,Colleague phone,1
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,textile,textile,textile,J7a,Colleague phone,1
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,textile,textile,textile,J7a,Colleague phone,1
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,textile,textile,textile,textile,J7a,Colleague phone,1
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,textile,textile,textile,J7a,Colleague phone,1
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,textile,textile,textile,J7a,Colleague phone,1
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,textile,textile,textile,textile,J7a,Colleague phone,1
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,textile,textile,textile,textile,J7a,Colleague phone,1
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,textile,textile,textile,textile,J7a,Colleague phone,1
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,wood,wood,wood,wood,J7a,Colleague phone,1
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,wood,wood,wood,wood,J7a,Colleague phone,1
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,metal,metal,metal,J7a,Colleague phone,1
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,wood,wood,wood,wood,J7a,Colleague phone,1
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,metal,metal,metal,J7a,Colleague phone,1
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,wood,wood,wood,wood,J7a,Colleague phone,1
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,polymer,wood,polymer,wood,J7a,Colleague phone,1
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,polymer,polymer,polymer,polymer,J7a,Colleague phone,1
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,polymer,polymer,polymer,polymer,J7a,Colleague phone,1
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,wood,wood,wood,wood,J7a,Colleague phone,1
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,wood,wood,wood,wood,J7a,Colleague phone,1
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,polymer,polymer,polymer,polymer,J7a,Colleague phone,1
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,wood,textile,wood,textile,J7a,Colleague phone,1

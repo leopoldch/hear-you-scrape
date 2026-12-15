@@ -54,3 +54,49 @@ Ce journal commence avec la mission du 15/12 ; il garde aussi les résultats né
 - **Ce que les vraies paires apportent :** elles améliorent nettement la retrouvaille des jumelles vues (0,84 contre 0,71) et le CKA. Le modèle apprend donc à rapprocher les surfaces qu'on lui montre, et ça ne se généralise pas à de nouvelles surfaces. Avec 16 paires d'entraînement par pli, c'est de la mémorisation de paires, pas un alignement entre dispositifs.
 - **Part de la famille :** elle est très basse partout (0,047). Le CNN appris depuis zéro sur ces paires code peu la famille de matériau, ce qui est cohérent avec la classification LODO faible déjà observée.
 - **Conséquence (plan §5, point 3) :** J7b-P1 et J7b-P2 ne sont pas pré-enregistrés. J7 reste en P0.
+
+## 15/12 16:10 EST : résultats de J7 (LODO, 10 cibles × 3 graines) et de J6-Dev
+
+### J7 : première lecture provisoire, avant le graphe complet (Léo : « attends d'avoir toutes les données »)
+Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1_C2_SUP.csv` et `results/physical_jepa/measures/`.
+
+- **Seuils LODO** : aucun bras ne passe, dans aucune des 4 lectures. Tous les bras sont sous L0.
+
+  | Bras | Macro strict transductif | Gain contre L0 [IC 95 %] | Macro strict inductif | Gain contre L0 [IC 95 %] |
+  |---|---|---|---|---|
+  | J7a | 0,410 | −0,088 [−0,133 ; −0,041] | 0,358 | −0,036 [−0,076 ; −0,003] |
+  | J7b | 0,400 | −0,097 [−0,148 ; −0,048] | 0,347 | −0,047 [−0,071 ; −0,025] |
+  | J7b-w | 0,401 | −0,097 | 0,336 | −0,058 |
+  | J7d | 0,379 | −0,118 | 0,346 | −0,049 |
+  | C1 | 0,405 | −0,093 | 0,352 | −0,043 |
+  | C2 | 0,387 | −0,111 | 0,321 | −0,073 |
+  | SUP | 0,412 | −0,086 | 0,352 | −0,043 |
+
+- **H1 (lecture principale stricte transductive)** :
+  - J7b contre C1 : −0,004 [−0,031 ; 0,021] ;
+  - J7b contre C2 : +0,014 [−0,011 ; 0,042].
+  - **H1 n'est pas soutenue.** En inductif, J7b bat C2 (+0,026 [0,001 ; 0,051]) mais pas C1 (−0,004) : le critère exige les deux.
+- **Ce que disent les mesures** :
+  - J7a aligne presque parfaitement les jumelles vues (0,97) et J7b-w aussi (0,95), sans gain de classement.
+  - J7d (même famille) baisse le plus la part du jeu (0,10 contre 0,18 à 0,21) et monte un peu la part de la famille (0,061 contre 0,038). C'est pourtant le pire en classement.
+  - SUP (supervisé, mêmes données) a la part de famille la plus haute (0,103) et fait comme J7b en classement (−0,012 [−0,041 ; 0,016]).
+  - Avec ce CNN de 390 000 paramètres appris depuis zéro sur ~40 000 fenêtres, aucune forme de paires ni la supervision directe n'atteint CLAP (L0).
+- **J7c** : la file d'attente est restée bloquée (le processus J7 attendu était un zombie, que `kill -0` voit toujours vivant). Je l'ai arrêtée et j'ai lancé J7c directement à 16:12.
+
+### J6-Dev : même texture, autre doigt (Devillard, 5 plis de personnes × 3 graines), `results/physical_jepa/devillard/`
+
+| Bras | Texture reconnue chez de nouvelles personnes (bacc, hasard 0,10) | Part de la personne | Sonde « personne » | Rang effectif |
+|---|---|---|---|---|
+| Dev-J0m (même essai) | 0,622 | 0,344 | 0,92 | 130 |
+| **Dev-J5 (même texture, autre personne)** | **0,689** | **0,075** | 0,72 | 134 |
+| Dev-C1 (texture au hasard, autre personne) | 0,505 | 0,152 | 0,74 | 91 |
+| Dev-SUP (supervisé, 10 textures) | 0,711 | 0,009 | 0,21 | 54 |
+
+- **Critère pré-enregistré PASSÉ** :
+  - Dev-J5 − Dev-J0m = +0,067 [0,027 ; 0,107] ;
+  - Dev-J5 − Dev-C1 = +0,184 [0,144 ; 0,228].
+  - Dev-J5 fait aussi bien que la supervision directe : −0,023 [−0,055 ; 0,011].
+- **Information sur la personne** : sa part de variance baisse fortement (0,344 → 0,075), et le gain sur la texture va avec. C'est la combinaison que le plan considère comme un succès.
+  - Contrairement à SUP, Dev-J5 garde un rang effectif élevé (134 contre 54) : une représentation plus riche, moins réduite à la seule étiquette.
+- **Lecture** : quand les bonnes vues sont nombreuses (10 personnes sur la même surface), l'alignement LeJEPA apprend une représentation qui se généralise à de nouveaux doigts. C'est le cas que la théorie prévoit et que nos 20 jumelles n'offraient pas.
+  - **Limite** : les paires utilisent l'identité de la texture, donc c'est une supervision faible. Le test se fait dans un seul jeu (un seul micro, un seul labo), pas entre dispositifs.
