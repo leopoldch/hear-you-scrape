@@ -98,3 +98,22 @@ On rapporte aussi le gain contre la meilleure référence qui utilise exactement
 2. **J7a, J7b, J7b-w, J7d, C1, C2, SUP** : LODO, 10 cibles × 3 graines (environ 3 min par run sur la tranche MIG), puis les mesures de représentation.
 3. Si J6 montre un apport du prédicteur, J7b-P1 ou J7b-P2 sera pré-enregistré à part.
 4. E2 (CNN 1D + Transformer) seulement pour confirmer un résultat intéressant, pré-enregistré à part.
+
+## Ajout daté du 15/12/2026, 11:00 EST : J7c (niveau D), EN ATTENTE DE LA CONFIRMATION DE LÉO
+
+Cet ajout est écrit avant tout résultat de J7c, alors que J7 est en cours. Il ne change rien aux bras J7a, J7b, J7b-w, J7d, C1, C2 et SUP, ni aux seuils. **Il ne sera lancé que sur le « oui » de Léo.**
+
+- **Source** : `cache/measured_friction.csv` (un coefficient de frottement par surface).
+- **Groupe D** : seuls les jeux entre lesquels le frottement se transfère d'après RESULTS.md §7 (proposition relayée par la session de Léo, 15/12).
+  - Inclus : HaTT, LMT69, SENS3, et Devillard s'il arrive.
+  - Exclus : TUM et Cluster, dont le transfert est inversé (TUM→SENS3 −0,55, Cluster −0,52). Ils restent hors de D.
+  - Sur le hub, seuls LMT69 et SENS3 ont du son dans le banc, donc D ne relie aujourd'hui que LMT69 ↔ SENS3.
+- **Règle d'arête D**, fixée avant de regarder les paires :
+  - deux surfaces de deux jeux différents du groupe D, de la même famille du banc ;
+  - le frottement est converti en rang centile à l'intérieur de chaque jeu (les échelles absolues diffèrent selon le protocole) ;
+  - |Δ rang centile| ≤ 0,05 ;
+  - poids 0,3, celui de la mission.
+- **J7c** = le tirage hiérarchique de J7b (A + B + C) plus le niveau D, avec P0, 10 cibles × 3 graines, et la même lecture et les mêmes critères que J7b.
+  - D disparaît dans les plis LMT108, LMT69 et SENS3, où il ne reste au plus qu'un jeu du groupe.
+  - **Comparaison principale** : J7c contre J7b sur l'intersection des cibles où D existe (ne contient pas 0 → effet de D). Les contrôles C1 et C2 restent ceux de J7.
+- **Test de forme** avant le run : nombre d'arêtes D, appariement des noms de `measured_friction.csv` avec les surfaces du banc (les noms non appariés sont comptés et écrits).

@@ -36,3 +36,21 @@ Ce journal commence avec la mission du 15/12 ; il garde aussi les résultats né
   - Arêtes par pli : 20 A, 8 B et entre 23 et 59 C. Les plis LMT n'ont plus d'arête A.
   - Bug corrigé pendant le test, avant tout résultat : le contexte FiLM de P2 piochait dans les surfaces retenues, ce qui faisait aussi un tirage vide. Il se limite désormais aux fenêtres autorisées du run, conformément au plan.
 - **Lancé à 07:30 EST sur le hub** (pid de la chaîne : 1939006) : J6, puis J7 (C2, J7b, C1, J7a, J7d, J7b-w, SUP), puis les mesures. Journaux : `logs/pj_{j6,j7,measures}.log`.
+
+## 15/12 09:40 EST : résultat de J6 (apport du prédicteur), `results/physical_jepa/alignment/J6_*`
+
+| | J0m-P1 (contrôle) | J6-P1 (MLP résiduel) | J6-P2 (FiLM, dispositif) |
+|---|---|---|---|
+| Retrouvaille des jumelles tenues à l'écart (5 plis × 3 graines) | 0,692 | 0,683 | 0,692 |
+| Différence appariée contre le contrôle [IC 95 %, 2 000 tirages] | — | −0,008 [−0,069 ; 0,056] | 0,000 [−0,072 ; 0,069] |
+| Part de variance du jeu | 0,208 | 0,195 | 0,215 |
+| Part de variance de la famille | 0,047 | 0,047 | 0,047 |
+| Sonde « jeu » | 0,955 | 0,950 | 0,955 |
+| Retrouvaille des jumelles VUES à l'entraînement | 0,710 | 0,842 | 0,831 |
+| CKA LMT69-LMT108 sur les jumelles | 0,75 | 0,84 | 0,81 |
+
+**Verdict pré-enregistré : ni P1 ni P2 ne bat le contrôle.**
+- **Retrouvaille :** l'amélioration sur les jumelles tenues à l'écart est nulle.
+- **Ce que les vraies paires apportent :** elles améliorent nettement la retrouvaille des jumelles vues (0,84 contre 0,71) et le CKA. Le modèle apprend donc à rapprocher les surfaces qu'on lui montre, et ça ne se généralise pas à de nouvelles surfaces. Avec 16 paires d'entraînement par pli, c'est de la mémorisation de paires, pas un alignement entre dispositifs.
+- **Part de la famille :** elle est très basse partout (0,047). Le CNN appris depuis zéro sur ces paires code peu la famille de matériau, ce qui est cohérent avec la classification LODO faible déjà observée.
+- **Conséquence (plan §5, point 3) :** J7b-P1 et J7b-P2 ne sont pas pré-enregistrés. J7 reste en P0.
