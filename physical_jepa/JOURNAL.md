@@ -108,3 +108,4 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
   - strict inductif : +0,016 [−0,008 ; 0,046].
 - **D n'apporte rien de mesurable.** Ce n'est pas surprenant avec seulement 10 arêtes D, présentes dans 7 plis sur 10.
 - **En cours** : J8a et J8a-C1, lancés à 17:30 EST.
+- 15/12 18:25 EST : J8b et J8c (Devillard) lancés **en parallèle** de J8a, et non après comme l'indiquait l'ajout. Le H100 a la place pour les deux, et l'ordre d'exécution ne change aucun réglage ni aucun résultat : c'était une indication d'ordonnancement, pas un critère. Coefficients sur Devillard : mat 5, action 1, decorr 0,1 (règle d'amplitude).
