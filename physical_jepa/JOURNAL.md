@@ -109,3 +109,9 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
 - **D n'apporte rien de mesurable.** Ce n'est pas surprenant avec seulement 10 arêtes D, présentes dans 7 plis sur 10.
 - **En cours** : J8a et J8a-C1, lancés à 17:30 EST.
 - 15/12 18:25 EST : J8b et J8c (Devillard) lancés **en parallèle** de J8a, et non après comme l'indiquait l'ajout. Le H100 a la place pour les deux, et l'ordre d'exécution ne change aucun réglage ni aucun résultat : c'était une indication d'ordonnancement, pas un critère. Coefficients sur Devillard : mat 5, action 1, decorr 0,1 (règle d'amplitude).
+- 15/12 18:50 EST : **deux bugs de code corrigés dans `factorized.py`**, avant tout résultat de J8 :
+  1. **Lenteur** : le contexte du dispositif était calculé en boucle Python, à environ 30 min par run quand les deux jobs tournaient ensemble. Il est maintenant vectorisé, avec les mêmes tirages aléatoires.
+  2. **Devillard seulement** : le contexte de la personne B tirait les fenêtres d'une texture chez n'importe quelle personne, alors que le plan exige des fenêtres de B seule. C'est corrigé en indexant par (dispositif, surface).
+     - Sur le banc, une surface n'appartient qu'à un seul jeu : les 10 runs J8a déjà faits restent valides, avec des tirages identiques.
+     - Le seul run Devillard fait avant la correction (Dev-J8a graine 0 pli 0) est mis de côté dans `results/physical_jepa/devillard/invalid_context_bug/`, sans être supprimé, et refait.
+  - Les deux jobs sont relancés (reprise).

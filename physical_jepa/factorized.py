@@ -31,19 +31,40 @@ class Factorized(nn.Module):
         self.action = nn.Linear(64, gesture - 1) if gesture else None  # u without its mask column
 
 
+_CACHE = {}
+
+
+def _pools(allowed_rows):
+    """Per setup: its allowed surfaces (sorted) and, per (setup, surface), its allowed rows (sorted). On the bench a
+    surface belongs to one setup, so the draws are the same as the first version. On Devillard the first version drew
+    a texture's window from any person (bug, fixed 15/12 18:45: the plan asks for windows of person B only)."""
+    key = (id(allowed_rows), id(group_of_rows))
+    if key not in _CACHE:
+        rows = np.flatnonzero(allowed_rows)
+        frame = pd.DataFrame({"row": rows, "group": group_of_rows[rows], "owner": owner_of_rows[rows]})
+        by_owner = {(g, o): f.row.to_numpy() for (g, o), f in frame.groupby(["group", "owner"])}
+        by_group = {g: np.unique(f.owner.to_numpy()) for g, f in frame.groupby("group")}
+        _CACHE.clear()
+        _CACHE[key] = (by_group, by_owner)
+    return _CACHE[key]
+
+
 def context(model, windows, groups, owner, allowed_rows, rng):
     """Mean z_setup of 8 windows from 8 different surfaces of the group (setup), never the predicted surface.
     groups[i] = setup of item i; owner[i] = its surface; allowed_rows = rows the run may use (sources only)."""
+    by_group, by_owner = _pools(allowed_rows)
     out = torch.empty(len(groups), 64, device=device)
     for g in np.unique(groups):
-        pool_surfaces = np.unique(owner_of_rows[allowed_rows & (group_of_rows == g)])
+        pool_surfaces = by_group[g]
         pick = rng.choice(pool_surfaces, min(9, len(pool_surfaces)), replace=False)
-        rows = np.array([rng.choice(np.flatnonzero(allowed_rows & (owner_of_rows == s))) for s in pick])
-        zs = model.setup(model.net(windows[rows]))  # (9, 64), with gradient: the setup branch learns
-        for i in np.flatnonzero(groups == g):
-            keep = pick != owner[i]
-            keep = keep if (~keep).any() else np.arange(len(pick)) < 8
-            out[i] = zs[torch.tensor(keep, device=device)].float().mean(0)
+        rows = np.array([rng.choice(by_owner[(g, s)]) for s in pick])  # windows of setup g only
+        zs = model.setup(model.net(windows[rows])).float()  # (9, 64), with gradient: the setup branch learns
+        items = np.flatnonzero(groups == g)
+        keep = pick[None, :] != owner[items][:, None]  # (items, 9)
+        none_dropped = keep.all(1)
+        keep[none_dropped] = np.arange(len(pick))[None, :] < 8
+        w = torch.tensor(keep / keep.sum(1, keepdims=True), dtype=torch.float32, device=device)
+        out[torch.tensor(items, device=device)] = w @ zs
     return out
 
 
