@@ -64,7 +64,7 @@ def context(model, windows, groups, owner, allowed_rows, rng):
         none_dropped = keep.all(1)
         keep[none_dropped] = np.arange(len(pick))[None, :] < 8
         w = torch.tensor(keep / keep.sum(1, keepdims=True), dtype=torch.float32, device=device)
-        out[torch.tensor(items, device=device)] = w @ zs
+        out[torch.tensor(items, device=device)] = (w @ zs).float()
     return out
 
 
