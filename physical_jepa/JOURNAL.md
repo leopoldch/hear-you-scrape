@@ -100,3 +100,11 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
   - Contrairement à SUP, Dev-J5 garde un rang effectif élevé (134 contre 54) : une représentation plus riche, moins réduite à la seule étiquette.
 - **Lecture** : quand les bonnes vues sont nombreuses (10 personnes sur la même surface), l'alignement LeJEPA apprend une représentation qui se généralise à de nouveaux doigts. C'est le cas que la théorie prévoit et que nos 20 jumelles n'offraient pas.
   - **Limite** : les paires utilisent l'identité de la texture, donc c'est une supervision faible. Le test se fait dans un seul jeu (un seul micro, un seul labo), pas entre dispositifs.
+
+## 15/12 17:40 EST : J7c (niveau D, frottement LMT69 ↔ SENS3), `results/physical_jepa/lodo/*_J7b_J7c.csv`
+- **Contre L0** : Macro strict transductif 0,402, soit −0,096 [−0,147 ; −0,044]. **Ne passe pas.**
+- **Contre J7b (effet de D)** :
+  - strict transductif : +0,001 [−0,020 ; 0,024] ;
+  - strict inductif : +0,016 [−0,008 ; 0,046].
+- **D n'apporte rien de mesurable.** Ce n'est pas surprenant avec seulement 10 arêtes D, présentes dans 7 plis sur 10.
+- **En cours** : J8a et J8a-C1, lancés à 17:30 EST.
