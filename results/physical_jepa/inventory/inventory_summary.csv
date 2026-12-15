@@ -1,0 +1,13 @@
+dataset,surfaces,in_bench,recordings_in_bench,generic_names,families
+Cluster,118,72,864,2,unknown:46;wood:35;textile:18;polymer:10;metal:9
+Colleague phone,28,28,28,28,textile:9;metal:9;wood:6;polymer:4
+Devillard,1,0,0,1,unknown:1
+Freesound,4413,4413,4413,4413,metal:2049;wood:1444;polymer:713;textile:207
+Greatest Hits,503,503,1195,503,metal:147;wood:141;polymer:113;textile:102
+HaTT,43,0,0,10,textile:22;polymer:13;metal:5;wood:3
+LMT108,108,36,432,18,unknown:72;textile:16;polymer:8;wood:7;metal:5
+LMT69,20,20,200,4,textile:9;wood:4;polymer:4;metal:3
+Phone F,4,4,25,4,textile:1;metal:1;polymer:1;wood:1
+Phone pilot,5,5,26,5,polymer:2;wood:1;metal:1;textile:1
+SENS3,50,30,360,50,unknown:20;textile:12;polymer:7;wood:6;metal:5
+TUM,222,117,234,5,unknown:105;wood:82;polymer:24;metal:11

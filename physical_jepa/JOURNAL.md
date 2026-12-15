@@ -1,0 +1,29 @@
+# Journal de recherche : Physical JEPA (référence : PHYSICAL_JEPA_MISSION.md)
+
+Les essais antérieurs (J0-J5, T-J2, contrôle de la 20e jumelle) sont consignés dans `PHYSICAL_LEJEPA_2026-12-15.md`.
+Ce journal commence avec la mission du 15/12 ; il garde aussi les résultats négatifs.
+
+## 15/12 : étape 1, audit et inventaire (§4.1) ; `physical_jepa/inventory.py`
+
+- `results/physical_jepa/inventory/material_inventory.csv` : 5 515 surfaces dans 12 jeux, dont 5 333 avec du son sur le hub. Les champs inconnus restent « unknown ».
+- Les noms d'origine viennent de `families.csv` (Cluster, LMT108, SENS3, HaTT), de `materialNameEnglish` des enregistrements (TUM), des codes LMT (LMT69), des noms de fichiers (téléphones) et de `labels.csv` (Phone F).
+- **A1 (Cluster) :** `families.csv` liste 118 surfaces Cluster. Le banc n'en garde que 72 : les 46 autres sont hors des 4 familles (pierre, verre, etc.), et le banc prend 12 enregistrements par surface (864 au total). Les 18 880 acquisitions dont parle Léo sont dans les données brutes, qui ne sont pas encore sur le hub.
+- **Noms génériques :** SENS3 (« Fabric material 1 » et autres), les téléphones, Greatest Hits et Freesound n'ont pas de nom de matériau précis. Ils ne peuvent donc pas entrer au niveau C.
+- **Pas sur le hub :** HaTT (43 surfaces nommées, sans signal), Devillard (zip partiel) et Cluster brut.
+
+## 15/12 : étapes 2-3, graphe de correspondances (§4.2-4.3) ; `physical_jepa/correspondence_graph.py`
+
+- **Arêtes utilisables aujourd'hui :**
+  - A = 20 : les jumelles LMT69 ↔ LMT108 vérifiées à l'accéléromètre ;
+  - B = 8 : objet nommé frotté avec deux outils ou plus, dans le téléphone pilote (5 objets) et Phone F (3 objets) ;
+  - C = 61 : même nom précis, objets différents ;
+  - D = 0 : aucune propriété n'est mesurée avec un protocole comparable dans deux jeux ;
+  - E : environ 10⁶ paires de surfaces de même famille.
+- **Entre jeux, il n'y a que 70 arêtes A ou C, entre 4 jeux seulement :** LMT108 ↔ LMT69 (20 A + 6 C), Cluster ↔ TUM (21 C), LMT108 ↔ TUM (7), Cluster ↔ LMT108 (6), Cluster ↔ LMT69 (5), LMT69 ↔ TUM (5).
+- **SENS3** (doigt), **les 3 téléphones**, **Greatest Hits** et **Freesound** n'ont aucune correspondance précise avec un autre jeu. Les correspondances « éloignées » que la mission demande n'existent donc pas dans les métadonnées : doigt ↔ pointe, machine ↔ humain, instrument ↔ téléphone. Les seules qui existent relient des outils tenus à la main (LMT, TUM) à Cluster, dont le type de contact est inconnu tant que les données brutes manquent.
+- **Par pli :**
+  - quand la cible est LMT108 ou LMT69, il ne reste qu'une paire de jeux reliée (Cluster ↔ TUM, 21 arêtes C) ;
+  - quand la cible est Cluster ou TUM, il reste 3 paires de jeux (37-38 arêtes) ;
+  - les autres plis gardent les 70 arêtes.
+- **Le niveau B** n'existe qu'à l'intérieur d'un même téléphone : l'outil change, le micro non. Le téléphone du collègue n'est pas compté, parce que ses noms désignent un matériau et non un objet.
+- **Conséquence (§14) :** on ne fabrique pas de correspondances. J7a-J7c ne peuvent relier que des dispositifs à outil rigide. Les transferts vers le doigt (SENS3) et vers les téléphones devront venir des objectifs indépendants du graphe (J9-J11), ou de nouvelles acquisitions (même objet, plusieurs téléphones et outils). Il faudra aussi revoir le graphe quand Cluster brut, Devillard et HaTT arriveront.

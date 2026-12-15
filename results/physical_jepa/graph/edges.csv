@@ -1,0 +1,140 @@
+level,a,b,dataset_a,dataset_b,contact_a,contact_b,usable
+A,LMT108 | G3Brass,LMT69 | G3Brass,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G3Copper,LMT69 | G3Copper,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G3StainlessSteel,LMT69 | G3StainlessSteel,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G4Beech_0,LMT69 | G4Beech,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G4ProfiledWoodPlate,LMT69 | G4ProfiledWoodPlate,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G4Teak,LMT69 | G4Teak,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G4WoodTypeSilverOak,LMT69 | G4WoodTypeSilverOak,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G5FineRubber,LMT69 | G5FineRubber,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G5ProfiledRubberPlate,LMT69 | G5ProfiledRubberPlate,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G5SolidRubberPlateVersion1,LMT69 | G5SolidRubberPlateVersion1,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G5SolidRubberPlateVersion2,LMT69 | G5SolidRubberPlateVersion2,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G6Towel,LMT69 | G6Towel,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G9FloorCloth,LMT69 | G9FloorCloth,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G9Jeans,LMT69 | G9Jeans,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G9Kashmir,LMT69 | G9Kashmir,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G9TableClothVersion1,LMT69 | G9TableClothVersion1,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G9TableClothVersion2,LMT69 | G9TableClothVersion2,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G9TextileVersion1,LMT69 | G9TextileVersion1,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G9TextileVersion2,LMT69 | G9TextileVersion2,LMT108,LMT69,hand-held tool,hand-held tool,True
+A,LMT108 | G9TextileVersion3,LMT69 | G9TextileVersion3,LMT108,LMT69,hand-held tool,hand-held tool,True
+B,Phone pilot | bois_cuillere,Phone pilot | bois_cuillere,Phone pilot,Phone pilot,finger | metal tip | plastic tip,finger | metal tip | plastic tip,True
+B,Phone pilot | metal_casserole,Phone pilot | metal_casserole,Phone pilot,Phone pilot,finger | metal tip | plastic tip,finger | metal tip | plastic tip,True
+B,Phone pilot | plastique_gourde,Phone pilot | plastique_gourde,Phone pilot,Phone pilot,finger | plastic tip,finger | plastic tip,True
+B,Phone pilot | plastique_regle,Phone pilot | plastique_regle,Phone pilot,Phone pilot,finger | metal tip,finger | metal tip,True
+B,Phone pilot | textile_jean,Phone pilot | textile_jean,Phone pilot,Phone pilot,finger | metal tip | plastic tip,finger | metal tip | plastic tip,True
+B,Phone F | jeans,Phone F | jeans,Phone F,Phone F,finger | metal | plastic,finger | metal | plastic,True
+B,Phone F | metal spoon,Phone F | metal spoon,Phone F,Phone F,finger | metal | plastic,finger | metal | plastic,True
+B,Phone F | plastic ruler,Phone F | plastic ruler,Phone F,Phone F,finger | metal | plastic,finger | metal | plastic,True
+C,Cluster | 68,LMT108 | G3AluminumPlate,Cluster,LMT108,unknown,hand-held tool,True
+C,Cluster | 68,HaTT | Aluminum,Cluster,HaTT,unknown,hand-held tool,False
+C,Cluster | 68,TUM | C7_S2_M1_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G3AluminumPlate,HaTT | Aluminum,LMT108,HaTT,hand-held tool,hand-held tool,False
+C,LMT108 | G3AluminumPlate,TUM | C7_S2_M1_P1_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,HaTT | Aluminum,TUM | C7_S2_M1_P1_X1,HaTT,TUM,hand-held tool,hand-held tool (Texplorer2),False
+C,Cluster | 5,TUM | C1_S2_M12_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G4Bamboo,TUM | C1_S2_M71_P2_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),False
+C,Cluster | 39,TUM | C6_S1_M7_P4_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,Cluster | 12,LMT108 | G4Beech_0,Cluster,LMT108,unknown,hand-held tool,True
+C,Cluster | 12,LMT69 | G4Beech,Cluster,LMT69,unknown,hand-held tool,True
+C,Cluster | 12,TUM | C1_S2_M4_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G4Beech_0,TUM | C1_S2_M4_P1_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,LMT69 | G4Beech,TUM | C1_S2_M4_P1_X1,LMT69,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,Cluster | 9,TUM | C1_S2_M13_P3_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,Cluster | 71,LMT108 | G3Brass,Cluster,LMT108,unknown,hand-held tool,True
+C,Cluster | 71,LMT69 | G3Brass,Cluster,LMT69,unknown,hand-held tool,True
+C,Cluster | 71,TUM | C7_S3_M2_P1_X40,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G3Brass,TUM | C7_S3_M2_P1_X40,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,LMT69 | G3Brass,TUM | C7_S3_M2_P1_X40,LMT69,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,Cluster | 85,LMT108 | G2Brick,Cluster,LMT108,unknown,hand-held tool,False
+C,Cluster | 64,TUM | C3_S4_M1_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,LMT108 | G8Cardboard,LMT108 | G8CardboardVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,LMT108 | G8Cardboard,TUM | C1_S4_M1_P1_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),False
+C,LMT108 | G8CardboardVersion2,TUM | C1_S4_M1_P1_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),False
+C,Cluster | 67,TUM | C7_S1_M4_P3_X99,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,Cluster | 19,TUM | C1_S1_M7_P3_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,Cluster | 18,TUM | C1_S2_M18_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G4CompressedWoodVersion1,LMT108 | G4CompressedWoodVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,LMT108 | G4CompressedWoodVersion1,TUM | C1_S5_M1_P1_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),False
+C,LMT108 | G4CompressedWoodVersion2,TUM | C1_S5_M1_P1_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),False
+C,Cluster | 48,TUM | C6_S4_M1_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,Cluster | 70,LMT108 | G3Copper,Cluster,LMT108,unknown,hand-held tool,True
+C,Cluster | 70,LMT69 | G3Copper,Cluster,LMT69,unknown,hand-held tool,True
+C,Cluster | 70,TUM | C7_S2_M4_P2_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G3Copper,TUM | C7_S2_M4_P2_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,LMT69 | G3Copper,TUM | C7_S2_M4_P2_X1,LMT69,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,LMT108 | G4Cork,TUM | C1_S3_M1_P1_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),False
+C,Cluster | 88,Cluster | 104,Cluster,Cluster,unknown,unknown,True
+C,Cluster | 88,HaTT | Cotton,Cluster,HaTT,unknown,hand-held tool,False
+C,Cluster | 104,HaTT | Cotton,Cluster,HaTT,unknown,hand-held tool,False
+C,Cluster | 92,TUM | C2_S2_M6_P3_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,Cluster | 97,TUM | C2_S3_M1_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,Cluster | 2,TUM | C1_S2_M11_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G7FineFoamVersion1,LMT108 | G7FineFoamVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,Cluster | 74,TUM | C5_S1_M1_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,LMT108 | G9FloorCloth,LMT108 | G9FloorClothVersion2,LMT108,LMT108,hand-held tool,hand-held tool,True
+C,LMT108 | G9FloorCloth,LMT108 | G9FloorClothVersion3,LMT108,LMT108,hand-held tool,hand-held tool,True
+C,LMT108 | G9FloorClothVersion2,LMT108 | G9FloorClothVersion3,LMT108,LMT108,hand-held tool,hand-held tool,True
+C,LMT108 | G9FloorClothVersion2,LMT69 | G9FloorCloth,LMT108,LMT69,hand-held tool,hand-held tool,True
+C,LMT108 | G9FloorClothVersion3,LMT69 | G9FloorCloth,LMT108,LMT69,hand-held tool,hand-held tool,True
+C,Cluster | 75,Cluster | 76,Cluster,Cluster,unknown,unknown,False
+C,LMT108 | G8GlitterPaperVersion1,LMT108 | G8GlitterPaperVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,Cluster | 38,TUM | C6_S1_M1_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,TUM | C1_S2_M51_P1_X1,TUM | C1_S2_M58_P2_X1,TUM,TUM,hand-held tool (Texplorer2),hand-held tool (Texplorer2),True
+C,LMT108 | G6IsolatingFoilVersion1,LMT108 | G6IsolatingFoilVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,LMT108 | G6IsolatingFoilVersion1,LMT108 | G6IsolatingFoilVersion3,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,LMT108 | G6IsolatingFoilVersion2,LMT108 | G6IsolatingFoilVersion3,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,Cluster | 87,TUM | C2_S1_M4_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G4Larch,TUM | C1_S1_M5_P1_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,Cluster | 69,TUM | C7_S2_M3_P3_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,Cluster | 79,TUM | C8_S1_M1_P1_X30,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,Cluster | 47,LMT108 | G2Marble,Cluster,LMT108,unknown,hand-held tool,False
+C,Cluster | 47,TUM | C6_S3_M6_P3_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,LMT108 | G2Marble,TUM | C6_S3_M6_P3_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),False
+C,LMT108 | G7MediumFoam,LMT108 | G7MediumFoamVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,Cluster | 4,TUM | C1_S2_M16_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,Cluster | 78,TUM | C5_S2_M1_P6_X2,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,LMT108 | G8PlasticFoilVersion1,LMT108 | G8PlasticFoilVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,Cluster | 91,TUM | C2_S2_M4_P3_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,LMT108 | G1RhombAluminumMesh,LMT108 | G1RhombAluminumMeshVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,Cluster | 25,TUM | C1_S2_M64_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G6ScouringPadVersion1,LMT108 | G6ScouringPadVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,Cluster | 63,TUM | C3_S3_M4_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G5SolidRubberPlateVersion1,LMT108 | G5SolidRubberPlateVersion2,LMT108,LMT108,hand-held tool,hand-held tool,True
+C,LMT108 | G5SolidRubberPlateVersion1,LMT69 | G5SolidRubberPlateVersion2,LMT108,LMT69,hand-held tool,hand-held tool,True
+C,LMT108 | G5SolidRubberPlateVersion2,LMT69 | G5SolidRubberPlateVersion1,LMT108,LMT69,hand-held tool,hand-held tool,True
+C,LMT69 | G5SolidRubberPlateVersion1,LMT69 | G5SolidRubberPlateVersion2,LMT69,LMT69,hand-held tool,hand-held tool,True
+C,Cluster | 65,LMT108 | G3StainlessSteel,Cluster,LMT108,unknown,hand-held tool,True
+C,Cluster | 65,LMT69 | G3StainlessSteel,Cluster,LMT69,unknown,hand-held tool,True
+C,Cluster | 65,TUM | C7_S1_M2_P1_X90,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G3StainlessSteel,TUM | C7_S1_M2_P1_X90,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,LMT69 | G3StainlessSteel,TUM | C7_S1_M2_P1_X90,LMT69,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,Cluster | 66,TUM | C7_S1_M1_P1_X98,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G6Steelwool,TUM | C7_S4_M1_P13_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),False
+C,LMT108 | G2StoneTileVersion1,LMT108 | G2StoneTileVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,LMT108 | G2StoneTileVersion1,LMT108 | G2StoneTileVersion3,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,LMT108 | G2StoneTileVersion2,LMT108 | G2StoneTileVersion3,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,Cluster | 52,LMT108 | G7StyrofoamVersion1,Cluster,LMT108,unknown,hand-held tool,False
+C,Cluster | 52,LMT108 | G7StyrofoamVersion2,Cluster,LMT108,unknown,hand-held tool,False
+C,LMT108 | G7StyrofoamVersion1,LMT108 | G7StyrofoamVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,LMT108 | G9TableClothVersion1,LMT108 | G9TableClothVersion2,LMT108,LMT108,hand-held tool,hand-held tool,True
+C,LMT108 | G9TableClothVersion1,LMT69 | G9TableClothVersion2,LMT108,LMT69,hand-held tool,hand-held tool,True
+C,LMT108 | G9TableClothVersion2,LMT69 | G9TableClothVersion1,LMT108,LMT69,hand-held tool,hand-held tool,True
+C,LMT69 | G9TableClothVersion1,LMT69 | G9TableClothVersion2,LMT69,LMT69,hand-held tool,hand-held tool,True
+C,LMT108 | G8Tarp,HaTT | Tarp,LMT108,HaTT,hand-held tool,hand-held tool,False
+C,Cluster | 23,LMT108 | G4Teak,Cluster,LMT108,unknown,hand-held tool,True
+C,Cluster | 23,LMT69 | G4Teak,Cluster,LMT69,unknown,hand-held tool,True
+C,Cluster | 23,TUM | C1_S2_M32_P3_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,LMT108 | G4Teak,TUM | C1_S2_M32_P3_X1,LMT108,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,LMT69 | G4Teak,TUM | C1_S2_M32_P3_X1,LMT69,TUM,hand-held tool,hand-held tool (Texplorer2),True
+C,LMT108 | G6Towel,HaTT | Towel,LMT108,HaTT,hand-held tool,hand-held tool,False
+C,HaTT | Towel,LMT69 | G6Towel,HaTT,LMT69,hand-held tool,hand-held tool,False
+C,Cluster | 45,TUM | C6_S2_M8_P5_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),False
+C,Cluster | 102,HaTT | Velvet,Cluster,HaTT,unknown,hand-held tool,False
+C,LMT108 | G8WallpaperVersion1,LMT108 | G8WallpaperVersion2,LMT108,LMT108,hand-held tool,hand-held tool,False
+C,Cluster | 29,TUM | C1_S2_M5_P1_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,Cluster | 21,TUM | C1_S2_M41_P3_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,Cluster | 8,Cluster | 13,Cluster,Cluster,unknown,unknown,True
+C,Cluster | 112,TUM | C2_S2_M1_P2_X1,Cluster,TUM,unknown,hand-held tool (Texplorer2),True
+C,TUM | C1_S2_M44_P2_X1,TUM | C1_S2_M68_P2_X1,TUM,TUM,hand-held tool (Texplorer2),hand-held tool (Texplorer2),True
