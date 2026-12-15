@@ -64,9 +64,11 @@ SETUPS = {
     "Freesound": dict(contact_type="unknown", tool_material="unknown", available_modalities="audio",
                       available_actions="unknown (scraping queries)", available_physical_properties="none",
                       metadata_source="data/freesound/sounds_all.csv"),
-    "Devillard": dict(contact_type="unknown", tool_material="unknown",
-                      available_modalities="not usable yet (partial datah5.zip in ~/incoming)", available_actions="unknown",
-                      available_physical_properties="unknown", metadata_source="none yet"),
+    "Devillard": dict(contact_type="finger", tool_material="bare fingertip (10 people)",
+                      available_modalities="audio 12.5 kHz (2 channels);vibration (finger accelerometers);force-torque;position",
+                      available_actions="sliding: lateral, proximal-distal, circular, free (std x3); constant force; constant speed",
+                      available_physical_properties="friction (force-torque sensor)",
+                      metadata_source="datah5.zip (HAVdb), Sci Data 2025 Fig. 2 names (physical_jepa/devillard_textures.csv)"),
 }
 TOOL_WORDS = {"doigt": "finger", "metal": "metal", "plastique": "plastic", "plastic": "plastic", "bois": "wood",
               "pointemetal": "metal tip", "pointeplastique": "plastic tip"}
@@ -175,7 +177,11 @@ def main():
         for s in sorted(info[info.dataset == d].surface.unique()):
             add(d, s.split(" | ")[1], s.split(" | ")[1].split()[-1] if d == "Greatest Hits" else "unknown", family_of[s],
                 physical_object_id_note="unknown object")
-    add("Devillard", "unknown", "unknown", "unknown")
+    dev = pd.read_csv(Path(__file__).resolve().parent / "devillard_textures.csv")
+    trials = len(list((PREP / "devillard/trials").glob("*.npz")))
+    for r in dev.itertuples():  # family blank in the csv = outside the 4 families (rule column), pre-training only
+        add("Devillard", r.surface, r.name, r.family if isinstance(r.family, str) else "", family_rule=r.rule,
+            audio_prepared=trials == 500, number_of_people=10)
     table = pd.DataFrame(rows)
     table.to_csv(OUT / "material_inventory.csv", index=False)
     summary = table.groupby("dataset").agg(surfaces=("surface_id", "nunique"), in_bench=("in_bench", "sum"),

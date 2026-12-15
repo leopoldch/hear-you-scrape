@@ -34,7 +34,8 @@ FAMILIES = ["wood", "metal", "textile", "polymer"]
 
 def load():
     inv = pd.read_csv("results/physical_jepa/inventory/material_inventory.csv")
-    inv["usable"] = inv.in_bench | ((inv.dataset == "TUM") & (inv.original_material_name != "unknown"))
+    inv["usable"] = inv.in_bench | ((inv.dataset == "TUM") & (inv.original_material_name != "unknown")) \
+        | ((inv.dataset == "Devillard") & inv.get("audio_prepared", False).fillna(False).astype(bool))
     return inv
 
 
