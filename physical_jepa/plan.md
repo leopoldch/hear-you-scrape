@@ -446,3 +446,48 @@ Elle remplace l'ancien J12 (« combinaison »), qui n'est pas lancé. Ordre : J1
 **Critère** : « J6 transfère une connaissance réutilisable » si TR-DEVJ6 bat TR-RAND ET TR-DEVSUP (borne basse > 0) en Macro strict transductif.
 
 **Garde-fou** : aucun réglage n'est changé. C'est le seul calcul autorisé en plus d'AJ2.
+
+### AJ2 : Action-JEPA sur Cluster brut (décision de Léo du 16/12 22:18 UTC, `context/aj2_decision_leo_2026-12-16.txt`), avant tout run d'AJ2
+
+**Données** :
+- Cluster brut, audio débruité, 118 textures × 160 acquisitions. Le nom de fichier donne direction θ ∈ {0, 45, …, 315}, vitesse v ∈ {20, 30, 40, 50, 60}, force F ∈ {500, 1000} et répétition ∈ {0, 1}.
+- Fenêtres de 0,5 s à 16 kHz, RMS normalisé, préparées comme le banc. On garde 4 fenêtres centrales par acquisition (les indices 2 à 5, ou les 4 du milieu si l'acquisition est plus courte).
+- **Action** : u = (v standardisée, F standardisée, sin θ, cos θ).
+
+**Découpage** (vérification 3) :
+- Les 118 textures sont réparties en 5 plis (graine 0).
+- 16 des 80 combinaisons (θ, v, F) sont tenues à l'écart (graine 0), chaque valeur de θ, de v et de F restant présente à l'entraînement.
+- **Entraînement** : textures hors du pli, combinaisons vues seulement.
+- **Test principal (doublement nouveau)** : textures du pli. Le contexte est une acquisition à combinaison vue, la cible une acquisition à combinaison tenue à l'écart.
+  - Chaque acquisition cible du test est appariée à un contexte de la même texture, tiré avec une graine fixe.
+  - Une fenêtre de chaque côté, tirée elle aussi avec une graine fixe.
+- **Test secondaire** : textures du pli, cible à combinaison vue.
+
+**Modèle** :
+- E1 et projecteur 128 de la phase 1.
+- Prédicteur : MLP [z_a, φ(u_a), φ(u_b)] → 512 → 512 → 128, avec φ un MLP 4 → 64 → 64.
+- Perte : ‖P − z_b‖² / 128 + 0,02 SIGReg(z_a, z_b), sans arrêt de gradient.
+- 128 paires par pas : même texture, autre acquisition, combinaisons vues.
+- 3 000 pas, AdamW lr 1e-3, graines 0 à 2.
+
+**Bras** :
+- **AJ2** : avec l'action.
+- **AJ2-noact** : les mêmes paires et le même prédicteur, sans φ(u). C'est « le même CNN sans conditionnement physique ».
+
+**Erreur** : e = ‖ẑ − z_b‖² divisée par la variance moyenne des z_b du test, calculée dans l'espace du modèle évalué. Moyenne par texture, bootstrap par texture sur les 5 plis (2 000 tirages), moyenne des 3 graines.
+
+**Vérifications** (sur le test doublement nouveau, bras AJ2) :
+1. **Actions mélangées** : u_b est remplacé par celui d'une autre paire du test de combinaison différente. Il faut e_mélangé / e ≥ 1,10 ET une borne basse de (e_mélangé − e) > 0.
+2. **Surfaces mélangées à geste identique** : x_a est remplacé par une fenêtre d'une autre texture du pli à la même combinaison u_a. Même seuil : rapport ≥ 1,10 et borne basse > 0.
+3. **Généralisation** : AJ2 doit battre (a) l'identité ẑ = z_a et (b) la prédiction **additive** ẑ = z_a + W (φ_lin(u_b) − φ_lin(u_a)). W est ajusté par moindres carrés sur les z d'entraînement du pli, avec φ_lin = (v, F, sin θ, cos θ, 1) : effet de la surface, plus effet moyen linéaire du geste. Borne basse > 0 pour les deux.
+   - Battre l'additif montre que le modèle apprend une interaction geste × matière.
+4. **Transfert** : un encodeur par bras et par graine, entraîné sur les 118 textures et toutes les combinaisons, puis gelé.
+   - Sonde LODO stricte du plan §3 sur les 9 cibles hors Cluster (Cluster est la source, donc la cible Cluster n'est pas calculable).
+   - Critère : AJ2 bat AJ2-noact en Macro strict transductif (borne basse > 0).
+   - Rapportés aussi : contre TR-RAND, J7b et L0, avec les téléphones séparés.
+
+**Budget** : 5 plis × 3 graines × 2 bras, plus 2 × 3 encodeurs de transfert, soit 36 entraînements, environ 2 h de GPU (budget 3 h).
+
+**Arrêt** : si la vérification 1 échoue, ou si AJ2 ne bat pas l'identité ou l'additif, on l'écrit et on ferme, sans relancer avec d'autres réglages.
+
+**Non testés, faute de budget** : les tailles Tiny, Small et Base du Transformer, la variante avec arrêt de gradient, l'accéléromètre.
