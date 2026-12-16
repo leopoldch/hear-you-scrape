@@ -170,3 +170,17 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
   - mais ce qu'elles partagent est surtout le geste du moment (vitesse, force, transitoires), pas la matière ;
   - les paires « même surface, autre essai » obligent à garder ce qui est stable pour une texture, et c'est ce qui aide la reconnaissance.
   - C'est le même enseignement que J6-Dev : ce qui marche, ce sont les vues qui varient tout sauf la surface.
+
+## 16/12 03:10 EST : J10-TUM (frottement ↔ tapotement, 5 plis de surfaces × 3 graines), `results/physical_jepa/tum_cross_action/`
+
+| Bras | Classe TUM reconnue au frottement, surfaces tenues à l'écart (bacc, 8 classes, hasard 0,125) |
+|---|---|
+| CA-tap (frottement ↔ tapotement, même enregistrement) | 0,330 |
+| CA-slide (frottement ↔ frottement, autre instance de la surface) | **0,360** |
+| CA-random (contrôle) | 0,184 |
+
+- **Critère pré-enregistré : ÉCHEC.**
+  - CA-tap bat CA-random : +0,147 [0,079 ; 0,212].
+  - Mais CA-tap ne bat pas CA-slide : −0,030 [−0,078 ; 0,014].
+- **Lecture** : le tapotement aide autant qu'une autre vue de frottement de la même surface, pas plus. Ce qui compte, c'est que la paire porte sur la même surface, pas le type d'action.
+- C'est le même enseignement que J6-Dev et J9-Dev.
