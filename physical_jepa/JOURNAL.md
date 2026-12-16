@@ -216,3 +216,22 @@ Retrieval à 3 candidats (hasard 0,333). 10 rotations × 3 graines, 60 cellules 
   - sur des textures jamais vues, tout ce qui est appris (J6, J0, la supervision) gagne de 6 à 10 points sur un CNN aléatoire ;
   - l'avantage de « même texture, autre personne » sur « même essai », net sur les textures connues (J6-Dev : +0,067), devient faible et non significatif sur les textures nouvelles ;
   - J6 garde un rang plus élevé (21,5 contre 14,9 pour la supervision).
+
+## 16/12 14:40 EST : J14 (LeJEPA multi-vues sur Devillard, K personnes par texture, 256 fenêtres par pas), `results/physical_jepa/j14/`
+
+| K | Protocole J12, top-1 [IC 95 %] (nouvelles personnes et textures, hasard 0,333) | Rang | Protocole J6-Dev, bacc (textures connues) |
+|---|---|---|---|
+| 2 | **0,651** [0,575 ; 0,720] | 21,6 | **0,700** |
+| 4 | 0,621 [0,545 ; 0,695] | 20,4 | 0,686 |
+| 6 | 0,622 [0,549 ; 0,695] | 20,1 | 0,689 |
+| 8 | 0,629 [0,553 ; 0,706] | 20,3 | 0,675 |
+| SUP (J12) | 0,653 [0,594 ; 0,711] | 14,9 | (Dev-SUP 0,711) |
+
+- **Critère pré-enregistré (K = 8 bat K = 2) : ÉCHEC.** −0,021 [−0,046 ; 0,002].
+- **Courbe plate** : Spearman entre K et le top-1 par cellule −0,017. Aucun K ne bat la supervision (de −0,003 à −0,033, tous les intervalles contiennent 0).
+- **Effondrement** : aucun (rang ≥ 20 pour tout K).
+- **Lecture** :
+  - à budget d'observations constant, tirer chaque texture vers la moyenne de 8 personnes au lieu de 2 n'aide pas ;
+  - la diversité utile est déjà captée par les paires (K = 2 reproduit J6, 0,651 et 0,700) ;
+  - avec seulement 7 à 10 textures, le facteur limitant est le nombre de surfaces, pas le nombre de vues par surface.
+- **Suite** : les autres jeux annoncés dans l'ajout J14 (LMT69, Cluster, téléphones, TUM) ne sont pas lancés. Le résultat Devillard est négatif, et J15 teste déjà les identités multi-vues sur tous ces jeux.
