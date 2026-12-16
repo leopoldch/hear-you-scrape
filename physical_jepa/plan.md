@@ -404,3 +404,20 @@ Elle remplace l'ancien J12 (« combinaison »), qui n'est pas lancé. Ordre : J1
 - **Critères** :
   - **Hypothèse de Léo** (« plus les conditions diffèrent, mieux c'est ») : J13c bat J13a (borne basse > 0, bootstrap apparié, 2 000 tirages) en protocole J12.
   - On rapporte aussi J13c contre J13b, J13d contre J13b, et chaque bras contre J12-SUP.
+
+### J16 : JEPA hiérarchique à deux échelles (Devillard), avant tout run de J16 (sans résultat agrégé de J13 ni de J15 lu)
+
+- **Séquence** : 8 fenêtres de 0,5 s d'un même essai, dans l'ordre du temps.
+  - **Limite déclarée** : la préparation Devillard garde 16 fenêtres réparties sur l'essai, pas 4 s contiguës. La séquence couvre donc l'essai avec des trous.
+  - En entraînement, une suite de 8 fenêtres consécutives parmi les 16, avec un début tiré au hasard.
+  - En évaluation, les fenêtres 0 à 7 et 8 à 15 donnent deux séquences, dont on fait la moyenne par essai.
+- **Encodeurs** (même durée observée) :
+  - **J16** : E1 partagé sur chaque fenêtre (8 × 256), puis un Transformer temporel (2 couches, 4 têtes, d 256, feed-forward 512, dropout 0,1, 8 positions apprises), puis la moyenne, soit une sortie de 256 ;
+  - **J16-mean** : le même E1, avec la moyenne des 8 vecteurs locaux (pas de Transformer).
+- **Paires** : séquences de la même texture, d'une autre personne (J6 au niveau de la séquence).
+  - Perte LeJEPA (centre + 0,02 SIGReg), projecteur 256 → 128.
+  - 32 paires de séquences par pas (512 fenêtres), 3 000 pas, graines 0 à 2, les mêmes pour les deux bras.
+- **Évaluations** : protocole J12 (principal) et protocole J6-Dev. Le vecteur d'essai est la moyenne de ses deux séquences.
+- **Critères** :
+  - J16 bat J16-mean (borne basse > 0, bootstrap apparié, 2 000 tirages) en protocole J12 ;
+  - rapportés aussi : J16 contre J12-J6 (fenêtre seule) et contre J12-SUP.
