@@ -193,3 +193,26 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
   - Spearman moyen 0,20 contre −0,04 pour J11-shuf.
   - Par cible : LMT69 0,39 (shuf −0,18) ; TUM 0,11 (−0,22) ; SENS3 0,09 (−0,05) ; Cluster 0,19 (shuf 0,30).
 - **Lecture** : la tête de frottement apprend un peu de frottement transférable, ce qui rejoint l'ancien résultat HaTT/LMT69 → SENS3. Mais cette information n'aide pas à reconnaître la famille de matériau.
+
+## 16/12 11:40 EST : J12 (double généralisation sur Devillard : nouvelles personnes ET nouvelles textures), `results/physical_jepa/j12/`
+
+Retrieval à 3 candidats (hasard 0,333). 10 rotations × 3 graines, 60 cellules (rotation × personne requête × texture).
+
+| Bras | Top-1 | Rang effectif (essais de test) |
+|---|---|---|
+| J12-SUP (supervision sur 7 textures) | **0,653** | 14,9 |
+| J12-J6 (même texture, autre personne) | 0,642 | 21,5 |
+| J12-J0 (même essai) | 0,620 | 22,0 |
+| J12-RAND (CNN aléatoire, non entraîné) | 0,556 | 14,2 |
+| J12-E2 (paires J6, CNN 1D + Transformer) | 0,454 | 13,7 |
+
+- **Critère « apprentissage » (J6 bat J0 ET RAND) : NON.**
+  - J6 bat RAND : +0,086 [0,022 ; 0,149].
+  - J6 ne bat pas J0 : +0,022 [−0,016 ; 0,061].
+- **Question principale de Léo (J6 contre la supervision)** : −0,012 [−0,074 ; 0,048]. J6 fait aussi bien que la supervision, mais ne la bat pas.
+- **E2** : très en dessous, −0,188 [−0,261 ; −0,111] contre J6, et même sous le CNN aléatoire (−0,102). Avec le même budget (3 000 pas), le Transformer depuis zéro n'apprend pas ici. J6-Dev n'est donc pas confirmé avec E2.
+- **Règle d'arrêt** (J6 ne bat pas RAND) : non déclenchée.
+- **Lecture** :
+  - sur des textures jamais vues, tout ce qui est appris (J6, J0, la supervision) gagne de 6 à 10 points sur un CNN aléatoire ;
+  - l'avantage de « même texture, autre personne » sur « même essai », net sur les textures connues (J6-Dev : +0,067), devient faible et non significatif sur les textures nouvelles ;
+  - J6 garde un rang plus élevé (21,5 contre 14,9 pour la supervision).
