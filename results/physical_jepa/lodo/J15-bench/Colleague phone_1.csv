@@ -1,0 +1,29 @@
+recording,dataset,surface,family,answer,answer_inductive,answer4,answer4_inductive,method,target,seed
+Colleague phone | G Jean metal 2,Colleague phone,Colleague phone | G Jean metal 2,textile,textile,textile,textile,textile,J15-bench,Colleague phone,1
+Colleague phone | G bois doigt 1,Colleague phone,Colleague phone | G bois doigt 1,wood,metal,textile,metal,textile,J15-bench,Colleague phone,1
+Colleague phone | G bois doigt 2,Colleague phone,Colleague phone | G bois doigt 2,wood,polymer,polymer,polymer,polymer,J15-bench,Colleague phone,1
+Colleague phone | G bois metal 1,Colleague phone,Colleague phone | G bois metal 1,wood,metal,metal,metal,metal,J15-bench,Colleague phone,1
+Colleague phone | G bois metal 2,Colleague phone,Colleague phone | G bois metal 2,wood,metal,metal,metal,metal,J15-bench,Colleague phone,1
+Colleague phone | G bois plastique 1,Colleague phone,Colleague phone | G bois plastique 1,wood,metal,textile,metal,textile,J15-bench,Colleague phone,1
+Colleague phone | G bois plastique 2,Colleague phone,Colleague phone | G bois plastique 2,wood,wood,metal,wood,metal,J15-bench,Colleague phone,1
+Colleague phone | G jean bois 1,Colleague phone,Colleague phone | G jean bois 1,textile,textile,textile,textile,textile,J15-bench,Colleague phone,1
+Colleague phone | G jean bois 2,Colleague phone,Colleague phone | G jean bois 2,textile,textile,textile,textile,textile,J15-bench,Colleague phone,1
+Colleague phone | G jean doigt 1,Colleague phone,Colleague phone | G jean doigt 1,textile,polymer,textile,polymer,textile,J15-bench,Colleague phone,1
+Colleague phone | G jean doigt 2,Colleague phone,Colleague phone | G jean doigt 2,textile,textile,textile,textile,textile,J15-bench,Colleague phone,1
+Colleague phone | G jean metal 1,Colleague phone,Colleague phone | G jean metal 1,textile,textile,textile,textile,textile,J15-bench,Colleague phone,1
+Colleague phone | G jean plastic 1,Colleague phone,Colleague phone | G jean plastic 1,textile,polymer,textile,polymer,textile,J15-bench,Colleague phone,1
+Colleague phone | G jean plastic 2,Colleague phone,Colleague phone | G jean plastic 2,textile,polymer,textile,polymer,textile,J15-bench,Colleague phone,1
+Colleague phone | G jean plastic 3,Colleague phone,Colleague phone | G jean plastic 3,textile,textile,textile,textile,textile,J15-bench,Colleague phone,1
+Colleague phone | G metal bois 1,Colleague phone,Colleague phone | G metal bois 1,metal,wood,polymer,wood,polymer,J15-bench,Colleague phone,1
+Colleague phone | G metal bois 2,Colleague phone,Colleague phone | G metal bois 2,metal,metal,polymer,metal,polymer,J15-bench,Colleague phone,1
+Colleague phone | G metal doigt 1 (pan),Colleague phone,Colleague phone | G metal doigt 1 (pan),metal,metal,metal,metal,metal,J15-bench,Colleague phone,1
+Colleague phone | G metal doigt 1 (spoon),Colleague phone,Colleague phone | G metal doigt 1 (spoon),metal,metal,metal,metal,metal,J15-bench,Colleague phone,1
+Colleague phone | G metal doigt 2 (pan),Colleague phone,Colleague phone | G metal doigt 2 (pan),metal,metal,metal,metal,metal,J15-bench,Colleague phone,1
+Colleague phone | G metal metal 1,Colleague phone,Colleague phone | G metal metal 1,metal,wood,metal,wood,metal,J15-bench,Colleague phone,1
+Colleague phone | G metal metal 2,Colleague phone,Colleague phone | G metal metal 2,metal,metal,metal,metal,metal,J15-bench,Colleague phone,1
+Colleague phone | G metal plastic 1,Colleague phone,Colleague phone | G metal plastic 1,metal,wood,textile,wood,textile,J15-bench,Colleague phone,1
+Colleague phone | G metal plastic 2,Colleague phone,Colleague phone | G metal plastic 2,metal,polymer,textile,polymer,textile,J15-bench,Colleague phone,1
+Colleague phone | G plastic doigt 1,Colleague phone,Colleague phone | G plastic doigt 1,polymer,wood,polymer,wood,polymer,J15-bench,Colleague phone,1
+Colleague phone | G plastic doigt 2,Colleague phone,Colleague phone | G plastic doigt 2,polymer,wood,polymer,wood,polymer,J15-bench,Colleague phone,1
+Colleague phone | G plastic plastic 1,Colleague phone,Colleague phone | G plastic plastic 1,polymer,polymer,polymer,polymer,polymer,J15-bench,Colleague phone,1
+Colleague phone | G plastic plastic 2,Colleague phone,Colleague phone | G plastic plastic 2,polymer,polymer,textile,polymer,textile,J15-bench,Colleague phone,1

@@ -235,3 +235,31 @@ Retrieval à 3 candidats (hasard 0,333). 10 rotations × 3 graines, 60 cellules 
   - la diversité utile est déjà captée par les paires (K = 2 reproduit J6, 0,651 et 0,700) ;
   - avec seulement 7 à 10 textures, le facteur limitant est le nombre de surfaces, pas le nombre de vues par surface.
 - **Suite** : les autres jeux annoncés dans l'ajout J14 (LMT69, Cluster, téléphones, TUM) ne sont pas lancés. Le résultat Devillard est négatif, et J15 teste déjà les identités multi-vues sur tous ces jeux.
+
+## 16/12 17:10 EST : J15 (identités physiques fiables seulement, toutes les surfaces disponibles), `results/physical_jepa/lodo/*J15*`
+
+**Lecture principale (Macro strict transductif, 10 cibles × 3 graines)** :
+
+| Bras | Macro | Hard | Worst | Contre L0 |
+|---|---|---|---|---|
+| J15 | 0,400 | 0,307 | 0,246 | −0,097 [−0,145 ; −0,048] |
+| J15-C2 (même enregistrement) | 0,414 | 0,270 | 0,220 | −0,084 |
+| J15-bench (sans surfaces en plus) | 0,436 | 0,278 | 0,224 | −0,062 [−0,108 ; −0,011] |
+
+- **Critère principal (J15 bat J15-C2 ET J7b) : ÉCHEC.**
+  - Contre J15-C2 : −0,013 [−0,036 ; 0,012].
+  - Contre J7b : −0,000 [−0,022 ; 0,024].
+- **Règle d'arrêt déclenchée** : les identités fiables n'aident pas le banc.
+- **Secondaire** :
+  - en transductif, J15 est **sous** J15-bench : −0,036 [−0,055 ; −0,015]. Les surfaces en plus (Devillard, TUM et Cluster hors banc) nuisent ;
+  - en inductif, l'écart s'inverse sans être significatif : +0,020 [−0,007 ; 0,054] ;
+  - aucun bras ne passe les seuils contre L0.
+- **Mesures** (encodeur sans pli, 3 graines) :
+  - part du jeu : J15 0,174, C2 0,192, bench 0,160 (J7b 0,176) ;
+  - part de la famille : environ 0,047 pour les trois (J7b 0,038) ;
+  - rang : environ 170 ;
+  - retrouvailles des jumelles : J15 0,90 contre C2 0,69.
+- **Lecture** :
+  - les paires « même surface, autre prise » apprennent bien l'identité des surfaces (jumelles à 0,90 contre 0,69) ;
+  - mais l'accumulation d'invariances locales, à l'intérieur de chaque jeu, ne fait pas émerger d'invariance globale entre jeux. La part du jeu reste à 0,17, comme pour J7b ;
+  - c'est la réserve de Léo : « ce n'est pas garanti si les domaines restent déconnectés ».
