@@ -120,3 +120,17 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
 - **Contre L0** : Macro strict transductif 0,413, soit −0,084 [−0,136 ; −0,038]. Strict inductif 0,343, soit −0,051. **Ne passe pas.**
 - **Contre J7b** : +0,013 [−0,016 ; 0,039] en strict transductif, −0,004 [−0,032 ; 0,025] en strict inductif.
 - **J8a ne bat pas J7b, donc le critère pré-enregistré échoue**, quel que soit le résultat contre J8a-C1 (encore en cours, 12 runs sur 30). Les mesures de z_mat suivront.
+
+## 15/12 23:10 EST : J8a complet (contrôle J8a-C1 et mesures de z_mat)
+- **J8a contre J8a-C1 (paires au hasard, même architecture)** :
+  - strict transductif : +0,023 [0,001 ; 0,046] ;
+  - strict inductif : +0,027 [−0,004 ; 0,055].
+- **Verdict inchangé : le critère échoue**, puisque J8a ne bat pas J7b (+0,013 [−0,016 ; 0,039]). La factorisation profite des vraies correspondances face au hasard, mais elle n'apporte rien par rapport à l'alignement simple.
+- **Mesures** (z_mat de J8a, comparé à la sortie 256 de J7b) :
+  - part de la famille : 0,075 contre 0,038, presque deux fois plus ;
+  - part du jeu : 0,212 contre 0,176, **plus haute** ;
+  - sonde « jeu » : 0,925 contre 0,962 ;
+  - rang effectif : 65 contre 175 ;
+  - retrouvaille des jumelles vues : 0,96.
+- **La séparation n'est pas atteinte** : la branche matière garde plus de variance « jeu » que J7b. La condition « part du jeu plus basse » échoue aussi.
+- J8a-C1 a une part du jeu de 0,374 : sans vraies paires, z_mat devient surtout un code du dispositif.
