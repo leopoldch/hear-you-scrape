@@ -344,3 +344,48 @@ Elle remplace l'ancien J12 (« combinaison »), qui n'est pas lancé. Ordre : J1
   - On rapporte aussi la courbe (moyenne et intervalle pour chaque K), le Spearman entre K et le score par cellule, et chaque K contre J12-SUP.
   - **Effondrement** : le rang effectif des vecteurs d'essai de test est rapporté pour chaque K. Un rang < 10 est signalé comme effondrement, et ce K n'est pas compté comme un succès.
 - **Puis** : un ajout séparé pour les autres jeux (LMT69 opérateurs, Cluster conditions, téléphones outils, TUM instances), après lecture du résultat Devillard.
+
+### J15 : identités physiques fiables seulement, toutes les surfaces disponibles, un encodeur, une perte LeJEPA (avant tout run de J15, sans résultat agrégé de J12 ni de J14 lu)
+
+**Paires positives** (jamais entre jeux, sauf les jumelles vérifiées). Liste de Léo :
+
+| Groupe | Paire |
+|---|---|
+| Cluster | Même surface, autre enregistrement (direction, vitesse et force différentes) |
+| LMT69 | Même texture, autre enregistrement (autre opérateur) |
+| LMT108 | Même surface, autre enregistrement |
+| SENS3 | Même surface, autre enregistrement |
+| TUM | Même surface, autre instance |
+| Phone pilot et Phone F | Même objet, autre outil (logique des arêtes B) |
+| Devillard | Même texture, autre personne |
+| Jumelles | LMT69 ↔ LMT108, les 20 vérifiées |
+
+- **Exclus** : Freesound et Colleague phone (une seule prise par surface) et Greatest Hits, qui n'est pas dans la liste de Léo.
+
+**Fenêtres** : celles du banc, plus des surfaces hors banc qui ne servent qu'à l'entraînement, jamais à la sonde.
+- **Devillard** : micro, canal 0, 8 000 fenêtres de J6-Dev.
+- **TUM hors des 4 familles** : toutes les surfaces TUM absentes du banc, `soundSteelTooltip`, préparées comme le banc (0,5 s à 16 kHz, RMS normalisé).
+- **Cluster hors banc** : les 46 textures absentes du banc.
+  - Audio débruité, 12 acquisitions par texture tirées avec la graine 0 parmi les 160 (direction, vitesse, force, répétition) ;
+  - fenêtres de 0,5 s à 16 kHz, RMS normalisé.
+- **Limite déclarée** : les sons hors banc de LMT69, LMT108 et SENS3 n'existent pas sur le hub (seulement leurs accéléromètres). Ils ne sont pas ajoutés.
+
+**Pli LODO** : la cible et sa partenaire sont retirées de tout, surfaces hors banc comprises. Devillard n'est jamais une cible.
+
+**Échantillonnage** :
+- groupe uniforme parmi ceux du pli, puis surface uniforme, puis deux enregistrements différents de cette surface, puis une fenêtre de chacun ;
+- 128 paires par pas, 3 000 pas, perte de J7b (centre + 0,02 SIGReg), graines 0 à 2.
+
+**Bras** :
+- **J15** : ci-dessus.
+- **J15-C2** (contrôle) : mêmes groupes et surfaces, mais les deux fenêtres viennent du même enregistrement.
+- **J15-bench** : J15 sans les fenêtres hors banc (Devillard, TUM et Cluster supplémentaires), pour mesurer l'apport des surfaces en plus.
+
+**Lecture** : plan §3, 10 cibles × 3 graines, Macro strict transductif.
+
+**Critères** :
+- **Principal** : J15 bat J15-C2 ET J7b (borne basse > 0).
+- **Contre L0** : seuils du plan.
+- **Secondaire** : J15 contre J15-bench, puis les mesures (part du jeu, part de la famille, rang).
+
+**Règle d'arrêt** : si J15 ne bat pas J15-C2, les identités fiables n'aident pas le banc. On l'écrit, sans retoucher J15.
