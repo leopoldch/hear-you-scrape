@@ -328,3 +328,19 @@ Elle remplace l'ancien J12 (« combinaison »), qui n'est pas lancé. Ordre : J1
   - **E2** : J12-E2 contre J12-J6 (confirmation par la seconde architecture), différence et intervalle rapportés.
 - **Rang** : rang effectif des vecteurs d'essai de test rapporté pour chaque bras.
 - **Règle d'arrêt** : si J12-J6 ne bat pas J12-RAND, la représentation n'apprend rien de transférable à de nouvelles textures. On l'écrit et on passe à J14 sans retoucher J12.
+
+### J14 : LeJEPA multi-vues sur Devillard (K personnes par texture), avant tout run de J14 (écrit pendant J12, sans en avoir lu de résultat agrégé)
+
+- **Perte** : pour chaque groupe g de K fenêtres de la même texture, chacune d'une personne différente (personnes d'entraînement), (1/K) Σ ‖z_i − z̄_g‖² + 0,02 SIGReg sur toutes les vues du lot. Projecteur et E1 comme J6-Dev.
+- **Budget d'observations constant** : 256 fenêtres par pas (soit 256/K groupes), 3 000 pas, graines 0 à 2.
+  - K = 2 reproduit Dev-J5 et J12-J6 au facteur ½ de la perte près.
+  - K ∈ {2, 4, 6, 8}. Avec 8 personnes d'entraînement par texture, K = 8 prend toutes les personnes disponibles.
+  - Dans un groupe, chaque personne fournit une fenêtre d'un essai pris au hasard.
+- **Évaluations** :
+  - **Principale** : le protocole J12 (10 rotations, retrieval à 3 candidats, nouvelles personnes ET nouvelles textures) ;
+  - **Secondaire** : le protocole J6-Dev (5 plis de personnes, textures connues, plus proche centroïde).
+- **Critères** :
+  - **« Plus de vues aident »** : K = 8 − K = 2 a une borne basse > 0 (bootstrap apparié, 2 000 tirages) sur le protocole J12.
+  - On rapporte aussi la courbe (moyenne et intervalle pour chaque K), le Spearman entre K et le score par cellule, et chaque K contre J12-SUP.
+  - **Effondrement** : le rang effectif des vecteurs d'essai de test est rapporté pour chaque K. Un rang < 10 est signalé comme effondrement, et ce K n'est pas compté comme un succès.
+- **Puis** : un ajout séparé pour les autres jeux (LMT69 opérateurs, Cluster conditions, téléphones outils, TUM instances), après lecture du résultat Devillard.
