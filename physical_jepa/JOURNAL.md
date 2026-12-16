@@ -134,3 +134,21 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
   - retrouvaille des jumelles vues : 0,96.
 - **La séparation n'est pas atteinte** : la branche matière garde plus de variance « jeu » que J7b. La condition « part du jeu plus basse » échoue aussi.
 - J8a-C1 a une part du jeu de 0,374 : sans vraies paires, z_mat devient surtout un code du dispositif.
+
+## 15/12 23:40 EST : J8b et J8c (Devillard, 5 plis de personnes × 3 graines), `results/physical_jepa/devillard/J8dev_*`
+
+| Bras | Texture reconnue chez de nouvelles personnes (z_mat) | Rang effectif de z_mat | R² log F depuis z_mat | R² log v depuis z_setup |
+|---|---|---|---|---|
+| Dev-J5 (J6-Dev, alignement simple) | 0,689 | 134 | — | — |
+| Dev-J8a (matière / personne) | 0,475 | 23 | 0,20 | 0,07 |
+| Dev-J8b (+ geste) | 0,510 | 27 | 0,75 | 0,93 |
+| Dev-J8c (+ décorrélation) | 0,447 | 31 | 0,72 | 0,93 |
+
+- **Apport du geste** (J8b − J8a) : +0,035 [−0,016 ; 0,088]. Non significatif.
+- **Apport de la décorrélation** (J8c − J8b) : −0,063 [−0,090 ; −0,035]. Elle **nuit**.
+- **Factorisation contre alignement simple** : les trois bras sont nettement sous Dev-J5, de −0,18 à −0,24, avec des bornes hautes ≤ −0,13.
+- **Lecture** :
+  - z_mat s'effondre en un petit sous-espace (rang 23 à 31 contre 134). C'est très probablement l'effet de L_mat ×5, issu de la règle d'amplitude : l'alignement direct de z_mat avec ce poids écrase la représentation. **Pas de relance avec d'autres coefficients : la règle était pré-enregistrée.**
+  - La part de la personne dans z_mat est quasi nulle (0,002), sans gain sur la texture. C'est exactement le cas « baisse de l'information sur le dispositif sans gain sur la matière » que le plan ne compte pas comme un succès.
+  - **Raccourci détecté** : avec le geste, z_mat code la force (R² 0,75), alors qu'il devrait la laisser à z_setup. La décorrélation n'y change rien (0,72).
+- **Conclusion J8** (banc et Devillard) : la factorisation telle que spécifiée ne bat pas l'alignement simple, ni sur le banc ni sur Devillard. La ligne J8 est close.
