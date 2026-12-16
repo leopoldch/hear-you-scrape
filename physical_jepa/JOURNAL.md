@@ -115,3 +115,8 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
      - Sur le banc, une surface n'appartient qu'à un seul jeu : les 10 runs J8a déjà faits restent valides, avec des tirages identiques.
      - Le seul run Devillard fait avant la correction (Dev-J8a graine 0 pli 0) est mis de côté dans `results/physical_jepa/devillard/invalid_context_bug/`, sans être supprimé, et refait.
   - Les deux jobs sont relancés (reprise).
+
+## 15/12 21:10 EST : J8a (factorisation matière / dispositif sur le banc, sonde sur z_mat), `results/physical_jepa/lodo/*_J7b_J8a.csv`
+- **Contre L0** : Macro strict transductif 0,413, soit −0,084 [−0,136 ; −0,038]. Strict inductif 0,343, soit −0,051. **Ne passe pas.**
+- **Contre J7b** : +0,013 [−0,016 ; 0,039] en strict transductif, −0,004 [−0,032 ; 0,025] en strict inductif.
+- **J8a ne bat pas J7b, donc le critère pré-enregistré échoue**, quel que soit le résultat contre J8a-C1 (encore en cours, 12 runs sur 30). Les mesures de z_mat suivront.
