@@ -152,3 +152,21 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
   - La part de la personne dans z_mat est quasi nulle (0,002), sans gain sur la texture. C'est exactement le cas « baisse de l'information sur le dispositif sans gain sur la matière » que le plan ne compte pas comme un succès.
   - **Raccourci détecté** : avec le geste, z_mat code la force (R² 0,75), alors qu'il devrait la laisser à z_setup. La décorrélation n'y change rien (0,72).
 - **Conclusion J8** (banc et Devillard) : la factorisation telle que spécifiée ne bat pas l'alignement simple, ni sur le banc ni sur Devillard. La ligne J8 est close.
+
+## 16/12 01:10 EST : J9-Dev (son ↔ vibration du même contact, Devillard, 5 plis de personnes × 3 graines), `results/physical_jepa/devillard/J9dev_*`
+
+| Bras | Texture reconnue depuis le son seul, nouvelles personnes | Vibration synchrone retrouvée parmi 64 (hasard 0,016) |
+|---|---|---|
+| AV-sync (même fenêtre) | 0,568 | **0,204** |
+| AV-surface (même personne et texture, autre essai) | **0,622** | 0,037 |
+| AV-random (contrôle) | 0,431 | 0,016 |
+
+- **Critère pré-enregistré : ÉCHEC.**
+  - AV-sync bat AV-random : +0,137 [0,081 ; 0,189].
+  - Mais AV-sync perd contre AV-surface : −0,054 [−0,095 ; −0,010].
+- AV-sync est aussi sous Dev-J5, l'alignement son-son entre personnes : −0,121 [−0,175 ; −0,064].
+- **Lecture** :
+  - les paires synchrones apprennent bien le lien instantané entre son et vibration (retrouvaille ×13 le hasard) ;
+  - mais ce qu'elles partagent est surtout le geste du moment (vitesse, force, transitoires), pas la matière ;
+  - les paires « même surface, autre essai » obligent à garder ce qui est stable pour une texture, et c'est ce qui aide la reconnaissance.
+  - C'est le même enseignement que J6-Dev : ce qui marche, ce sont les vues qui varient tout sauf la surface.
