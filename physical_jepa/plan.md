@@ -389,3 +389,18 @@ Elle remplace l'ancien J12 (« combinaison »), qui n'est pas lancé. Ordre : J1
 - **Secondaire** : J15 contre J15-bench, puis les mesures (part du jeu, part de la famille, rang).
 
 **Règle d'arrêt** : si J15 ne bat pas J15-C2, les identités fiables n'aident pas le banc. On l'écrit, sans retoucher J15.
+
+### J13 : paires de conditions proches, aléatoires, très différentes, puis difficulté croissante (Devillard), avant tout run de J13 (sans résultat agrégé de J14 ni de J15 lu)
+
+- **Conditions de chaque fenêtre** : vitesse et force de Devillard (`speed`, `force` dans windows.npz), standardisées à l'intérieur de chaque personne (la « source »).
+- **Qualité** : les fenêtres avec |vitesse z| > 3 ou |force z| > 3 sont écartées de l'entraînement (acquisitions extrêmes). Le nombre écarté est rapporté.
+- **Distance entre l'ancre i et un candidat j** (même texture, autre essai, fenêtres autorisées) : d = |Δv| + |ΔF| + 1[personne différente], soit α = β = γ = 1.
+- **Bras** (perte de J6-Dev, 128 paires par pas, 3 000 pas, graines 0 à 2) :
+  - **J13a, proches** : j uniforme parmi les candidats de l'ancre avec d ≤ son 25e centile ;
+  - **J13b, aléatoires** : j uniforme parmi tous les candidats ;
+  - **J13c, très différentes** : j uniforme parmi les candidats avec d ≥ leur 75e centile ;
+  - **J13d, difficulté croissante** : au pas s, j uniforme dans la tranche de centiles [q ; q + 0,25] avec q = 0,75 × s / 3 000.
+- **Évaluations** : protocole J12 (principal : nouvelles personnes et nouvelles textures, 10 rotations) et protocole J6-Dev (secondaire, 5 plis de personnes).
+- **Critères** :
+  - **Hypothèse de Léo** (« plus les conditions diffèrent, mieux c'est ») : J13c bat J13a (borne basse > 0, bootstrap apparié, 2 000 tirages) en protocole J12.
+  - On rapporte aussi J13c contre J13b, J13d contre J13b, et chaque bras contre J12-SUP.
