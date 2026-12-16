@@ -263,3 +263,28 @@ Retrieval à 3 candidats (hasard 0,333). 10 rotations × 3 graines, 60 cellules 
   - les paires « même surface, autre prise » apprennent bien l'identité des surfaces (jumelles à 0,90 contre 0,69) ;
   - mais l'accumulation d'invariances locales, à l'intérieur de chaque jeu, ne fait pas émerger d'invariance globale entre jeux. La part du jeu reste à 0,17, comme pour J7b ;
   - c'est la réserve de Léo : « ce n'est pas garanti si les domaines restent déconnectés ».
+
+### 16/12 17:40 EST : correction de la lecture de J15 (relecture de Léo, `context/j15_review_leo_2026-12-16.txt`, chiffres revérifiés)
+
+**J15 moins J15-bench, en points de bacc strict, moyenne de 3 graines** :
+
+| Cible | Transductif | Inductif |
+|---|---|---|
+| TUM | +8,1 | +7,6 |
+| SENS3 | +3,3 | +4,3 |
+| Freesound | +0,7 | +1,2 |
+| Greatest Hits | −1,5 | −0,1 |
+| LMT108 | −1,9 | −0,1 |
+| Cluster | −2,7 | −3,0 |
+| LMT69 | −6,3 | +2,4 |
+| **Moyenne des 7 cibles hors téléphones** | **≈ 0,0** | **+1,8** |
+| Phone F | −22,0 | −8,3 |
+| Phone pilot | −8,0 | +23,3 |
+| Colleague phone | −5,3 | −6,9 |
+
+- **Ma phrase « les surfaces en plus nuisent » était trop générale. Corrigé** :
+  - en transductif, la baisse de −0,036 vient presque entièrement des téléphones (−22 sur Phone F). Hors téléphones, l'effet est nul en moyenne : gain sur TUM et SENS3, perte sur LMT69 et Cluster ;
+  - en inductif, J15 gagne +2 de Macro (non significatif) et +2,9 sur Hard [0,1 ; 5,8] ;
+  - les téléphones (25 à 28 surfaces, peu d'enregistrements) donnent les écarts les plus instables, dans les deux sens.
+- **Jumelles** : le 0,90 porte sur des jumelles **vues à l'entraînement**. Ce n'est pas une preuve de généralisation. Le jeu reste identifiable à 97 % depuis les représentations (sonde du jeu 0,971).
+- **Avis de Léo, noté** : il y a une preuve d'invariance entre personnes (J6-Dev), mais aucune preuve convaincante qu'elle se transmette entre dispositifs. La prochaine expérience doit caractériser cette frontière.
