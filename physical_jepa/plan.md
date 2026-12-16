@@ -267,3 +267,25 @@ Cet ajout est écrit avant tout run qui utilise Devillard. Il ne change aucun br
 **Critère** : CA-tap bat CA-random ET CA-slide (borne basse > 0). Il faut battre CA-slide pour conclure que le tapotement apporte plus qu'une autre vue de frottement.
 
 **Limite** : TUM seul, une seule pointe, et des classes déséquilibrées (la balanced accuracy compense). C'est un diagnostic hors banc, comme J6-Dev et J9-Dev.
+
+## Ajout daté du 16/12/2026, 03:45 EST : J11 (têtes de propriétés physiques, mission §7.3), avant tout run de J11
+
+**Propriétés mesurées sur les surfaces du banc** :
+- frottement (`cache/measured_friction.csv`) : Cluster 72/72, LMT69 20/20, SENS3 30/30, TUM 116/117 ; aucun pour LMT108, Greatest Hits, Freesound et les téléphones ;
+- densité : TUM 117/117 (`measured_density` de l'inventaire).
+- Cibles de régression : log de la propriété, **centré-réduit à l'intérieur de chaque jeu**, parce que les protocoles diffèrent (même logique que le niveau D). Le jeu ne peut donc pas servir de raccourci : sa moyenne est nulle par construction.
+- Une mesure absente est masquée, jamais remplacée par 0 (§7.3).
+
+**J11** = J7b (mêmes paires, même perte LeJEPA, même budget) + 0,1 × Huber masqué(frottement) + 0,1 × Huber masqué(densité).
+- Têtes linéaires 256 → 1 sur la sortie de l'encodeur. La propriété d'une fenêtre est celle de sa surface.
+- Le pli retire la cible, donc ses propriétés aussi.
+- Vérification des amplitudes avant le run, avec la même règle que J8 (bande [0,1 ; 10] × la perte LeJEPA, correction ×10 ou ÷10 une seule fois), sur le pli Cluster, 200 pas, sans regarder aucun score.
+
+**J11-shuf** (contrôle) : comme J11, mais les valeurs de propriété sont permutées entre les surfaces de chaque jeu (graine fixe 0). Les marges sont les mêmes, la physique est cassée.
+
+**Lecture** : celle du plan §3, 10 cibles × 3 graines, sur la sortie 256.
+
+**Critère** :
+- J11 bat J7b ET J11-shuf en Macro strict transductif (borne basse > 0), sans baisse de la part de la famille.
+- **Secondaire** : Spearman entre le frottement prédit par la tête et le frottement mesuré, sur les surfaces de la cible (cibles Cluster, LMT69, SENS3 et TUM), comparé à J11-shuf.
+- **Variables parasites (§7.3)** : le niveau RMS est retiré par la normalisation des fenêtres, et la moyenne du jeu par le centrage des cibles. La vitesse et la pression ne sont pas mesurées sur le banc, ce qui est une limite déclarée.
