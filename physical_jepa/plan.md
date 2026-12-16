@@ -239,3 +239,31 @@ Cet ajout est écrit avant tout run qui utilise Devillard. Il ne change aucun br
   - Le banc (J8a) garde 0,5 pour L_mat, puisque sa vérification était dans la bande.
 - Fichier : `results/physical_jepa/J8dev_amplitudes.csv`.
 - Lancement : après J8a et ses mesures (même GPU).
+
+## Ajout daté du 16/12/2026, 01:45 EST : J10-TUM (cross-action, frottement ↔ tapotement), avant tout run de J10
+
+État de départ connu : J6-Dev passe ; J8 et J9-Dev échouent (les paires synchrones son ↔ vibration apprennent surtout le geste).
+
+**Données** : TUM, `~/hys-prep/tum/*.npz`.
+- 372 enregistrements, soit 187 surfaces × 2 instances, avec le son de frottement (`sound`, 1 s à 44,1 kHz) ET le son de tapotement à la pointe acier (`soundTapSteelTooltip`, 5 s).
+- Classe de matériau TUM (`class`, 8 valeurs) : 1 177, 6 56, 2 48, 3 39, 7 24, 8 12, 4 8, 5 8. C'est la seule étiquette de matière disponible pour toutes ces surfaces (les familles du banc manquent pour 105 surfaces TUM).
+- Fenêtres de 0,5 s à 16 kHz, chacune divisée par son RMS :
+  - frottement : 3 fenêtres par enregistrement (départs à 0, 0,25 et 0,5 s) ;
+  - tapotement : les 4 fenêtres les plus énergétiques parmi 10 fenêtres consécutives.
+
+**Encodeurs** : deux E1 appris depuis zéro (frottement, tapotement), avec leurs projecteurs. Prédicteurs P1 dans les deux sens, plus 0,02 SIGReg sur chaque côté. Mêmes optimiseur, budget et graines que J9-Dev.
+
+**Bras** :
+- CA-tap : fenêtre de frottement ↔ fenêtre de tapotement du même enregistrement (§7.2) ;
+- CA-slide : frottement ↔ frottement de l'autre instance de la même surface, un seul encodeur, perte LeJEPA de J5. C'est le même type de vue sans tapotement ;
+- CA-random : frottement ↔ tapotement d'un enregistrement au hasard (contrôle).
+
+**Plis et mesure** :
+- 5 plis de surfaces (graine 0) ; les surfaces tenues à l'écart ne servent jamais à l'entraînement.
+- Seul l'encodeur de frottement est évalué : aucun tapotement à l'inférence.
+- Un vecteur moyen par enregistrement ; plus proche centroïde (cosinus) des 8 classes, centroïdes sur les surfaces d'entraînement ; balanced accuracy sur les surfaces tenues à l'écart.
+- Bootstrap apparié par surface, 2 000 tirages, moyenne des 3 graines.
+
+**Critère** : CA-tap bat CA-random ET CA-slide (borne basse > 0). Il faut battre CA-slide pour conclure que le tapotement apporte plus qu'une autre vue de frottement.
+
+**Limite** : TUM seul, une seule pointe, et des classes déséquilibrées (la balanced accuracy compense). C'est un diagnostic hors banc, comme J6-Dev et J9-Dev.
