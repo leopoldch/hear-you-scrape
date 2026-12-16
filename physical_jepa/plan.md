@@ -421,3 +421,28 @@ Elle remplace l'ancien J12 (« combinaison »), qui n'est pas lancé. Ordre : J1
 - **Critères** :
   - J16 bat J16-mean (borne basse > 0, bootstrap apparié, 2 000 tirages) en protocole J12 ;
   - rapportés aussi : J16 contre J12-J6 (fenêtre seule) et contre J12-SUP.
+
+### TR : transfert entre dispositifs d'encodeurs gelés (demande de Léo, 16/12 22:19 et 22:20 UTC), avant tout run de TR
+
+**Question** : ce que J6 apprend entre doigts (Devillard) est-il une connaissance physique réutilisable sur d'autres dispositifs ?
+
+**Encodeurs gelés, sortie 256 d'E1 sauf CLAP** :
+- **TR-RAND** : E1 initialisé au hasard, graines 0 à 2.
+- **TR-DEVSUP** : Dev-SUP tel quel (supervisé sur les 10 textures), entraîné sur les 10 personnes de Devillard, graines 0 à 2.
+- **TR-DEVJ6** : Dev-J5 tel quel (même texture, autre personne), sur les 10 personnes, graines 0 à 2.
+- Poids sauvegardés : `~/hys-models/tr/<bras>_<graine>.pt`.
+- **J15** : valeurs déjà mesurées (`results/physical_jepa/lodo/J15`). Encodeurs par cible, avec les exclusions, pas de réentraînement.
+- **TR-CLAP** : vecteurs CLAP gelés (`cache/lodo_frozen_clap.npy`, 512 d), même sonde.
+
+**Sonde** : `train.probe` du plan §3, inchangée.
+- Régression logistique C = 0,1, classes équilibrées, entraînée uniquement sur les sources autorisées de chaque cible (`lodo.split_for` : la cible et sa partenaire sont exclues), moyenne par enregistrement.
+- Lectures strict transductive (principale) et strict inductive. 10 cibles × 3 graines. CLAP est déterministe : une seule graine, recopiée.
+
+**Comparaisons** (bootstrap apparié par surface, `summary.py`, 2 000 tirages, Macro strict) :
+- **Principale** : TR-DEVJ6 contre TR-RAND, et TR-DEVJ6 contre TR-DEVSUP.
+- **Aussi rapportées** : TR-DEVSUP contre TR-RAND, J15 contre TR-DEVJ6, TR-CLAP contre TR-DEVJ6, et tous contre L0.
+- **Par cible**, avec la moyenne des téléphones (Phone pilot, Phone F, Colleague phone) séparée de celle des 7 autres cibles.
+
+**Critère** : « J6 transfère une connaissance réutilisable » si TR-DEVJ6 bat TR-RAND ET TR-DEVSUP (borne basse > 0) en Macro strict transductif.
+
+**Garde-fou** : aucun réglage n'est changé. C'est le seul calcul autorisé en plus d'AJ2.

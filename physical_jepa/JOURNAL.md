@@ -288,3 +288,4 @@ Retrieval à 3 candidats (hasard 0,333). 10 rotations × 3 graines, 60 cellules 
   - les téléphones (25 à 28 surfaces, peu d'enregistrements) donnent les écarts les plus instables, dans les deux sens.
 - **Jumelles** : le 0,90 porte sur des jumelles **vues à l'entraînement**. Ce n'est pas une preuve de généralisation. Le jeu reste identifiable à 97 % depuis les représentations (sonde du jeu 0,971).
 - **Avis de Léo, noté** : il y a une preuve d'invariance entre personnes (J6-Dev), mais aucune preuve convaincante qu'elle se transmette entre dispositifs. La prochaine expérience doit caractériser cette frontière.
+- 16/12 17:50 EST : TR pré-enregistré dans plan.md (transfert entre dispositifs d'encodeurs gelés, RAND, DEVSUP, DEVJ6, J15 et CLAP), avant tout run.

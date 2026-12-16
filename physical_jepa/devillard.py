@@ -62,7 +62,7 @@ def sampler(arm, allowed, rng):
     return draw
 
 
-def train(arm, allowed, seed, steps=3000, batch=128):
+def train(arm, allowed, seed, steps=3000, batch=128, return_net=False):
     torch.manual_seed(seed)
     draw = sampler(arm, allowed, np.random.default_rng(seed + 100))
     net, proj, sigreg = CNN.SmallCNN().to(device), CNN.projector().to(device), H.SlicedEppsPulley().to(device)
@@ -92,7 +92,7 @@ def train(arm, allowed, seed, steps=3000, batch=128):
     with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
         Z = np.concatenate([net(AUDIO[i : i + 1024]).float().cpu().numpy() for i in range(0, len(AUDIO), 1024)])
     assert np.isfinite(Z).all()
-    return Z
+    return (Z, net) if return_net else Z
 
 
 def trial_means(Z):
