@@ -297,3 +297,34 @@ Cet ajout est écrit avant tout run qui utilise Devillard. Il ne change aucun br
   - 0,1 × densité : 0,160, soit 0,27 ×.
 - Les deux termes sont dans la bande : **les coefficients restent à 0,1**.
 - Couverture dans le pli Cluster : 6 144 fenêtres avec frottement et 468 avec densité.
+
+## Ajout daté du 16/12/2026, 12:00 EST : suite J12 à J16 de Léo (`physical_jepa/jepa_suite_J12_J16_leo_2026-12-16.txt`)
+
+Elle remplace l'ancien J12 (« combinaison »), qui n'est pas lancé. Ordre : J12, J14, J15, J13, J16. Chaque essai est pré-enregistré ici avant son run. Tout est appris depuis zéro, sans CLAP en entrée.
+
+### J12 : double généralisation sur Devillard (nouvelle personne ET nouvelle texture), avant tout run
+
+- **Partitions** : 10 rotations, chacune tenant à l'écart 2 personnes × 3 textures.
+  - La rotation r prend le pli de personnes r mod 5 (les plis de J6-Dev).
+  - Les triplets de textures sont tirés une fois avec la graine 0, de sorte que chaque texture soit tenue à l'écart 3 fois sur les 10 rotations.
+  - **Entraînement** sur les 8 autres personnes × les 7 autres textures uniquement. Encodeur gelé ensuite.
+- **Tâche (retrieval à 3 candidats)** : pour chaque essai d'une personne tenue à l'écart (A) sur une texture tenue à l'écart, les candidats sont 3 essais de l'autre personne tenue à l'écart (B), un par texture tenue à l'écart.
+  - Pour chaque indice d'essai k = 0 à 4, le candidat de chaque texture est l'essai k de B.
+  - Dans les deux sens (A → B et B → A).
+  - Vecteur moyen par essai, cosinus, top-1. Hasard 1/3.
+- **Bras** (même budget de 3 000 pas × 128 paires, graines 0 à 2) :
+  - J12-J6 : même texture, autre personne (paires de Dev-J5) ;
+  - J12-J0 : deux fenêtres du même essai ;
+  - J12-SUP : entropie croisée sur les 7 textures d'entraînement ;
+  - J12-RAND : CNN E1 initialisé au hasard, non entraîné (graines 0 à 2) ;
+  - J12-E2 : les paires de J12-J6 avec l'encodeur E2 de la mission (§5.1) :
+    - tokenizer CNN 1D multirésolution, noyaux 15, 63 et 255, pas de 64, soit 125 tokens de 128 ;
+    - Transformer de 4 couches, 4 têtes, feed-forward 512, dropout 0,1, encodage positionnel appris ;
+    - pooling moyen, sortie 256.
+- **Mesure** : top-1 moyen. Bootstrap apparié sur les cellules (rotation, personne requête, texture), 2 000 tirages, moyenne des 3 graines.
+- **Critères** :
+  - **Apprentissage** : J12-J6 bat J12-J0 ET J12-RAND (borne basse > 0).
+  - **Question principale de Léo** : J12-J6 contre J12-SUP. « J6 bat la supervision » si la borne basse est > 0.
+  - **E2** : J12-E2 contre J12-J6 (confirmation par la seconde architecture), différence et intervalle rapportés.
+- **Rang** : rang effectif des vecteurs d'essai de test rapporté pour chaque bras.
+- **Règle d'arrêt** : si J12-J6 ne bat pas J12-RAND, la représentation n'apprend rien de transférable à de nouvelles textures. On l'écrit et on passe à J14 sans retoucher J12.
