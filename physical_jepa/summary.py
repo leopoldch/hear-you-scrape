@@ -74,7 +74,7 @@ def main(arms):
             S.TARGETS[:] = full
             rows.append({**compare(tables[a], base, column, a, "L0", True), "reading": reading})
         pairs = [("J7b", "C1"), ("J7b", "C2"), ("J7b", "SUP"), ("J7a", "J7b"), ("J7d", "J7b"), ("J7bw", "J7b"), ("J7c", "J7b"),
-                 ("J7a", "C2"), ("J7d", "C2"), ("J8a", "J7b"), ("J8a", "J8a-C1"), ("J8a-C1", "C1")]
+                 ("J7a", "C2"), ("J7d", "C2"), ("J8a", "J7b"), ("J8a", "J8a-C1"), ("J8a-C1", "C1"), ("J11", "J7b"), ("J11", "J11-shuf"), ("J11-shuf", "J7b")]
         for a, c in pairs:
             if a in tables and c in tables:
                 S.TARGETS[:] = full

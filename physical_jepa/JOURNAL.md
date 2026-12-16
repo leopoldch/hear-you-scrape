@@ -184,3 +184,12 @@ Fichiers : `results/physical_jepa/lodo/{summary,comparisons}_J7a_J7b_J7bw_J7d_C1
   - Mais CA-tap ne bat pas CA-slide : −0,030 [−0,078 ; 0,014].
 - **Lecture** : le tapotement aide autant qu'une autre vue de frottement de la même surface, pas plus. Ce qui compte, c'est que la paire porte sur la même surface, pas le type d'action.
 - C'est le même enseignement que J6-Dev et J9-Dev.
+
+## 16/12 05:40 EST : J11 (têtes de propriétés physiques, frottement et densité), `results/physical_jepa/lodo/*_J7b_J11_J11-shuf.csv`
+- **Contre L0** : Macro strict transductif 0,399, soit −0,099 [−0,146 ; −0,053]. **Ne passe pas.**
+- **Contre J7b** : −0,002 [−0,024 ; 0,023]. **Contre J11-shuf** : −0,000 [−0,025 ; 0,024]. En strict inductif, J11 est même sous J11-shuf : −0,032 [−0,055 ; −0,013].
+- **Critère pré-enregistré : ÉCHEC.**
+- **Secondaire** : le frottement prédit sur les surfaces de la cible suit un peu le frottement mesuré.
+  - Spearman moyen 0,20 contre −0,04 pour J11-shuf.
+  - Par cible : LMT69 0,39 (shuf −0,18) ; TUM 0,11 (−0,22) ; SENS3 0,09 (−0,05) ; Cluster 0,19 (shuf 0,30).
+- **Lecture** : la tête de frottement apprend un peu de frottement transférable, ce qui rejoint l'ancien résultat HaTT/LMT69 → SENS3. Mais cette information n'aide pas à reconnaître la famille de matériau.
