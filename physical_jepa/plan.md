@@ -289,3 +289,11 @@ Cet ajout est écrit avant tout run qui utilise Devillard. Il ne change aucun br
 - J11 bat J7b ET J11-shuf en Macro strict transductif (borne basse > 0), sans baisse de la part de la famille.
 - **Secondaire** : Spearman entre le frottement prédit par la tête et le frottement mesuré, sur les surfaces de la cible (cibles Cluster, LMT69, SENS3 et TUM), comparé à J11-shuf.
 - **Variables parasites (§7.3)** : le niveau RMS est retiré par la normalisation des fenêtres, et la moyenne du jeu par le centrage des cibles. La vitesse et la pression ne sont pas mesurées sur le banc, ce qui est une limite déclarée.
+
+### J11 : vérification des amplitudes (16/12, 04:00 EST, avant le run, aucun score regardé)
+- Pli Cluster, 200 pas. Norme moyenne du gradient de chaque terme pondéré sur l'encodeur :
+  - LeJEPA (invariance + SIGReg) : 0,588 ;
+  - 0,1 × frottement : 0,098, soit 0,17 × ;
+  - 0,1 × densité : 0,160, soit 0,27 ×.
+- Les deux termes sont dans la bande : **les coefficients restent à 0,1**.
+- Couverture dans le pli Cluster : 6 144 fenêtres avec frottement et 468 avec densité.
