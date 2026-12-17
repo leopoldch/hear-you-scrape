@@ -172,7 +172,7 @@ Prédire la représentation d'une seconde exploration ẑ_b à partir de z_a et 
 1. **Sur un même dispositif**, un JEPA appris depuis zéro sur environ 8 000 fenêtres apprend une représentation de la texture invariante à la personne. Il égale la supervision sur des personnes nouvelles (J6-Dev), et la dépasse nominalement sur des personnes ET textures nouvelles quand il aligne des **statistiques de séquence** plutôt que des fenêtres (J16-mean, 0,704 contre 0,653).
    - L'effet vient de l'agrégation, pas du budget (J6-512).
    - Il est cohérent avec deux autres résultats : des paires faciles (J13) et des vues qui varient tout sauf la surface (J9, J10) aident aussi.
-2. **Entre dispositifs**, aucune des 10 variantes testées ne transfère mieux qu'un CNN aléatoire au niveau du Macro.
+2. **Entre dispositifs**, aucune des 10 variantes testées ne transfère mieux qu'un CNN aléatoire **pour la famille de matériau** (Macro LODO). En revanche, sur la tâche d'identité de surface, l'encodeur J6-Devillard gelé se transfère à l'intérieur des autres dispositifs (+0,114 sur l'aléatoire, section 8) : l'échec tient surtout à la tâche, pas seulement au dispositif.
    - L'invariance entre personnes et l'invariance entre fenêtres ne deviennent pas une invariance entre microphones.
    - Le banc reste dominé par l'identité du jeu, et CLAP gelé reste au-dessus de tout ce qui est appris ici.
    - C'est un résultat négatif net, obtenu avec des contrôles appariés et des critères fixés à l'avance.
@@ -189,10 +189,7 @@ Prédire la représentation d'une seconde exploration ẑ_b à partir de z_a et 
 
 **Pistes fermées (décision de Léo du 17/12 12:54 UTC)** : J17b, J16-mean + J13a, AJ2 (option a comprise).
 
-**Pistes restantes, non lancées** :
-- J16-mean + J13a (agrégation et paires proches) ;
-- J17b ;
-- AJ2 option « a » ;
+**Piste restante, non lancée** :
 - une piste plus prometteuse pour la frontière : des **vues entre dispositifs du même contact** (enregistrement simultané par deux micros), que le banc actuel n'offre pas.
 
 ## 7. J17a (détail)
