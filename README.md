@@ -7,31 +7,24 @@ on a recording setup the model has never seen.
 
 ## Main results
 
-1. A JEPA encoder trained from scratch on Devillard finds the same surface on 8 other datasets it has never seen,
-   with the encoder frozen: 0.773 (chance 0.33), +0.114 [0.092, 0.138] over a random CNN.
-2. New people AND new textures: averaging 8 windows before the loss gives 0.704 (chance 0.33), +0.081 [0.051, 0.112]
-   over single windows at the same budget.
-3. Textures recognised for new people: 0.689 (chance 0.10), +0.067 [0.027, 0.107] over pairs from the same trial,
-   almost as good as supervision (0.711).
-4. Material family on a dataset never seen, with no label (10 datasets, leave one out): CLAP compared with sentences
-   gives 0.502 (chance 0.25). The best fine-tuned CLAP gives 0.528, but its gain (+0.026 [-0.006, 0.057]) is not
-   significant.
-5. Known setup: new surfaces of a setup already seen in training (Cluster) reach about 0.74 with sound and vibration
-   (chance 0.25).
-6. A few labels: two labeled surfaces per family on the new setup give 0.64 [0.54, 0.76] on a locked test (HaTT,
-   chance 0.25).
-7. Limit: the JEPA encoder does not learn the family, even inside one device (+0.009 [-0.004, 0.022] over a random CNN).
+The approach that worked best is a small encoder trained from scratch, with a self-supervised (JEPA) objective,
+on recordings of the same texture touched by different people. It learns to recognise the surface rather than the
+person, and this carries over to devices it has never seen. Frozen, it finds another recording of the same surface
+on 8 other datasets 0.773 of the time, against 0.33 by chance. Averaging several short windows before the training
+loss helps clearly: on people and textures never seen in training, it picks the right texture 0.704 of the time
+(chance 0.33).
 
-Scores are top-1 or balanced accuracy on surfaces, people or datasets never used for training. Intervals are 95 %
-bootstrap intervals. Results 1 to 4, 6 and 7 were tested against thresholds written down before the run; result 5 is
-exploratory.
+The material family on a new device remains hard. Without any label, the best option is still CLAP compared with
+sentences such as "the sound of scraping wood": 0.502 balanced accuracy for four families, against 0.25 by chance.
+Fine-tuning CLAP does not clearly improve on it. Labelling two surfaces per family on the new device brings it to
+0.64 on a locked test. The JEPA encoder does not group surfaces by family, even within one device.
 
-![Devillard, new people and new textures](docs/jepa_j12.png)
+Details and confidence intervals are in the notebooks and the full report. All results except the known-setup one
+(new surfaces of a setup seen in training, about 0.74) were tested against thresholds written down before the run.
 
-The JEPA encoder learns the **identity of a surface**, and this carries over to other devices, inside each device.
-It does not learn the **material family**, even inside one device:
+![Devillard, new people and new textures](docs/new_people_new_textures.png)
 
-<p align="center"><img src="docs/jepa_2x2.png" width="480" alt="Gain over a random CNN: surface identity vs family, same vs different device"></p>
+<p align="center"><img src="docs/identity_vs_family.png" width="480" alt="Gain over a random CNN: surface identity vs family, same vs different device"></p>
 
 ## What does not work
 
@@ -39,15 +32,15 @@ It does not learn the **material family**, even inside one device:
 - **Variation between datasets.** Cluster, SENS3 and TUM stay below 0.40 with every method in the figure below. The phones change the most from one method to the next.
 - **Matching across devices.** Finding the same material recorded by another device (LMT69 vs LMT108) stays near chance.
 
-![Family on a dataset never seen, per dataset](docs/lodo_per_target.png)
+![Family on a dataset never seen, per dataset](docs/family_unseen_dataset.png)
 
 ## Where things are
 
 | | |
 |---|---|
 | [`jepa/`](jepa/README.md) | the three JEPA notebooks with their minimal code and result tables |
-| [BILAN.md](https://github.com/leopoldch/hear-you-scrape/blob/physical-lejepa/physical_jepa/BILAN.md) (branch `physical-lejepa`) | the full JEPA report: every pre-registered test, the failures, the limits |
-| branch `lodo` | the leave-one-dataset-out benchmark (`results/lodo/`) |
+| [full JEPA report](https://github.com/leopoldch/hear-you-scrape/blob/physical-lejepa/physical_jepa/BILAN.md) (branch `physical-lejepa`) | every pre-registered test, the failures, the limits |
+| branch `lodo` | the benchmark where each dataset is left out in turn |
 | [RESULTS.md](RESULTS.md) | one line per earlier experiment |
 | `data.ipynb`, `signals.ipynb`, `known_setup.ipynb`, `new_setup.ipynb`, `few_labels.ipynb`, `fine_tuning.ipynb`, `synthetic.ipynb`, `friction.ipynb`, `velocity_consistency.ipynb` | earlier notebooks (data download, signals, known and new setups, few labels, fine-tuning, friction) |
 

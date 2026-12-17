@@ -120,7 +120,7 @@ class Devillard:
         return [list(p[2 * k : 2 * k + 2]) for k in range(5)]
 
     def rotations(self):
-        """J12: 10 rotations, 2 held-out people x 3 held-out textures (each texture held out 3 times)."""
+        """New people and new textures: 10 rotations, 2 held-out people x 3 held-out textures (each texture held out 3 times)."""
         rng = np.random.default_rng(0)
         while True:
             triples = np.concatenate([rng.permutation(10) for _ in range(3)]).reshape(10, 3)
@@ -131,7 +131,7 @@ class Devillard:
 
 
 def same_texture_other_person(D, allowed, rng):
-    """Pairs of single windows: same texture, another person (J6-Dev)."""
+    """Pairs of single windows: same texture, another person."""
     idx = np.flatnonzero(allowed)
     by = {}
     for i in idx:
@@ -150,7 +150,7 @@ def same_texture_other_person(D, allowed, rng):
 
 
 def sequences_same_texture_other_person(D, allowed, rng):
-    """Pairs of 8 consecutive windows: same texture, another person (J16-mean)."""
+    """Pairs of 8 consecutive windows: same texture, another person (mean of 8 windows)."""
     trials = [t for t, rows in D.seq.items() if allowed[rows].all()]
     tex = {t: D.texture[D.seq[t][0]] for t in trials}
     subj = {t: D.subject[D.seq[t][0]] for t in trials}
@@ -181,7 +181,7 @@ def encode(net, audio, rows):
 
 
 def train(D, draw, seed, steps=3000, batch=128):
-    """LeJEPA on pairs from `draw` (J6-Dev: batch 128 window pairs; J16-mean: batch 32 sequence pairs). Returns the CNN."""
+    """LeJEPA on pairs from `draw` (single windows: batch 128 pairs; mean of 8 windows: batch 32 sequence pairs). Returns the CNN."""
     torch.manual_seed(seed)
     net, proj, sigreg = SmallCNN().to(DEVICE), projector().to(DEVICE), SIGReg().to(DEVICE)
     params = list(net.parameters()) + list(proj.parameters())
@@ -214,7 +214,7 @@ def trial_vectors(net, D):
 
 # ------------------------------------------------------------------ evaluations
 def nearest_centroid(x, meta, held, textures):
-    """J6-Dev: texture of each held-out person's trial = nearest texture centroid of the training people."""
+    """New people: texture of each held-out person's trial = nearest texture centroid of the training people."""
     tr = ~meta.subject.isin(held).to_numpy()
     c = np.stack([x[tr & (meta.texture == t).to_numpy()].mean(0) for t in textures])
     c /= np.linalg.norm(c, axis=1, keepdims=True)
@@ -222,7 +222,8 @@ def nearest_centroid(x, meta, held, textures):
 
 
 def retrieval3(x, meta, people, textures):
-    """J12: a trial of one held-out person, 3 candidates (the held-out textures, same trial index) from the other held-out person."""
+    """New people and new textures: a trial of one held-out person, 3 candidates (the held-out textures, same trial index)
+    from the other held-out person."""
     meta = meta.assign(k=[int(t.split("|")[-1]) for t in meta.index])
     pos = {t: i for i, t in enumerate(meta.index)}
     rows = []
@@ -246,7 +247,7 @@ def paired_bootstrap(cells, a, b, n=2000, seed=0):
 
 
 def surface_bootstrap(table, a, b, tasks, n=2000, seed=0):
-    """RX: mean over tasks of top-1(a) - top-1(b), resampling query surfaces within each task.
+    """Frozen retrieval: mean over datasets of top-1(a) - top-1(b), resampling query surfaces within each dataset.
 
     `table`: one row per (task, query surface) with columns n and the per-arm number of correct answers."""
     rng = np.random.default_rng(seed)

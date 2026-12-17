@@ -1,0 +1,41 @@
+encoder,target,bacc
+clap,Cluster,0.27642195767195765
+clap,Colleague phone,0.7152777777777778
+clap,Freesound,0.4739616354414055
+clap,Greatest Hits,0.3247033898305085
+clap,LMT108,0.4139136904761905
+clap,LMT69,0.4451388888888889
+clap,Phone F,0.3839285714285714
+clap,Phone pilot,0.6979166666666666
+clap,SENS3,0.23819444444444446
+clap,TUM,0.2981645725548165
+same_texture_other_person,Cluster,0.3148148148148148
+same_texture_other_person,Colleague phone,0.375
+same_texture_other_person,Freesound,0.42761511290940385
+same_texture_other_person,Greatest Hits,0.3388983050847458
+same_texture_other_person,LMT108,0.43051835317460313
+same_texture_other_person,LMT69,0.40370370370370373
+same_texture_other_person,Phone F,0.43303571428571425
+same_texture_other_person,Phone pilot,0.4791666666666667
+same_texture_other_person,SENS3,0.2584821428571428
+same_texture_other_person,TUM,0.3343649913771865
+mean_of_8_windows,Cluster,0.30006613756613754
+mean_of_8_windows,Colleague phone,0.36574074074074076
+mean_of_8_windows,Freesound,0.42456714928788414
+mean_of_8_windows,Greatest Hits,0.3430461393596987
+mean_of_8_windows,LMT108,0.45398065476190474
+mean_of_8_windows,LMT69,0.45995370370370375
+mean_of_8_windows,Phone F,0.3958333333333333
+mean_of_8_windows,Phone pilot,0.5243055555555556
+mean_of_8_windows,SENS3,0.2041666666666667
+mean_of_8_windows,TUM,0.3168986614108565
+random_cnn,Cluster,0.26923500881834217
+random_cnn,Colleague phone,0.5509259259259259
+random_cnn,Freesound,0.38041319912766075
+random_cnn,Greatest Hits,0.28688794726930317
+random_cnn,LMT108,0.4752480158730159
+random_cnn,LMT69,0.44097222222222227
+random_cnn,Phone F,0.4851190476190476
+random_cnn,Phone pilot,0.5520833333333334
+random_cnn,SENS3,0.13707010582010581
+random_cnn,TUM,0.2529153321836249
