@@ -7,16 +7,18 @@ on a recording setup the model has never seen.
 
 ## Main results
 
-| Task | Method | Score | Chance |
-|---|---|---|---|
-| Family on a dataset never seen, no label (10 datasets, leave one out) | CLAP compared with sentences ("the sound of scraping wood") | 0.502 | 0.25 |
-| same | best fine-tuned CLAP (text descriptions + contrastive + distillation) | 0.528, gain +0.026 [-0.006, 0.057], not significant | 0.25 |
-| Texture of new people (Devillard, 10 textures) | JEPA from scratch, pairs = same texture, other person | 0.689, **+0.067 [0.027, 0.107]** over pairs from the same trial (supervised: 0.711) | 0.10 |
-| New people AND new textures (Devillard, 3 candidates) | same, each view = mean of 8 windows before the loss | 0.704, **+0.081 [0.051, 0.112]** over single windows at the same budget | 0.33 |
-| Same surface, another recording, 8 other datasets (frozen encoder) | the Devillard JEPA encoder | 0.773, **+0.114 [0.092, 0.138]** over a random CNN | 0.33 |
-| Another surface of the same family, same datasets (frozen) | same | +0.009 [-0.004, 0.022] over a random CNN | 0.33 |
+1. A JEPA encoder trained from scratch on Devillard finds the same surface on 8 other datasets it has never seen,
+   with the encoder frozen: 0.773 (chance 0.33), +0.114 [0.092, 0.138] over a random CNN.
+2. New people AND new textures: averaging 8 windows before the loss gives 0.704 (chance 0.33), +0.081 [0.051, 0.112]
+   over single windows at the same budget.
+3. Textures recognised for new people: 0.689 (chance 0.10), +0.067 [0.027, 0.107] over pairs from the same trial,
+   almost as good as supervision (0.711).
+4. Material family on a dataset never seen, with no label (10 datasets, leave one out): CLAP compared with sentences
+   gives 0.502 (chance 0.25). The best fine-tuned CLAP gives 0.528, but its gain (+0.026 [-0.006, 0.057]) is not
+   significant.
+5. Limit: the JEPA encoder does not learn the family, even inside one device (+0.009 [-0.004, 0.022] over a random CNN).
 
-Scores are balanced accuracy or top-1 on surfaces, people or datasets never used for training. Intervals are 95 %
+Scores are top-1 or balanced accuracy on surfaces, people or datasets never used for training. Intervals are 95 %
 paired bootstraps. Each threshold was written down before the run.
 
 ![Devillard, new people and new textures](docs/jepa_j12.png)
