@@ -571,3 +571,16 @@ Chaque point est pré-enregistré ci-dessous avant son run.
   - on rapporte les R².
   - **Drapeau** : si J17a bat J17-mu ET que le R² geste de z de J17a dépasse celui de J17-mu de plus de 0,05, le gain est signalé comme possiblement dû au geste.
 - **Sauvegardes** : poids (E1 + MLP), vecteurs d'essai et vecteurs de séquence de test, pour chaque run.
+
+### TR16, correction de l'analyse par nombre de fenêtres (demande de Léo du 17/12 09:16 UTC), sans réentraînement
+
+- **Population constante** : seulement les enregistrements du banc ayant **au moins 8 fenêtres**, pour les sources comme pour les cibles, et les mêmes pour tous les K.
+- **Fenêtres emboîtées** : pour chaque enregistrement, une permutation de ses fenêtres est tirée une fois (graine 0). La moyenne porte sur les K premières, K ∈ {1, 2, 4, 8}, si bien que les fenêtres de K sont incluses dans celles de 2K.
+- **Cibles retenues** : celles dont au moins un enregistrement de la population couvre au moins 2 familles. On liste pour chaque cible la part de ses enregistrements gardés.
+- **Encodeurs** : représentations sauvegardées de TR-J16M, TR-DEVJ6 et TR-RAND (3 graines).
+- **Sonde** : celle de TR (`probe_subset`), lecture strict transductive.
+- **Résultat** :
+  - la courbe Macro(K) pour chaque encodeur ;
+  - J16M − DEVJ6 pour chaque K (bootstrap apparié `summary.py`) ;
+  - la pente K = 8 − K = 1 pour chaque encodeur.
+- **Remplace** l'analyse du 17/12 08:00, où la population changeait avec K.
