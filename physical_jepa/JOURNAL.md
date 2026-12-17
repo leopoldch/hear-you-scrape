@@ -483,3 +483,30 @@ Test doublement nouveau : 5 plis de textures × 16 combinaisons (θ, v, F) tenue
   - à nombre de fenêtres égal, J16-mean ne se distingue jamais de J6-Dev ;
   - moyenner plus de fenêtres à l'inférence aide de 2 à 4 points, et au moins autant le CNN aléatoire que les encodeurs entraînés ;
   - l'avantage de J16-mean ne vient donc pas d'une meilleure exploitation de l'agrégation à l'inférence. Il reste propre à Devillard (J6-512).
+
+## 17/12 11:40 UTC : J17a (μ + σ contre μ à capacité égale, protocole J12), `results/physical_jepa/j17/`
+
+| Bras | Top-1 (nouvelles personnes et textures) | Rang |
+|---|---|---|
+| J16-mean (moyenne, sans MLP) | **0,704** | 21,0 |
+| J17a (MLP([μ, σ])) | 0,691 | 11,2 |
+| J17-mu (MLP([μ, μ]), mêmes paramètres) | 0,666 | 9,5 |
+
+- **Critère principal (J17a bat J17-mu) : RÉUSSI, de justesse.** +0,025 [0,0002 ; 0,050].
+- **Drapeau du geste : LEVÉ.**
+  - R² de F depuis z : J17a 0,326 contre J17-mu 0,270, soit un écart de 0,056, au-dessus du seuil de 0,05.
+  - R² de v : négatif partout (−0,15 contre −0,19).
+  - Selon la règle pré-enregistrée, le gain est **signalé comme possiblement dû au geste**.
+- **Sonde du geste** sur l'E1 de J17a :
+  - σ seul : R² v −0,09, R² F 0,15 ;
+  - μ seul : R² v −0,37, R² F 0,22.
+  - σ ne code pas plus la force que μ, mais la sortie z de J17a en code plus que celle de J17-mu.
+- **Rapportés** :
+  - J17a contre J16-mean : −0,013 [−0,066 ; 0,040] ;
+  - J17-mu contre J16-mean : −0,038 [−0,088 ; 0,011].
+  - La tête MLP coûte de 1 à 4 points (non significatif) et divise le rang par 2.
+- **Lecture** :
+  - à capacité égale, ajouter σ aide un peu, avec une borne basse à peine au-dessus de 0 ;
+  - mais une partie de ce gain peut venir d'un meilleur codage de la force ;
+  - et aucune version « distribution » ne fait mieux que la simple moyenne sans tête ;
+  - la réponse à « une texture est-elle mieux décrite par la distribution de ses fenêtres que par leur moyenne ? » est donc : **pas démontré**. La moyenne seule reste le meilleur modèle.
