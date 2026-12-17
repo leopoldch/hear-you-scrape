@@ -1,121 +1,62 @@
 # hear-you-scrape
 
-<p align="center"><img src="docs/poster.png" width="500" alt="Parody of the Alien (1979) poster: the egg is the spectrogram of a real scrape"></p>
+<p align="center"><img src="docs/poster.png" width="360" alt="Parody of the Alien (1979) poster: the egg is the spectrogram of a real scrape"></p>
 
-*Contact: In Space No One Can Hear You Scrape.*
+We try to tell if a surface is **wood, metal, textile or polymer** from the sound or vibration of a scrape, including
+on a recording setup the model has never seen.
 
-A surface can look like wood and be plastic. Sliding something on it gives another clue: its sound and its
-vibration. We try to say if a surface is **wood, metal, textile or polymer** from a scrape.
+## Main results
 
-The hard part is a **recording setup the model has never seen**: another tool, another sensor, another lab.
-We use eight public datasets (steel tips held by hand, a bare finger, a machine, a drumstick in videos) and a
-few recordings made with our phones.
+| Task | Method | Score | Chance |
+|---|---|---|---|
+| Family on a dataset never seen, no label (10 datasets, leave one out) | CLAP compared with sentences ("the sound of scraping wood") | 0.502 | 0.25 |
+| same | best fine-tuned CLAP (text descriptions + contrastive + distillation) | 0.528, gain +0.026 [-0.006, 0.057], not significant | 0.25 |
+| Texture of new people (Devillard, 10 textures) | JEPA from scratch, pairs = same texture, other person | 0.689, **+0.067 [0.027, 0.107]** over pairs from the same trial (supervised: 0.711) | 0.10 |
+| New people AND new textures (Devillard, 3 candidates) | same, each view = mean of 8 windows before the loss | 0.704, **+0.081 [0.051, 0.112]** over single windows at the same budget | 0.33 |
+| Same surface, another recording, 8 other datasets (frozen encoder) | the Devillard JEPA encoder | 0.773, **+0.114 [0.092, 0.138]** over a random CNN | 0.33 |
+| Another surface of the same family, same datasets (frozen) | same | +0.009 [-0.004, 0.022] over a random CNN | 0.33 |
 
-Scores are balanced accuracy on surfaces never used for training. Chance is 0.25.
-Every experiment, with its number and whether it passed, is in [RESULTS.md](RESULTS.md).
+Scores are balanced accuracy or top-1 on surfaces, people or datasets never used for training. Intervals are 95 %
+paired bootstraps. Each threshold was written down before the run.
 
-## 1. The datasets differ more than the families
+![Devillard, new people and new textures](docs/jepa_j12.png)
 
-Before any model we looked at the signals: spectrograms, spectra, PCA, clustering. With our two first datasets
-together (Cluster and LMT108), a PCA or a clustering finds the **dataset** (ARI 0.80-0.86), not the family (about
-0.1). Inside one dataset the families do show up: clearly in LMT108 (wood has a bump at 150-400 Hz), partly in
-Cluster (wood and most textiles).
+The JEPA encoder learns the **identity of a surface**, and this carries over to other devices, inside each device.
+It does not learn the **material family**, even inside one device:
 
-The Cluster vibration also contains lines from the machine (f = 3.5 x speed). There, speed changes the spectrum as
-much as the surface does, and the level rises about 5.5 dB each time the speed doubles. Sound and vibration are
-almost unrelated (coherence 0.01 to 0.10): they are two different views of the scrape.
+<p align="center"><img src="docs/jepa_2x2.png" width="480" alt="Gain over a random CNN: surface identity vs family, same vs different device"></p>
 
-![PCA of the spectra, colored by family, by dataset and by speed](results/signals_pca.png)
+## What does not work
 
-## 2. A setup the model knows: it works
+- **Family on a new setup.** No trained model is clearly above CLAP with text (0.50). The frozen Devillard JEPA encoder with a probe reaches 0.380, against 0.383 for a random CNN.
+- **Variation between datasets.** Cluster, SENS3 and TUM stay below 0.40 with every method in the figure below. The phones change the most from one method to the next.
+- **Matching across devices.** Finding the same material recorded by another device (LMT69 vs LMT108) stays near chance.
 
-On new surfaces of the same setup, an SVM on spectral shapes and a small CNN both reach about 0.74 with
-sound + vibration (0.74 and 0.73).
+![Family on a dataset never seen, per dataset](docs/lodo_per_target.png)
 
-This is also where we tested the idea of our proposal (`velocity_consistency.ipynb`): BEATs fine-tuned on Cluster,
-with a penalty when two recordings of the same surface at two speeds get different answers. The penalty changes
-nothing: 0.75 with or without it on new surfaces, 0.68 with or without it when the speed of the test (60 mm/s) is
-never seen in training. Frozen BEATs with a logistic regression already gives 0.74. An unseen speed costs only
-about 0.07, far less than an unseen setup, so the rest of the project studies the change of setup.
+Earlier results on `main` ([RESULTS.md](RESULTS.md)):
+- **Known setup:** new surfaces of a setup already seen in training reach about 0.74.
+- **A few labels:** two labeled surfaces per family on the new setup give 0.64 on a locked test.
 
-![Velocity consistency: scores with and without the penalty](results/velocity_consistency.png)
+## Where things are
 
-## 3. A new setup with no label: it does not work reliably
-
-Trained on Cluster and tested on LMT108 (or the reverse), every model is at chance. We tried about 40 ideas:
-domain adaptation, random fake devices, 250 simulated devices, pretrained encoders, an audio language model.
-All stay near chance.
-
-The best one needs no training: CLAP compares the sound with sentences like "the sound of scraping wood".
-It gives 0.43 on average, fine on some setups and at chance on others.
-
-![CLAP with text prompts on each dataset](results/clap_text_scores.png)
-
-We locked one test in advance: 184 building materials recorded with a tool we had never looked at.
-We got 0.38 for a pass mark of 0.50.
-
-What transfers depends on the **kind of contact**. Families pass only between the two steel tips held by hand.
-Materials with the same name find each other between two steel-tip datasets (0.94, chance 0.5), but not between a
-steel tip and the machine.
-
-## 4. Training on other setups makes it worse
-
-We fine-tuned CLAP on the other datasets. It gets better on setups it has seen (0.45 to 0.70) and worse on the
-one it has not (0.43 to 0.31). The score falls from the first training steps and never comes back.
-
-![Score on the new setup while fine-tuning on the others](results/fine_tuning_curve.png)
-
-Nothing we tried fixes it: mixing the old and new weights, editing the weights, many augmentations, unfreezing
-the layers step by step, training on 1 to 4 setups, adding 200 to 20000 synthetic scrapes, a lower learning rate.
-
-## 5. Two labeled surfaces per family are enough
-
-If we label two surfaces per family on the new setup and train a small classifier on frozen BEATs vectors, we get
-0.64 on a locked test (0.42 with no label). Data from the other setups does not help here either: on our three first
-setups, 0.56 with their own labels alone and 0.48 with the other setups added.
-
-![A few labeled surfaces of the new setup](results/few_labels_locked_test.png)
-
-Two things help more: choosing which surfaces to label with k-means, and adding taps to the scrapes. With 8 to 12
-labeled surfaces we reach 0.61 to 0.91 depending on the dataset. This last part still needs a locked test.
-
-## 6. Friction crosses setups better than families do
-
-Instead of a family we predict a measured quantity. A model trained on steel-tip vibrations ranks the surfaces
-of a bare-finger dataset by friction (0.59 and 0.52, rank correlation), and again on a second one (0.87 on 10
-textures). No label of the new setup is used.
-
-![Friction of a bare finger predicted by steel-tip models](results/friction_steel_tip_to_finger.png)
-
-It has clear limits: it fails with sound (0.28 and 0.03), and on the machine dataset the sign is inverted (-0.52).
-The model mostly follows the vibration level and the speed of the gesture. This part is exploratory.
-
-## Notebooks
-
-| Notebook | What it does |
+| | |
 |---|---|
-| `data.ipynb` | downloads the datasets and cuts the recordings into short windows |
-| `signals.ipynb` | spectrograms, machine noise, variance by factor, PCA, clustering, effect of speed, sound-vibration coherence |
-| `known_setup.ipynb` | new surfaces of a setup the model knows |
-| `new_setup.ipynb` | a new setup with no label |
-| `few_labels.ipynb` | a new setup with a few labeled surfaces |
-| `fine_tuning.ipynb` | fine-tuning CLAP on the other setups |
-| `synthetic.ipynb` | synthetic scrapes as training data |
-| `friction.ipynb` | predicting friction instead of a family |
-| `velocity_consistency.ipynb` | the proposal's experiment: BEATs fine-tuned with and without a penalty for answering differently at two speeds |
+| [`jepa/`](jepa/README.md) | the three JEPA notebooks with their minimal code and result tables |
+| [BILAN.md](https://github.com/leopoldch/hear-you-scrape/blob/physical-lejepa/physical_jepa/BILAN.md) (branch `physical-lejepa`) | the full JEPA report: every pre-registered test, the failures, the limits |
+| branch `lodo` | the leave-one-dataset-out benchmark (`results/lodo/`) |
+| [RESULTS.md](RESULTS.md) | one line per earlier experiment |
+| `data.ipynb`, `signals.ipynb`, `known_setup.ipynb`, `new_setup.ipynb`, `few_labels.ipynb`, `fine_tuning.ipynb`, `synthetic.ipynb`, `friction.ipynb`, `velocity_consistency.ipynb` | earlier notebooks (data download, signals, known and new setups, few labels, fine-tuning, friction) |
 
-Heavy steps save their output in `cache/`, so a notebook is fast the second time.
-Tables and figures go to `results/`.
+The figures above come from `jepa/results/` with `python jepa/make_figures.py`.
 
-## Weights
-
-The fine-tuned CLAP models of part 4 are on Hugging Face:
-[lchappuis/hear-you-scrape-clap](https://huggingface.co/lchappuis/hear-you-scrape-clap) (14 files, for research).
-They are worse than the original CLAP on a setup they have not seen: we share them so that others can study why.
+The fine-tuned CLAP models are on Hugging Face:
+[lchappuis/hear-you-scrape-clap](https://huggingface.co/lchappuis/hear-you-scrape-clap). They are for research only:
+they do worse than the original CLAP on a setup they have not seen.
 
 ## Data
 
-Not in the repo. `data.ipynb` gets it from the authors:
+The data is not in the repo. `data.ipynb` downloads it from the authors:
 [Cluster](https://doi.org/10.6084/m9.figshare.29438288),
 [LMT108 and LMT69](https://zeus.lkn.ei.tum.de/downloads/texture/),
 [HaTT](https://repository.upenn.edu/handle/20.500.14332/30085),
