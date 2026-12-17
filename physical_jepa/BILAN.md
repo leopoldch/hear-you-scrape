@@ -236,3 +236,22 @@ Prédire la représentation d'une seconde exploration ẑ_b à partir de z_a et 
   - les téléphones n'ont que 4 et 5 surfaces ;
   - J15 n'est pas évaluable (poids non sauvegardés) ;
   - J17a est évalué avec un modèle de rotation (80 % de Devillard).
+
+## 9. Identité ou famille ? (RX-Hard, RX-Family, sans entraînement, plan cbd706d)
+
+| Tâche (encodeur J6-Devillard gelé, gain sur le CNN aléatoire) | Même dispositif | Dispositifs différents |
+|---|---|---|
+| **Identité de surface** | ✅ RX : +0,114 [0,092 ; 0,138] ; ✅ RX-Hard (même famille) : +0,091 [0,077 ; 0,106] | ❌ jumelles LMT69 ↔ LMT108 : environ le hasard pour tous les encodeurs |
+| **Famille de matériau** | ❌ RX-Family : +0,009 [−0,004 ; 0,022] | ❌ LODO : −0,004 (TR) |
+
+- **RX-Hard** : l'encodeur distingue les surfaces **à l'intérieur d'une même famille**. Il gagne sur TUM, Greatest Hits, SENS3 et LMT69, est à égalité sur LMT108 et Cluster. Les téléphones sont exclus (moins de 3 surfaces par famille).
+- **RX-Family** :
+  - même dans un seul dispositif, il ne regroupe pas les surfaces d'une même famille mieux qu'un CNN aléatoire ;
+  - il n'y a que de petits gains sur TUM, Greatest Hits et Freesound, à un niveau absolu de 0,36 à 0,44 ;
+  - CLAP, appris avec du texte, porte un peu plus de famille : +0,024 hors téléphones, +0,09 à +0,12 sur Greatest Hits et Freesound.
+- **Conclusion de la campagne** :
+  - le JEPA appris par « même texture, autre personne » apprend l'**identité acoustique d'une surface**. Elle se transfère à d'autres dispositifs, à l'intérieur de chacun ;
+  - il n'apprend pas la **catégorie de matériau**, ni dans un même dispositif ni entre dispositifs ;
+  - l'obstacle principal du LODO est donc **la tâche (identité contre catégorie)**, avant le changement de dispositif ;
+  - le changement de dispositif reste un second obstacle, indépendant, pour l'appariement direct (jumelles).
+  - Pour la famille, il faudrait un signal qui relie des surfaces différentes d'une même catégorie : étiquettes, texte comme CLAP, ou propriétés physiques partagées. L'invariance entre vues d'une même surface ne le fournit pas.

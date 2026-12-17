@@ -1,0 +1,42 @@
+task,dataset,family,surfaces with >=2 recordings,eligible,query families
+RX-Hard,Cluster,metal,9.0,True,
+RX-Hard,Cluster,polymer,10.0,True,
+RX-Hard,Cluster,textile,18.0,True,
+RX-Hard,Cluster,wood,35.0,True,
+RX-Family,Cluster,"metal,polymer,textile,wood",,True,"metal,polymer,textile,wood"
+RX-Hard,LMT108,metal,5.0,True,
+RX-Hard,LMT108,polymer,8.0,True,
+RX-Hard,LMT108,textile,16.0,True,
+RX-Hard,LMT108,wood,7.0,True,
+RX-Family,LMT108,"metal,polymer,textile,wood",,True,"metal,polymer,textile,wood"
+RX-Hard,LMT69,metal,3.0,True,
+RX-Hard,LMT69,polymer,4.0,True,
+RX-Hard,LMT69,textile,9.0,True,
+RX-Hard,LMT69,wood,4.0,True,
+RX-Family,LMT69,"metal,polymer,textile,wood",,True,"metal,polymer,textile,wood"
+RX-Hard,SENS3,metal,5.0,True,
+RX-Hard,SENS3,polymer,7.0,True,
+RX-Hard,SENS3,textile,12.0,True,
+RX-Hard,SENS3,wood,6.0,True,
+RX-Family,SENS3,"metal,polymer,textile,wood",,True,"metal,polymer,textile,wood"
+RX-Hard,TUM,metal,11.0,True,
+RX-Hard,TUM,polymer,24.0,True,
+RX-Hard,TUM,wood,82.0,True,
+RX-Family,TUM,"metal,polymer,wood",,True,"metal,polymer,wood"
+RX-Hard,Greatest Hits,metal,75.0,True,
+RX-Hard,Greatest Hits,polymer,72.0,True,
+RX-Hard,Greatest Hits,textile,61.0,True,
+RX-Hard,Greatest Hits,wood,79.0,True,
+RX-Family,Greatest Hits,"metal,polymer,textile,wood",,True,"metal,polymer,textile,wood"
+RX-Hard,Phone F,metal,1.0,False,
+RX-Hard,Phone F,polymer,1.0,False,
+RX-Hard,Phone F,textile,1.0,False,
+RX-Hard,Phone F,wood,1.0,False,
+RX-Family,Phone F,"metal,polymer,textile,wood",,False,
+RX-Hard,Phone pilot,metal,1.0,False,
+RX-Hard,Phone pilot,polymer,2.0,False,
+RX-Hard,Phone pilot,textile,1.0,False,
+RX-Hard,Phone pilot,wood,1.0,False,
+RX-Family,Phone pilot,"metal,polymer,textile,wood",,True,polymer
+RX-Family,Colleague phone,"metal,polymer,textile,wood",,True,"metal,polymer,textile,wood"
+RX-Family,Freesound,"metal,polymer,textile,wood",,True,"metal,polymer,textile,wood"

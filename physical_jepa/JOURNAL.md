@@ -548,3 +548,56 @@ Retrieval à 3 candidats (hasard 0,333) entre enregistrements différents d'une 
   - mais le transfert reste **à l'intérieur de chaque dispositif** : apparier la même matière entre deux dispositifs (jumelles) ne marche pas ;
   - c'est cohérent avec la part « jeu » qui domine les représentations.
 - **J17a** (modèle de rotation 0, tête MLP) se transfère mal : sa tête MLP spécialise la représentation sur Devillard.
+
+## 17/12 13:50 UTC : RX-Hard et RX-Family (plan cbd706d, représentations RX sauvegardées, cosinus seul), `results/physical_jepa/rx/RX2_*`
+
+- **Exclusions** :
+  - **RX-Hard** : Phone F et Phone pilot entièrement, car aucune famille n'a 3 surfaces à 2 enregistrements ou plus (Phone pilot : polymère 2, autres 1). Toutes les familles des 6 autres jeux sont éligibles.
+  - **RX-Family** : Phone F, dont chaque famille n'a qu'une surface. Phone pilot n'est éligible que par le polymère (2 surfaces).
+
+**RX-Hard** (3 candidats de la même famille, hasard 0,333), moyenne des 6 jeux :
+
+| RAND | DEVJ6 | J16M | DEVSUP | J17a | CLAP |
+|---|---|---|---|---|---|
+| 0,633 | **0,724** | 0,719 | 0,664 | 0,632 | 0,704 |
+
+- **Critère : RÉUSSI.**
+  - DEVJ6 − RAND : **+0,091 [0,077 ; 0,106]** ;
+  - J16M − RAND : +0,086 [0,072 ; 0,100].
+- **Par jeu**, DEVJ6 contre RAND :
+  - TUM : +0,207 ;
+  - Greatest Hits : +0,159 ;
+  - SENS3 : +0,099 ;
+  - LMT69 : +0,076 ;
+  - LMT108 : +0,015, non significatif ;
+  - Cluster : −0,008, non significatif.
+- **Conclusion** : l'encodeur distingue vraiment les surfaces à l'intérieur d'une même famille. Le gain de RX ne venait pas de la famille.
+
+**RX-Family** (retrouver une autre surface de la même famille parmi 3 familles, hasard 0,333) :
+
+| Jeu | RAND | DEVJ6 | J16M | CLAP |
+|---|---|---|---|---|
+| Cluster | 0,423 | 0,413 | 0,413 | 0,440 |
+| LMT108 | 0,517 | 0,510 | 0,494 | 0,495 |
+| LMT69 | 0,564 | 0,586 | 0,567 | 0,621 |
+| SENS3 | 0,391 | 0,394 | 0,390 | 0,361 |
+| TUM | 0,333 | 0,360 | 0,360 | 0,365 |
+| Greatest Hits | 0,366 | 0,392 | 0,402 | 0,458 |
+| Phone pilot (polymère seul) | 0,997 | 1,000 | 0,997 | 0,756 |
+| **Moyenne des 7** | 0,513 | 0,522 | 0,517 | 0,499 |
+| *Supplémentaire : Colleague phone* | 0,660 | 0,716 | 0,720 | 0,732 |
+| *Supplémentaire : Freesound* | 0,364 | 0,435 | 0,422 | 0,487 |
+
+- **Critère : ÉCHEC.**
+  - DEVJ6 − RAND : +0,009 [−0,004 ; 0,022] ;
+  - J16M − RAND : +0,004 [−0,010 ; 0,019].
+  - Hors téléphones : +0,010 [−0,006 ; 0,025].
+- **Gains par jeu, petits** : TUM +0,027, Greatest Hits +0,026 à +0,036, Freesound +0,071 (supplémentaire). Tous restent à 0,36 à 0,44 en absolu.
+- **Phone pilot** est saturé (RAND 0,997), donc non informatif.
+- **CLAP** :
+  - meilleur sur la famille hors téléphones : +0,024 [0,007 ; 0,040] sur RAND ;
+  - Greatest Hits : +0,092 ; Freesound : +0,123.
+- **Niveau absolu** : tous les encodeurs sont au-dessus du hasard en moyenne, RAND compris (0,43 hors téléphones). La similarité acoustique brute porte un peu de famille, et le JEPA n'y ajoute rien de significatif.
+- **Lecture** :
+  - même à l'intérieur d'un dispositif, la représentation JEPA ne regroupe pas les surfaces d'une même famille mieux qu'un CNN aléatoire ;
+  - **l'hypothèse « la famille est trop abstraite » est renforcée** : l'encodeur apprend l'identité des surfaces (RX, RX-Hard), pas leur catégorie.
