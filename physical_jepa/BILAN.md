@@ -187,7 +187,9 @@ Prédire la représentation d'une seconde exploration ẑ_b à partir de z_a et 
 - **Banc** : très déséquilibré (Freesound 4 413 enregistrements, téléphones 25 à 28). La lecture « hors téléphones » n'était pas un critère pré-enregistré.
 - **Coût** : chaque résultat repose sur 3 graines. Les écarts de 1 à 2 points ne sont pas résolus.
 
-**Pistes, non lancées et à décider par Léo** :
+**Pistes fermées (décision de Léo du 17/12 12:54 UTC)** : J17b, J16-mean + J13a, AJ2 (option a comprise).
+
+**Pistes restantes, non lancées** :
 - J16-mean + J13a (agrégation et paires proches) ;
 - J17b ;
 - AJ2 option « a » ;
@@ -206,3 +208,34 @@ Prédire la représentation d'une seconde exploration ẑ_b à partir de z_a et 
 - **R² de la force depuis z** : 0,326 (J17a) contre 0,270 (J17-mu). L'écart de 0,056 dépasse le seuil de 0,05 : **drapeau du geste levé**.
 - **R² de la vitesse** : négatif pour toutes les représentations.
 - **Sur l'E1 de J17a** : σ seul ne code pas plus la force que μ seul (0,15 contre 0,22). La force supplémentaire de z vient de la façon dont la tête combine μ et σ.
+
+## 8. Dispositif ou tâche ? La tâche J12 reproduite sur les autres jeux (RX, encodeurs gelés, sans entraînement)
+
+**Question de Léo** : entre Devillard et le LODO, on change à la fois le dispositif ET la tâche. L'échec du transfert (section 3) vient-il du dispositif ou de la tâche ?
+
+**Test** : retrieval à 3 candidats entre enregistrements différents d'une même surface, sur 8 autres jeux.
+- Critère pré-enregistré (410b7ce) : (a) « la texture JEPA se transfère », si J6 ou J16-mean bat le CNN aléatoire en moyenne ; sinon (b) « propre au dispositif ».
+
+| | RAND | J6-Dev | J16-mean | Dev-SUP | CLAP gelé |
+|---|---|---|---|---|---|
+| Moyenne des 8 jeux | 0,658 | **0,773** | 0,762 | 0,702 | 0,744 |
+| Gain sur RAND [IC 95 %] | | **+0,114 [0,092 ; 0,138]** | +0,103 [0,089 ; 0,118] | +0,043 | +0,086 |
+| Jumelles LMT69 ↔ LMT108 (deux dispositifs) | 0,39 | 0,38 | 0,37 | 0,38 | 0,45 |
+
+- **(a) est soutenue.** Sur la même tâche que Devillard, l'encodeur J6-Devillard gelé reconnaît la même surface dans d'autres dispositifs nettement mieux qu'un CNN aléatoire. Le gain se voit :
+  - sur LMT69, SENS3, TUM et Greatest Hits ;
+  - sur les deux téléphones, qui n'ont que 4 et 5 surfaces ;
+  - mais pas sur LMT108 ni sur Cluster.
+- **Comparaisons** : il fait mieux que la supervision Devillard (+0,043 seulement pour celle-ci). Il est au niveau de CLAP gelé, et nominalement au-dessus, sans test pré-enregistré.
+- **Ce qui ne se transfère pas** :
+  - la **famille** de matériau (LODO, section 3) ;
+  - l'**appariement de la même matière entre deux dispositifs** (jumelles, proches du hasard pour tous les encodeurs).
+- **Conclusion révisée** :
+  - le JEPA appris sur un seul dispositif apprend une représentation de l'**identité de surface** qui se transfère à d'autres dispositifs, **à l'intérieur de chacun**. Ce n'est pas seulement un code du dispositif d'origine ;
+  - l'échec du LODO tient surtout à la **tâche** : passer de l'identité d'une surface à une catégorie de matériau abstraite. Les vecteurs de surfaces d'une même famille ne sont pas regroupés entre dispositifs ;
+  - le décalage entre dispositifs reste un obstacle réel pour la comparaison directe entre dispositifs (jumelles).
+- **Réserves** :
+  - le retrieval entre deux enregistrements d'une même surface peut s'appuyer en partie sur des indices de session (même prise, même jour), mais le CNN aléatoire en dispose aussi ;
+  - les téléphones n'ont que 4 et 5 surfaces ;
+  - J15 n'est pas évaluable (poids non sauvegardés) ;
+  - J17a est évalué avec un modèle de rotation (80 % de Devillard).

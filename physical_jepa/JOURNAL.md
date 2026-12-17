@@ -510,3 +510,41 @@ Test doublement nouveau : 5 plis de textures × 16 combinaisons (θ, v, F) tenue
   - mais une partie de ce gain peut venir d'un meilleur codage de la force ;
   - et aucune version « distribution » ne fait mieux que la simple moyenne sans tête ;
   - la réponse à « une texture est-elle mieux décrite par la distribution de ses fenêtres que par leur moyenne ? » est donc : **pas démontré**. La moyenne seule reste le meilleur modèle.
+
+## 17/12 13:30 UTC : RX (tâche J12 sur les autres jeux, encodeurs gelés, sans entraînement ; plan 410b7ce), `results/physical_jepa/rx/`
+
+Retrieval à 3 candidats (hasard 0,333) entre enregistrements différents d'une même surface. 3 000 épisodes par jeu, les mêmes pour tous les encodeurs, 3 graines.
+
+| Jeu (surfaces) | RAND | DEVJ6 | J16M | DEVSUP | J17a (rot. 0) | CLAP |
+|---|---|---|---|---|---|---|
+| Cluster (72) | 0,494 | 0,489 | 0,479 | 0,433 | 0,449 | **0,528** |
+| LMT108 (36) | 0,708 | 0,724 | 0,717 | 0,698 | 0,681 | **0,755** |
+| LMT69 (20) | 0,804 | **0,892** | 0,890 | 0,830 | 0,745 | 0,842 |
+| SENS3 (30) | 0,700 | **0,812** | 0,794 | 0,773 | 0,724 | 0,744 |
+| TUM (117) | 0,781 | **0,955** | 0,943 | 0,876 | 0,774 | 0,898 |
+| Greatest Hits (287) | 0,581 | 0,756 | 0,758 | 0,634 | 0,689 | **0,784** |
+| Phone F (4) | 0,518 | 0,645 | 0,623 | 0,622 | 0,522 | **0,670** |
+| Phone pilot (5) | 0,682 | **0,911** | 0,888 | 0,748 | 0,798 | 0,732 |
+| **Moyenne des 8** | 0,658 | **0,773** | 0,762 | 0,702 | 0,673 | 0,744 |
+| Jumelles LMT69 → LMT108 | 0,398 | 0,384 | 0,359 | 0,367 | 0,340 | 0,412 |
+| Jumelles LMT108 → LMT69 | 0,386 | 0,385 | 0,378 | 0,402 | 0,349 | 0,483 |
+
+- **Critère pré-enregistré : (a) SOUTENUE.**
+  - DEVJ6 − RAND sur la moyenne des 8 : **+0,114 [0,092 ; 0,138]** ;
+  - J16M − RAND : **+0,103 [0,089 ; 0,118]**.
+- **Par jeu** (contre RAND) :
+  - DEVJ6 gagne sur LMT69 (+0,088), SENS3 (+0,113), TUM (+0,174), Greatest Hits (+0,174), Phone F (+0,127) et Phone pilot (+0,228) ;
+  - il est égal sur LMT108 (+0,016 [−0,000 ; 0,034]) et sur Cluster (−0,005).
+- **Hors téléphones** : +0,093 [0,082 ; 0,105].
+- **Téléphones** : +0,178 [0,098 ; 0,267], à lire avec prudence, puisque ces jeux n'ont que 4 et 5 surfaces.
+- **Rapportés** :
+  - DEVSUP +0,043 [0,012 ; 0,081] ; CLAP +0,086 [0,052 ; 0,120] ; J17a +0,014 [−0,008 ; 0,036] ;
+  - J16M − DEVJ6 : −0,011 [−0,026 ; −0,000] ;
+  - DEVJ6 est au-dessus de CLAP en moyenne (0,773 contre 0,744), mais ce n'est pas un test pré-enregistré.
+- **Jumelles entre LMT69 et LMT108** (même matériau, deux dispositifs) : tous les encodeurs sont proches du hasard (0,34 à 0,48), aucun écart significatif contre RAND. Même CLAP n'y arrive pas nettement.
+- **Lecture** :
+  - l'invariance apprise sur Devillard (même texture, autre personne) **se transfère** comme représentation d'**identité de surface** à d'autres dispositifs : +10 points sur un CNN aléatoire en moyenne, et elle bat la supervision Devillard ;
+  - l'échec du LODO vient donc surtout de la **tâche** : la famille de matériau est une catégorie plus abstraite que l'identité de surface ;
+  - mais le transfert reste **à l'intérieur de chaque dispositif** : apparier la même matière entre deux dispositifs (jumelles) ne marche pas ;
+  - c'est cohérent avec la part « jeu » qui domine les représentations.
+- **J17a** (modèle de rotation 0, tête MLP) se transfère mal : sa tête MLP spécialise la représentation sur Devillard.
