@@ -373,3 +373,25 @@ Retrieval à 3 candidats (hasard 0,333). 10 rotations × 3 graines, 60 cellules 
   - **confusion déclarée** : J16-mean voit 512 fenêtres par pas, contre 256 pour J12-J6. Une part du gain peut venir du budget ;
   - le Transformer temporel n'apporte rien sur les textures nouvelles, mais il est le meilleur sur les textures connues (0,741). Il apprend donc la dynamique propre aux textures vues, sans la transférer ;
   - **non pré-enregistré** : J16-mean contre la supervision (0,704 contre 0,653), sans test.
+
+## 17/12 05:10 UTC : AJ2 (Action-JEPA sur Cluster brut), vérifications 1 à 3, `results/physical_jepa/aj2/AJ2_checks.csv`
+
+Test doublement nouveau : 5 plis de textures × 16 combinaisons (θ, v, F) tenues à l'écart, 3 graines, 118 textures. Erreur normalisée par la variance des cibles.
+
+| AJ2 | e | Rapport | Différence [IC 95 %] |
+|---|---|---|---|
+| modèle | **0,157** | | |
+| actions mélangées | 1,893 | × 12,1 | +1,74 [1,64 ; 1,83] |
+| surfaces mélangées, même geste | 0,704 | × 4,5 | +0,55 [0,50 ; 0,60] |
+| identité ẑ = z_a | 1,796 | × 11,5 | +1,64 [1,54 ; 1,74] |
+| additive (surface + geste linéaire) | 1,619 | × 10,3 | +1,46 [1,38 ; 1,54] |
+
+- **Vérification 1** (actions utilisées) : **réussie**.
+- **Vérification 2** (matière utilisée) : **réussie**.
+- **Vérification 3** (bat l'identité et l'additif sur des textures ET des actions nouvelles) : **réussie**.
+- Le test secondaire (combinaisons vues) donne le même tableau : 0,138, puis × 12,9, × 5,1, × 12,6, × 11,0.
+- **AJ2-noact** (sans action) : e = 0,809, à peine mieux que l'identité (× 1,05). Sans l'action, la représentation de la seconde exploration est peu prévisible.
+- **Réserves** (écrites avant la vérification 4) :
+  - l'additif pré-enregistré est **linéaire** en (v, F, sin θ, cos θ). Une partie de l'« interaction » peut donc être un effet non linéaire du geste seul. Un additif non paramétrique (moyenne par combinaison) n'est pas défini pour les combinaisons tenues à l'écart, et il n'a pas été pré-enregistré ;
+  - les erreurs sont mesurées dans l'espace de chaque modèle. L'encodeur d'AJ2 peut coder fortement le geste lui-même, ce qui rend ẑ_b facile à prédire à partir de u_b.
+- **La vérification 4** (transfert vers les autres dispositifs, la seule qui dit si c'est utile pour la reconnaissance des matériaux) est en cours de lecture.
