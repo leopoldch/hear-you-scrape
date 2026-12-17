@@ -1,0 +1,27 @@
+recording,dataset,surface,family,answer,answer_inductive,answer4,answer4_inductive,method,target,seed
+Phone pilot | Phone pilot bois_cuillere_doigt_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,wood,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_doigt_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,wood,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_1,Phone pilot,Phone pilot | bois_cuillere,wood,polymer,metal,polymer,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_pointemetal_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,wood,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_1,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,wood,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot bois_cuillere_pointeplastique_2,Phone pilot,Phone pilot | bois_cuillere,wood,wood,metal,wood,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_doigt_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,metal,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_doigt_2,Phone pilot,Phone pilot | metal_casserole,metal,polymer,polymer,polymer,polymer,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,metal,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_pointemetal_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,metal,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_1,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,metal,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot metal_casserole_pointeplastique_2,Phone pilot,Phone pilot | metal_casserole,metal,metal,metal,metal,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot plastique_gourde_doigt_1,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,metal,textile,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot plastique_gourde_doigt_2,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,metal,textile,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_1,Phone pilot,Phone pilot | plastique_gourde,polymer,textile,polymer,textile,polymer,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot plastique_gourde_pointeplastique_2,Phone pilot,Phone pilot | plastique_gourde,polymer,metal,metal,metal,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot plastique_regle_doigt_1,Phone pilot,Phone pilot | plastique_regle,polymer,textile,metal,textile,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot plastique_regle_doigt_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,metal,textile,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_1,Phone pilot,Phone pilot | plastique_regle,polymer,textile,metal,textile,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot plastique_regle_pointemetal_2,Phone pilot,Phone pilot | plastique_regle,polymer,textile,metal,textile,metal,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_doigt_1,Phone pilot,Phone pilot | textile_jean,textile,wood,wood,wood,wood,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_doigt_2,Phone pilot,Phone pilot | textile_jean,textile,wood,wood,wood,wood,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_pointemetal_1,Phone pilot,Phone pilot | textile_jean,textile,wood,wood,wood,wood,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_pointemetal_2,Phone pilot,Phone pilot | textile_jean,textile,wood,wood,wood,wood,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_1,Phone pilot,Phone pilot | textile_jean,textile,wood,wood,wood,wood,TR-DEVJ6-K2,Phone pilot,2
+Phone pilot | Phone pilot textile_jean_pointeplastique_2,Phone pilot,Phone pilot | textile_jean,textile,wood,wood,wood,wood,TR-DEVJ6-K2,Phone pilot,2

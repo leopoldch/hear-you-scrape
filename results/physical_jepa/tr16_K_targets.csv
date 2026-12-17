@@ -1,0 +1,41 @@
+K,target,counted
+1,Cluster,True
+1,LMT108,True
+1,LMT69,True
+1,SENS3,True
+1,TUM,True
+1,Greatest Hits,True
+1,Freesound,True
+1,Phone pilot,True
+1,Colleague phone,True
+1,Phone F,True
+2,Cluster,False
+2,LMT108,True
+2,LMT69,True
+2,SENS3,True
+2,TUM,True
+2,Greatest Hits,False
+2,Freesound,False
+2,Phone pilot,True
+2,Colleague phone,True
+2,Phone F,True
+4,Cluster,False
+4,LMT108,True
+4,LMT69,True
+4,SENS3,True
+4,TUM,False
+4,Greatest Hits,False
+4,Freesound,False
+4,Phone pilot,True
+4,Colleague phone,True
+4,Phone F,True
+8,Cluster,False
+8,LMT108,True
+8,LMT69,True
+8,SENS3,True
+8,TUM,False
+8,Greatest Hits,False
+8,Freesound,False
+8,Phone pilot,True
+8,Colleague phone,True
+8,Phone F,True

@@ -417,3 +417,44 @@ Test doublement nouveau : 5 plis de textures × 16 combinaisons (θ, v, F) tenue
   - mais ce conditionnement physique n'améliore pas la représentation des matériaux sur les autres dispositifs. Le même CNN sans action transfère autant ;
   - c'est conforme à la règle de Léo : le budget restant va au mécanisme qui démontre un gain de **généralisation**, et AJ2 n'en démontre pas.
 - **Fin du budget AJ2** : 36 entraînements, environ 1 h 45 de GPU. Rien d'autre n'est lancé.
+
+## 17/12 09:10 UTC : J6-512 (J6 à budget égal à J16-mean), `results/physical_jepa/j12/J6_512_summary.csv`
+
+| Bras (protocole J12, nouvelles personnes et textures) | Top-1 | Rang |
+|---|---|---|
+| J16-mean (séquences de 8, 512 fenêtres par pas) | **0,704** | 21,0 |
+| J12-J6 (256 fenêtres par pas) | 0,642 | 21,5 |
+| J12-J6-512 (512 fenêtres par pas) | 0,623 | 22,8 |
+
+- **Critère (J16-mean bat J6-512) : RÉUSSI.** +0,081 [0,051 ; 0,112].
+- J6-512 contre J6 : −0,019 [−0,036 ; −0,002]. Doubler le budget seul n'aide pas, il nuit même légèrement.
+- **Conclusion** : le gain de J16-mean sur Devillard vient de **l'agrégation de 8 fenêtres avant la perte**, pas du budget. L'hypothèse de Léo (la matière est une propriété statistique, la moyenne réduit le bruit du geste) est soutenue **sur Devillard**.
+
+## 17/12 09:10 UTC : TR16 (transfert de J16-mean sur les 10 dispositifs), `results/physical_jepa/lodo/TR-J16M*`
+
+| Encodeur gelé | Macro 10 | 7 non-téléphones | Téléphones |
+|---|---|---|---|
+| TR-RAND | 0,383 | 32,0 | 52,9 |
+| TR-DEVJ6 | 0,380 | 35,8 | 42,9 |
+| TR-J16M | 0,379 | 35,8 | 42,9 |
+| TR-CLAP | 0,427 | 35,3 | 59,9 |
+
+- **Critère (TR-J16M bat TR-DEVJ6) : ÉCHEC.** −0,001 [−0,021 ; 0,021].
+- **Rapportés** :
+  - contre RAND : −0,004 [−0,035 ; 0,029] ;
+  - contre CLAP : −0,048 [−0,079 ; −0,017].
+- **Par cible** : LMT69 +5,6, Phone pilot +4,5, SENS3 −5,4, Phone F −3,7 contre DEVJ6. Ailleurs, moins de 2 points.
+- **Nombre de fenêtres à l'inférence** (Macro brut sur les cibles comptées ; bootstrap dans `comparisons_*K*`) :
+
+| K | Cibles comptées | RAND | DEVJ6 | J16M |
+|---|---|---|---|---|
+| 1 | les 10 | 32,1 | 32,8 | 32,1 |
+| 2 | 7 (sans Cluster, Freesound, Greatest Hits) | 37,8 | 35,9 | 37,4 |
+| 4 | 6 (sans TUM non plus) | 42,8 | 41,1 | 39,6 |
+| 8 | les mêmes 6 | 44,5 | 40,4 | 40,6 |
+
+- Agréger plus de fenêtres à l'inférence aide tous les encodeurs de façon égale. J16-mean n'en profite pas plus.
+- **Lecture** :
+  - l'agrégation à l'entraînement améliore nettement la généralisation **à l'intérieur de Devillard** (nouvelles personnes et nouvelles textures, +8 points à budget égal) ;
+  - elle ne change rien au transfert vers d'autres dispositifs.
+  - La frontière décrite par Léo est confirmée : l'invariance apprise sur un dispositif ne passe pas à un autre, quelle que soit la façon de l'apprendre.
