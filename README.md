@@ -23,7 +23,8 @@ on a recording setup the model has never seen.
 7. Limit: the JEPA encoder does not learn the family, even inside one device (+0.009 [-0.004, 0.022] over a random CNN).
 
 Scores are top-1 or balanced accuracy on surfaces, people or datasets never used for training. Intervals are 95 %
-paired bootstraps. Each threshold was written down before the run.
+bootstrap intervals. Results 1 to 4, 6 and 7 were tested against thresholds written down before the run; result 5 is
+exploratory.
 
 ![Devillard, new people and new textures](docs/jepa_j12.png)
 
