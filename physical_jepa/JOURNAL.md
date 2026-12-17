@@ -458,3 +458,28 @@ Test doublement nouveau : 5 plis de textures × 16 combinaisons (θ, v, F) tenue
   - l'agrégation à l'entraînement améliore nettement la généralisation **à l'intérieur de Devillard** (nouvelles personnes et nouvelles textures, +8 points à budget égal) ;
   - elle ne change rien au transfert vers d'autres dispositifs.
   - La frontière décrite par Léo est confirmée : l'invariance apprise sur un dispositif ne passe pas à un autre, quelle que soit la façon de l'apprendre.
+
+## 17/12 10:40 UTC : TR16, analyse par nombre de fenêtres corrigée (population constante, plan a3e2f0c), `results/physical_jepa/lodo/*-P8K*`
+
+- **Population** : enregistrements d'au moins 8 fenêtres, mêmes sources et mêmes cibles pour tous les K, fenêtres emboîtées (`tr16_P8_population.csv`).
+- **8 cibles comptées** :
+  - complètes : LMT108, LMT69, SENS3 et les 3 téléphones ;
+  - partielles : Cluster (213 enregistrements sur 864) et Freesound (2 088 sur 4 413).
+  - TUM et Greatest Hits sont exclues : aucun enregistrement n'a 8 fenêtres.
+- Elle remplace l'analyse de 08:00, où la population changeait avec K.
+
+| K | RAND | DEVJ6 | J16M | J16M − DEVJ6 [IC 95 %] |
+|---|---|---|---|---|
+| 1 | 36,0 | 36,9 | 37,3 | +0,005 [−0,028 ; 0,032] |
+| 2 | 38,6 | 38,9 | 36,3 | −0,026 [−0,051 ; 0,002] |
+| 4 | 38,4 | 37,8 | 38,3 | +0,005 [−0,025 ; 0,043] |
+| 8 | 40,2 | 39,7 | 39,8 | 0,000 [−0,032 ; 0,035] |
+
+- **Pente K = 8 − K = 1** :
+  - J16M : +0,025 [−0,004 ; 0,053] ;
+  - DEVJ6 : +0,029 [−0,030 ; 0,076] ;
+  - RAND : +0,042 [0,011 ; 0,070]. C'est la seule significative, surtout portée par les téléphones (39 → 48).
+- **Lecture** :
+  - à nombre de fenêtres égal, J16-mean ne se distingue jamais de J6-Dev ;
+  - moyenner plus de fenêtres à l'inférence aide de 2 à 4 points, et au moins autant le CNN aléatoire que les encodeurs entraînés ;
+  - l'avantage de J16-mean ne vient donc pas d'une meilleure exploitation de l'agrégation à l'inférence. Il reste propre à Devillard (J6-512).
