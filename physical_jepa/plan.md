@@ -628,3 +628,29 @@ J17b, J16-mean + J13a (J18) et AJ2 (option a comprise) sont **fermés**. Ils ne 
   - les jumelles LMT69 ↔ LMT108 ;
   - la moyenne hors téléphones (6 jeux) et les téléphones à part : ils n'ont que 4 et 5 surfaces, donc des intervalles larges.
 - **Sauvegardes** : représentations d'enregistrement par encodeur et graine, et tableau des épisodes.
+
+### RX-Hard et RX-Family (demande de Léo du 17/12 13:09 UTC), SANS entraînement, avant tout calcul
+
+- **Données** : représentations d'enregistrement sauvegardées par RX (`~/hys-models/rx/*_recordings.npz`).
+  - Encodeurs : RAND, DEVJ6, J16M, DEVSUP, J17a (3 graines chacun) et CLAP.
+  - Même vecteur et même similarité cosinus que RX, aucun classifieur.
+- **Épisodes** : 3 000 épisodes par jeu, tirés avec la graine 1, les mêmes pour tous les encodeurs.
+- **Intervalles** : bootstrap apparié, 2 000 tirages, en rééchantillonnant les surfaces requêtes dans chaque jeu. On utilise la moyenne non pondérée des jeux éligibles.
+- **RX-Hard** (identité de surface quand la famille ne suffit plus) :
+  - **Épisode** : on tire une famille éligible du jeu, puis 3 surfaces de cette famille, dont une est la surface requête. Chaque surface est représentée par un enregistrement différent de la requête.
+  - **Familles éligibles** : celles qui ont au moins 3 surfaces à 2 enregistrements ou plus. Les familles et jeux exclus sont listés.
+  - **Jeux** : les 8 de RX, s'ils ont au moins une famille éligible. Hasard : 1/3.
+- **RX-Family** (famille dans un même dispositif) :
+  - **Requête** : un enregistrement d'une surface s de famille f.
+  - **Candidats** : un enregistrement d'une **autre** surface de f, plus un enregistrement de chacune de 2 surfaces de 2 autres familles distinctes, toutes du même jeu. La surface requête est exclue des candidats.
+  - **Bonne réponse** : la surface de f. Hasard : 1/3.
+  - **Éligibilité** : il faut au moins 3 familles dans le jeu, et f doit avoir au moins 2 surfaces.
+  - **Jeux principaux** : les 8 de RX, s'ils sont éligibles. Les jeux exclus sont listés.
+  - **Supplémentaires, hors critère** : Colleague phone et Freesound, éligibles parce que la tâche ne demande pas 2 enregistrements par surface.
+- **Critère, pour chaque tâche** :
+  - **réussite** si DEVJ6 **ou** J16M bat RAND sur la moyenne des jeux éligibles (borne basse > 0) ;
+  - par jeu, l'écart contre RAND est rapporté avec son intervalle ;
+  - rapportés aussi : DEVSUP, J17a et CLAP contre RAND, et pour chaque encodeur le niveau contre le hasard (borne basse du top-1 > 1/3).
+- **Lecture du tableau 2 × 2 (famille, même dispositif)** :
+  - **« marche »** si le critère RX-Family est réussi **et** si DEVJ6 ou J16M est au-dessus du hasard ;
+  - **« échoue »** si aucun encodeur JEPA ne bat RAND.
