@@ -549,3 +549,25 @@ Chaque point est pré-enregistré ci-dessous avant son run.
   - une cible n'est comptée pour un K que si **tous** ses enregistrements ont au moins K fenêtres. Les cibles exclues sont listées pour chaque K ;
   - on rapporte le Macro sur les cibles comptées, et TR-J16M contre TR-DEVJ6 pour chaque K (bootstrap apparié). La courbe selon K montre l'effet de l'agrégation à l'inférence, séparé de l'entraînement.
 - **Désormais**, chaque expérience sauvegarde ses poids ET ses représentations.
+
+### J17a : mise à jour du pré-enregistrement 78b77b5 (décision de Léo du 17/12 09:16 UTC), avant tout run de J17
+
+- **Hypothèse** : « une texture est-elle mieux décrite par la distribution de ses fenêtres que par leur moyenne ? » Les deux issues sont interprétables.
+- **J17b n'est pas lancé. J18 (J16-mean + J13a) n'est pas lancé.**
+- **Bras** :
+  - **J17a** : z = MLP([μ, σ]) ;
+  - **J17-mu** (contrôle de capacité) : z = MLP([μ, μ]). C'est le même MLP (512 → 512 → 256, GELU), avec le même nombre de paramètres, mais sans les fluctuations.
+- **Commun aux deux bras** : sur les 8 sorties locales d'E1 d'une séquence de J16, paires de séquences (même texture, autre personne), projecteur 256 → 128, LeJEPA (centre + 0,02 SIGReg), 32 paires de séquences par pas, 3 000 pas, graines 0 à 2.
+- **Évaluation** :
+  - protocole J12 (10 rotations), retrieval à 3 candidats ;
+  - vecteur d'essai = moyenne des sorties des deux demi-essais (fenêtres 0 à 7 et 8 à 15).
+- **Critère principal** : J17a bat J17-mu (borne basse > 0, bootstrap apparié sur les 60 cellules, 2 000 tirages).
+- **Rapportés** : J17a et J17-mu contre J16-mean (moyenne sans MLP).
+- **Sonde du geste** (sur les personnes tenues à l'écart de chaque rotation) :
+  - une ridge (alpha 1, validation croisée par personne) prédit v̄ et F̄ des séquences (standardisés par personne) depuis :
+    - (i) σ seul ;
+    - (ii) μ seul, tous deux tirés de l'E1 de J17a ;
+    - (iii) la sortie finale z de J17a et celle de J17-mu ;
+  - on rapporte les R².
+  - **Drapeau** : si J17a bat J17-mu ET que le R² geste de z de J17a dépasse celui de J17-mu de plus de 0,05, le gain est signalé comme possiblement dû au geste.
+- **Sauvegardes** : poids (E1 + MLP), vecteurs d'essai et vecteurs de séquence de test, pour chaque run.
