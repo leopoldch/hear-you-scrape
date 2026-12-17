@@ -353,3 +353,23 @@ Retrieval à 3 candidats (hasard 0,333). 10 rotations × 3 graines, 60 cellules 
   - des paires trop différentes n'aident pas ;
   - un programme du facile au difficile est meilleur que le hasard ;
   - sur les textures connues (J6-Dev), tous les bras se valent (0,68 à 0,70).
+
+## 17/12 04:10 UTC : J16 (JEPA hiérarchique : 8 fenêtres, CNN partagé, puis Transformer temporel contre moyenne), `results/physical_jepa/j16/`
+
+| Bras | Protocole J12, top-1 | Rang | Protocole J6-Dev, bacc |
+|---|---|---|---|
+| J16 (Transformer temporel) | 0,644 | 11,3 | **0,741** |
+| J16-mean (moyenne des 8) | **0,704** | 21,0 | 0,717 |
+| J12-J6 (fenêtre seule) | 0,642 | 21,5 | (Dev-J5 0,689) |
+| J12-SUP | 0,653 | 14,9 | (Dev-SUP 0,711) |
+
+- **Critère pré-enregistré (J16 bat J16-mean) : ÉCHEC.** −0,060 [−0,131 ; 0,011]. Le Transformer temporel réduit le rang (11 contre 21) et généralise moins bien aux nouvelles textures.
+- **Rapportés** :
+  - J16 contre J12-J6 : +0,003 (non significatif) ;
+  - J16 contre SUP : −0,009 ;
+  - **J16-mean contre J12-J6 : +0,063 [0,039 ; 0,086]**.
+- **Lecture** :
+  - entraîner sur des séquences de 8 fenêtres, moyennées avant la perte, améliore nettement la généralisation aux nouvelles personnes et nouvelles textures (0,704, le meilleur score du protocole J12). À l'évaluation, le vecteur d'essai est le même (moyenne des 16 fenêtres) que pour J12-J6 ;
+  - **confusion déclarée** : J16-mean voit 512 fenêtres par pas, contre 256 pour J12-J6. Une part du gain peut venir du budget ;
+  - le Transformer temporel n'apporte rien sur les textures nouvelles, mais il est le meilleur sur les textures connues (0,741). Il apprend donc la dynamique propre aux textures vues, sans la transférer ;
+  - **non pré-enregistré** : J16-mean contre la supervision (0,704 contre 0,653), sans test.
