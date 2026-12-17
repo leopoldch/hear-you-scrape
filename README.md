@@ -19,7 +19,8 @@ sentences such as "the sound of scraping wood": 0.502 balanced accuracy for four
 Fine-tuning CLAP does not clearly improve on it. Labelling two surfaces per family on the new device brings it to
 0.64 on a locked test. The JEPA encoder does not group surfaces by family, even within one device.
 
-Details and confidence intervals are in the notebooks and the full report. All results except the known-setup one
+Details and confidence intervals are in the [notebooks](jepa/README.md) and the
+[full report](https://github.com/leopoldch/hear-you-scrape/blob/physical-lejepa/physical_jepa/BILAN.md). All results except the known-setup one
 (new surfaces of a setup seen in training, about 0.74) were tested against thresholds written down before the run.
 
 ![Devillard, new people and new textures](docs/new_people_new_textures.png)
@@ -33,22 +34,6 @@ Details and confidence intervals are in the notebooks and the full report. All r
 - **Matching across devices.** Finding the same material recorded by another device (LMT69 vs LMT108) stays near chance.
 
 ![Family on a dataset never seen, per dataset](docs/family_unseen_dataset.png)
-
-## Where things are
-
-| | |
-|---|---|
-| [`jepa/`](jepa/README.md) | the three JEPA notebooks with their minimal code and result tables |
-| [full JEPA report](https://github.com/leopoldch/hear-you-scrape/blob/physical-lejepa/physical_jepa/BILAN.md) (branch `physical-lejepa`) | every pre-registered test, the failures, the limits |
-| branch `lodo` | the benchmark where each dataset is left out in turn |
-| [RESULTS.md](RESULTS.md) | one line per earlier experiment |
-| `data.ipynb`, `signals.ipynb`, `known_setup.ipynb`, `new_setup.ipynb`, `few_labels.ipynb`, `fine_tuning.ipynb`, `synthetic.ipynb`, `friction.ipynb`, `velocity_consistency.ipynb` | earlier notebooks (data download, signals, known and new setups, few labels, fine-tuning, friction) |
-
-The figures above come from `jepa/results/` with `python jepa/make_figures.py`.
-
-The fine-tuned CLAP models are on Hugging Face:
-[lchappuis/hear-you-scrape-clap](https://huggingface.co/lchappuis/hear-you-scrape-clap). They are for research only:
-they do worse than the original CLAP on a setup they have not seen.
 
 ## Data
 
