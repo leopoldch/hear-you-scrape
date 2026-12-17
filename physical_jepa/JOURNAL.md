@@ -395,3 +395,25 @@ Test doublement nouveau : 5 plis de textures × 16 combinaisons (θ, v, F) tenue
   - l'additif pré-enregistré est **linéaire** en (v, F, sin θ, cos θ). Une partie de l'« interaction » peut donc être un effet non linéaire du geste seul. Un additif non paramétrique (moyenne par combinaison) n'est pas défini pour les combinaisons tenues à l'écart, et il n'a pas été pré-enregistré ;
   - les erreurs sont mesurées dans l'espace de chaque modèle. L'encodeur d'AJ2 peut coder fortement le geste lui-même, ce qui rend ẑ_b facile à prédire à partir de u_b.
 - **La vérification 4** (transfert vers les autres dispositifs, la seule qui dit si c'est utile pour la reconnaissance des matériaux) est en cours de lecture.
+
+## 17/12 06:10 UTC : AJ2, vérification 4 (transfert gelé, sonde LODO stricte, 9 cibles hors Cluster)
+
+| Bras | Macro 9 | 6 non-téléphones | Téléphones |
+|---|---|---|---|
+| TR-RAND | 0,396 | 32,9 | 52,9 |
+| AJ2-noact | 0,427 | 37,4 | 53,5 |
+| AJ2 | 0,421 | 37,6 | 51,0 |
+| J7b | 0,415 | 37,6 | 49,3 |
+
+- **Vérification 4 (AJ2 bat AJ2-noact) : ÉCHEC.**
+  - Transductif : −0,006 [−0,028 ; 0,024].
+  - Inductif : −0,000 [−0,017 ; 0,023].
+- **Rapportés** :
+  - contre TR-RAND : +0,025 [−0,012 ; 0,068] ;
+  - contre J7b : +0,006 ;
+  - contre L0 : −0,106 [−0,163 ; −0,052].
+- **Bilan d'AJ2** :
+  - le modèle apprend très bien à prédire l'effet du geste sur la représentation, en combinant geste et matière (vérifications 1 à 3 réussies avec de grandes marges) ;
+  - mais ce conditionnement physique n'améliore pas la représentation des matériaux sur les autres dispositifs. Le même CNN sans action transfère autant ;
+  - c'est conforme à la règle de Léo : le budget restant va au mécanisme qui démontre un gain de **généralisation**, et AJ2 n'en démontre pas.
+- **Fin du budget AJ2** : 36 entraînements, environ 1 h 45 de GPU. Rien d'autre n'est lancé.
