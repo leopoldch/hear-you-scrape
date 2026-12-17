@@ -532,3 +532,20 @@ Chaque point est pré-enregistré ci-dessous avant son run.
 - **Contrôle « les fluctuations encodent le geste »** : sur les personnes tenues à l'écart de chaque rotation, une ridge (validation croisée par personne) prédit v̄ et F̄ de chaque séquence depuis la représentation finale z. On rapporte R² pour J16-mean, J17a et J17b.
   - Si un bras J17 bat J16-mean ET que son R² geste dépasse celui de J16-mean de plus de 0,05, le gain est signalé comme **possiblement dû au geste**, pas à la matière.
 - **Transfert** (si le point 2 est validé) : 3 encodeurs par bras sur tout Devillard. Sur le banc, μ et σ sont calculés sur toutes les fenêtres de l'enregistrement, et l'écart-type n'est pas défini pour Greatest Hits (1 fenêtre) : on prend σ = 0, limite déclarée.
+
+### TR16 (point 2) : transfert de J16-mean sur les 10 dispositifs, avec une analyse par nombre de fenêtres (accord de Léo du 17/12 07:49 UTC), avant tout run
+
+- **Encodeur TR-J16M** : J16-mean (CNN E1 puis moyenne de 8 fenêtres, paires de séquences même texture et autre personne, 32 paires de séquences par pas, 3 000 pas). Entraîné sur tout Devillard, graines 0 à 2.
+  - Poids sauvegardés.
+  - Représentations sauvegardées : sorties du CNN pour chaque fenêtre du banc, dans `~/hys-models/tr16/`.
+- **Adaptation au banc** (le banc n'a pas 8 × 0,5 s par enregistrement) : le vecteur d'un enregistrement est la moyenne du CNN sur toutes ses fenêtres, comme dans TR.
+- **Lecture principale** :
+  - sonde LODO stricte `train.probe` de TR, 10 cibles × 3 graines, strict transductif ;
+  - critère : TR-J16M bat TR-DEVJ6 (borne basse > 0, bootstrap apparié par surface, 2 000 tirages) ;
+  - rapportés aussi : contre TR-RAND et TR-CLAP, puis par cible, avec les téléphones séparés des 7 autres cibles.
+- **Analyse par nombre de fenêtres** (sans réentraînement, encodeurs TR-J16M, TR-DEVJ6 et TR-RAND) :
+  - pour K ∈ {1, 2, 4, 8}, le vecteur d'enregistrement est la moyenne de K fenêtres tirées une fois avec la graine 0, le même sous-ensemble pour tous les encodeurs ;
+  - seuls les enregistrements ayant au moins K fenêtres sont gardés, pour les sources comme pour la cible ;
+  - une cible n'est comptée pour un K que si **tous** ses enregistrements ont au moins K fenêtres. Les cibles exclues sont listées pour chaque K ;
+  - on rapporte le Macro sur les cibles comptées, et TR-J16M contre TR-DEVJ6 pour chaque K (bootstrap apparié). La courbe selon K montre l'effet de l'agrégation à l'inférence, séparé de l'entraînement.
+- **Désormais**, chaque expérience sauvegarde ses poids ET ses représentations.
