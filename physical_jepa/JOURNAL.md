@@ -289,3 +289,46 @@ Retrieval à 3 candidats (hasard 0,333). 10 rotations × 3 graines, 60 cellules 
 - **Jumelles** : le 0,90 porte sur des jumelles **vues à l'entraînement**. Ce n'est pas une preuve de généralisation. Le jeu reste identifiable à 97 % depuis les représentations (sonde du jeu 0,971).
 - **Avis de Léo, noté** : il y a une preuve d'invariance entre personnes (J6-Dev), mais aucune preuve convaincante qu'elle se transmette entre dispositifs. La prochaine expérience doit caractériser cette frontière.
 - 16/12 17:50 EST : TR pré-enregistré dans plan.md (transfert entre dispositifs d'encodeurs gelés, RAND, DEVSUP, DEVJ6, J15 et CLAP), avant tout run.
+
+## 17/12 00:15 UTC : TR (transfert entre dispositifs, encodeurs gelés, sonde LODO stricte), `results/physical_jepa/lodo/TR-*`
+
+**Bacc strict transductif par cible, moyenne de 3 graines** :
+
+| Cible | RAND | DEVSUP | DEVJ6 | J15 | CLAP gelé |
+|---|---|---|---|---|---|
+| Cluster | 26,9 | 34,0 | 31,5 | 27,2 | 27,6 |
+| Freesound | 38,0 | 39,7 | 42,8 | 44,7 | 47,4 |
+| Greatest Hits | 28,7 | 32,9 | 33,9 | 33,9 | 32,5 |
+| LMT108 | 47,5 | 38,9 | 43,1 | 52,9 | 41,4 |
+| LMT69 | 44,1 | 36,2 | 40,4 | 39,3 | 44,5 |
+| SENS3 | 13,7 | 23,8 | 25,8 | 25,7 | 23,8 |
+| TUM | 25,3 | 25,6 | 33,4 | 39,2 | 29,8 |
+| **Moyenne des 7 non-téléphones** | 32,0 | 33,0 | **35,8** | **37,5** | 35,3 |
+| Phone pilot | 55,2 | 59,4 | 47,9 | 67,4 | 69,8 |
+| Phone F | 48,5 | 30,4 | 43,3 | 24,6 | 38,4 |
+| Colleague phone | 55,1 | 58,3 | 37,5 | 45,6 | 71,5 |
+| **Moyenne des téléphones** | 52,9 | 49,4 | 42,9 | 45,8 | **59,9** |
+| **Macro (10)** | 0,383 | 0,379 | 0,380 | 0,400 | 0,427 |
+
+- **Critère pré-enregistré (DEVJ6 bat RAND ET DEVSUP, Macro 10 cibles) : ÉCHEC.**
+  - Contre RAND : −0,004 [−0,043 ; 0,033].
+  - Contre DEVSUP : 0,000 [−0,026 ; 0,025].
+- **Rapportés** :
+  - CLAP gelé bat DEVJ6 : +0,047 [0,018 ; 0,080] ;
+  - J15 contre DEVJ6 : +0,021 (non significatif) ;
+  - aucun bras n'atteint L0 (zéro-shot texte, 0,50).
+- **Séparation téléphones / autres** (demandée par Léo pour la lecture, pas un critère).
+  - Bootstrap par surface de chaque cible, 300 tirages seulement, donc des intervalles indicatifs.
+  - **7 non-téléphones** :
+    - DEVJ6 − RAND : +3,8 [1,4 ; 6,4] ;
+    - DEVJ6 − DEVSUP : +2,8 [0,8 ; 5,0] ;
+    - J15 − DEVJ6 : +1,7 [−0,4 ; 4,2] ;
+    - CLAP − DEVJ6 : −0,5 [−3,4 ; 2,6].
+  - **Téléphones** :
+    - DEVJ6 − RAND : −10,0 [−22,4 ; 1,9] ;
+    - CLAP − DEVJ6 : +17,0 [9,8 ; 26,1].
+- **Lecture** :
+  - sur les dispositifs de laboratoire et Freesound, l'invariance entre personnes apprise sur Devillard transfère un peu (+3 à +4 points sur un CNN aléatoire et sur la supervision Devillard). Elle atteint le niveau de CLAP gelé ;
+  - sur les téléphones, elle ne transfère pas : elle fait pire que l'aléatoire, et CLAP domine ;
+  - le résultat global est nul parce que les téléphones annulent le gain.
+  - Comme la séparation n'est pas le critère pré-enregistré, c'est une **piste**, pas une preuve.
