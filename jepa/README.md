@@ -21,6 +21,5 @@ representation spread out.
 - `RETRAIN = True` reruns the full protocol (about 1 h per notebook).
 - Notebook 3 starts from encoders trained on Devillard and from the benchmark windows. Its full pipeline is on the `physical-lejepa` branch.
 
-**Full report.** It covers every pre-registered test, the failures and the limits:
-[BILAN.md on the `physical-lejepa` branch](https://github.com/leopoldch/hear-you-scrape/blob/physical-lejepa/physical_jepa/BILAN.md).
-The plan with all thresholds written before the runs is in `physical_jepa/plan.md` on the same branch.
+The plan, with all thresholds written before the runs, and the journal of every test are in `physical_jepa/` on the
+`physical-lejepa` branch.
