@@ -584,3 +584,47 @@ Chaque point est pré-enregistré ci-dessous avant son run.
   - J16M − DEVJ6 pour chaque K (bootstrap apparié `summary.py`) ;
   - la pente K = 8 − K = 1 pour chaque encodeur.
 - **Remplace** l'analyse du 17/12 08:00, où la population changeait avec K.
+
+### Clôture (décision de Léo du 17/12 12:54 UTC)
+J17b, J16-mean + J13a (J18) et AJ2 (option a comprise) sont **fermés**. Ils ne seront pas lancés.
+
+### RX : la tâche J12 reproduite sur les autres jeux, encodeurs gelés, SANS aucun entraînement (décision de Léo du 17/12 12:54 UTC), avant tout calcul
+
+- **But** : séparer l'effet du dispositif de celui de la tâche. Le LODO demande la famille, Devillard demande de retrouver une texture parmi des textures inconnues. Deux hypothèses :
+  - **(a)** la représentation de texture JEPA se transfère, mais elle ne suffit pas pour la famille ;
+  - **(b)** la représentation est propre au dispositif.
+- **Tâche** : retrieval à 3 candidats, la tâche J12 transposée.
+  - Une requête est un enregistrement d'une surface s.
+  - Les candidats sont 3 surfaces, s et 2 autres surfaces du même jeu, chacune représentée par **un autre** enregistrement (essai ou prise différent).
+  - Réponse = le candidat le plus proche en cosinus. Hasard : 1/3.
+- **Vecteur d'enregistrement** : moyenne des vecteurs de ses fenêtres, normalisée L2.
+  - Exception, J17a : MLP([μ, σ]) calculé sur toutes les fenêtres de l'enregistrement, avec σ = 0 s'il n'a qu'une fenêtre.
+- **Épisodes** : identiques pour tous les encodeurs.
+  - Pour chaque jeu, on garde les surfaces ayant au moins 2 enregistrements.
+  - 3 000 épisodes tirés avec la graine 0. Un épisode = 3 surfaces distinctes, une surface requête parmi les 3, un enregistrement requête, et pour chaque surface un enregistrement candidat différent de la requête.
+- **Jeux** :
+  - Cluster, LMT108, LMT69, SENS3, TUM, Greatest Hits (surfaces à au moins 2 enregistrements), Phone F, Phone pilot (même objet, autre outil ou autre prise) ;
+  - exclus faute de 2 enregistrements par surface : Colleague phone et Freesound.
+- **Test entre dispositifs, séparé** : les 20 jumelles LMT69 ↔ LMT108.
+  - La requête est un enregistrement LMT69 d'une jumelle. Les candidats sont 3 jumelles, chacune représentée par un enregistrement LMT108. L'autre sens est aussi calculé.
+  - 3 000 épisodes par sens.
+- **Encodeurs** (poids ou représentations sauvegardés seulement, 3 graines) :
+  - **RAND** (TR-RAND) ;
+  - **DEVJ6** (TR-DEVJ6) ;
+  - **DEVSUP** (TR-DEVSUP) ;
+  - **J16M** (TR-J16M) ;
+  - **J17a** : il n'existe pas d'encodeur J17a entraîné sur tout Devillard. On prend les modèles de la rotation 0 (graines 0 à 2, entraînés sur 8 personnes et 7 textures), sans réentraînement ;
+  - **CLAP** gelé (H.X), déterministe, une seule valeur ;
+  - **J15** : non calculable. Ses poids n'ont pas été sauvegardés, les encodeurs J15 étaient entraînés par pli LODO, et un ré-entraînement est exclu. J15 est noté absent.
+- **Score** : top-1 par jeu (moyenne des 3 graines), puis la **moyenne non pondérée sur les 8 jeux**.
+- **Intervalles** : bootstrap apparié, 2 000 tirages. Dans chaque jeu, on rééchantillonne les surfaces requêtes, avec le même tirage pour les bras comparés.
+- **Critère principal (a contre b)** :
+  - **(a) est soutenue** si DEVJ6 **ou** J16M bat RAND sur la moyenne des 8 jeux (borne basse de l'écart > 0) ;
+  - **sinon (b)**.
+  - Jeu par jeu, chaque écart contre RAND est rapporté avec son intervalle (borne basse > 0 = gain sur ce jeu).
+- **Rapportés** :
+  - DEVSUP, J17a et CLAP contre RAND ;
+  - J16M contre DEVJ6 ;
+  - les jumelles LMT69 ↔ LMT108 ;
+  - la moyenne hors téléphones (6 jeux) et les téléphones à part : ils n'ont que 4 et 5 surfaces, donc des intervalles larges.
+- **Sauvegardes** : représentations d'enregistrement par encodeur et graine, et tableau des épisodes.
