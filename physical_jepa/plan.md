@@ -510,3 +510,25 @@ Chaque point est pré-enregistré ci-dessous avant son run.
 - **Critère** (« le gain de J16-mean vient de l'agrégation, pas du budget ») : J16-mean bat J12-J6-512, borne basse > 0 (bootstrap apparié sur les 60 cellules, 2 000 tirages).
 - **Rapporté aussi** : J12-J6-512 contre J12-J6 (effet du budget seul).
 - **Règle de lecture** : si J16-mean ne bat pas J6-512, le gain de J16 est attribué au budget, et les points 3 et 4 sont à rediscuter avec Léo avant tout lancement.
+
+### J18 (point 3) : J16-mean + paires proches de J13a, avant tout run (écrit pendant J6-512, sans résultat de J6-512 lu)
+
+- **Séquences** : celles de J16 (8 fenêtres consécutives parmi les 16 d'un essai). La condition d'une séquence est la moyenne de v et F de ses 8 fenêtres, standardisés par personne comme dans J13. Les séquences avec |v̄| > 3 ou |F̄| > 3 sont écartées.
+- **Paires** : ancre = (essai, début) au hasard. Les candidats sont les séquences de la même texture issues d'un autre essai, avec la distance d = |Δv̄| + |ΔF̄| + 1[personne différente]. On tire j uniformément parmi les 25 % les plus proches (comme J13a, la même personne est donc permise).
+- **Le reste** est identique à J16-mean : E1, moyenne, projecteur, LeJEPA, 32 paires de séquences par pas, 3 000 pas, graines 0 à 2.
+- **Évaluations** : protocole J12 (principal) et protocole J6-Dev.
+- **Critère** : J18 bat J16-mean (borne basse > 0, protocole J12).
+- **Transfert** (si le point 2 est validé) : 3 encodeurs sur tout Devillard, même sonde.
+
+### J17a et J17b (point 4) : Distributional JEPA, avant tout run
+
+- **Locaux** : z_i = E1(fenêtre i), i = 1 à 8, dans une séquence de J16.
+- **J17a** : z = MLP([μ, σ]), avec μ et σ la moyenne et l'écart-type par dimension sur les 8 fenêtres (512 → 512 → 256, GELU).
+- **J17b** : z = MLP([μ, σ, q10, q50, q90]), quantiles par dimension (1 280 → 512 → 256).
+- **Paires, perte, budget et évaluation** : identiques à J16-mean (autre personne, même texture). Le vecteur d'essai est la moyenne des sorties des deux demi-essais.
+- **Critères** (protocole J12) :
+  - J17a bat J16-mean (borne basse > 0) ;
+  - J17b bat J17a (borne basse > 0).
+- **Contrôle « les fluctuations encodent le geste »** : sur les personnes tenues à l'écart de chaque rotation, une ridge (validation croisée par personne) prédit v̄ et F̄ de chaque séquence depuis la représentation finale z. On rapporte R² pour J16-mean, J17a et J17b.
+  - Si un bras J17 bat J16-mean ET que son R² geste dépasse celui de J16-mean de plus de 0,05, le gain est signalé comme **possiblement dû au geste**, pas à la matière.
+- **Transfert** (si le point 2 est validé) : 3 encodeurs par bras sur tout Devillard. Sur le banc, μ et σ sont calculés sur toutes les fenêtres de l'enregistrement, et l'écart-type n'est pas défini pour Greatest Hits (1 fenêtre) : on prend σ = 0, limite déclarée.
