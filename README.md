@@ -16,7 +16,11 @@ on a recording setup the model has never seen.
 4. Material family on a dataset never seen, with no label (10 datasets, leave one out): CLAP compared with sentences
    gives 0.502 (chance 0.25). The best fine-tuned CLAP gives 0.528, but its gain (+0.026 [-0.006, 0.057]) is not
    significant.
-5. Limit: the JEPA encoder does not learn the family, even inside one device (+0.009 [-0.004, 0.022] over a random CNN).
+5. Known setup: new surfaces of a setup already seen in training (Cluster) reach about 0.74 with sound and vibration
+   (chance 0.25).
+6. A few labels: two labeled surfaces per family on the new setup give 0.64 [0.54, 0.76] on a locked test (HaTT,
+   chance 0.25).
+7. Limit: the JEPA encoder does not learn the family, even inside one device (+0.009 [-0.004, 0.022] over a random CNN).
 
 Scores are top-1 or balanced accuracy on surfaces, people or datasets never used for training. Intervals are 95 %
 paired bootstraps. Each threshold was written down before the run.
@@ -35,10 +39,6 @@ It does not learn the **material family**, even inside one device:
 - **Matching across devices.** Finding the same material recorded by another device (LMT69 vs LMT108) stays near chance.
 
 ![Family on a dataset never seen, per dataset](docs/lodo_per_target.png)
-
-Earlier results on `main` ([RESULTS.md](RESULTS.md)):
-- **Known setup:** new surfaces of a setup already seen in training reach about 0.74.
-- **A few labels:** two labeled surfaces per family on the new setup give 0.64 on a locked test.
 
 ## Where things are
 
