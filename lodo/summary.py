@@ -24,8 +24,10 @@ def answers(method):
 
 
 def metrics(per_target):
-    return {"Macro": np.mean([per_target[t] for t in TARGETS]), "Hard": np.mean([per_target[t] for t in HARD]),
-            "Public-6": np.mean([per_target[t] for t in PUBLIC]), "Worst": min(per_target[t] for t in TARGETS)}
+    # restricted to the targets of the comparison (an arm with a non-computable target, e.g. AJ2 without Cluster)
+    hard, public = [t for t in HARD if t in TARGETS], [t for t in PUBLIC if t in TARGETS]
+    return {"Macro": np.mean([per_target[t] for t in TARGETS]), "Hard": np.mean([per_target[t] for t in hard]),
+            "Public-6": np.mean([per_target[t] for t in public]), "Worst": min(per_target[t] for t in TARGETS)}
 
 
 def score(table, column):
