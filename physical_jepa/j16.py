@@ -71,7 +71,7 @@ def sampler(allowed, rng):
     return draw
 
 
-def train(arm, allowed, seed, steps=3000, batch=32):
+def train(arm, allowed, seed, steps=3000, batch=32, return_net=False):
     torch.manual_seed(seed)
     draw = sampler(allowed, np.random.default_rng(seed + 100))
     net, proj, sigreg = Hier(arm == "J16").to(device), CNN.projector().to(device), H.SlicedEppsPulley().to(device)
@@ -101,7 +101,7 @@ def train(arm, allowed, seed, steps=3000, batch=32):
             for t, vec in zip(ts, v):
                 Z[SEQ[t]] = vec  # every window of the trial carries the trial vector (trial means are then exact)
     assert np.isfinite(Z).all()
-    return Z
+    return (Z, net) if return_net else Z
 
 
 def run():
