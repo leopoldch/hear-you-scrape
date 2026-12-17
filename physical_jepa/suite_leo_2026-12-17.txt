@@ -1,0 +1,90 @@
+Je miserais clairement sur J16-mean. Et après avoir vérifié les résultats individuels sur GitHub, je suis un peu plus optimiste qu’hier.
+
+1. J16 est plus intéressant qu’il n’y paraît
+
+J’ai recalculé les gains de J16-mean contre J6 à partir des 60 fichiers de prédictions⁠￼.
+
+Comparaison	Résultat
+Rotations améliorées	10/10
+Personnes améliorées en moyenne	10/10
+Textures améliorées en moyenne	10/10
+Gain moyen	+6,27 points
+IC95 % publié	[+3,93 ; +8,62]
+
+Le gain est remarquablement homogène. Ces observations ne sont toutefois pas statistiquement indépendantes.
+
+Et surtout, sur des personnes et des textures inconnues :
+
+Modèle	Retrieval Top-1
+Hasard	33,3 %
+CNN aléatoire	55,6 %
+J6	64,2 %
+Supervision directe	65,3 %
+Transformer temporel	64,4 %
+J16-mean	70,4 %
+
+C’est votre meilleur résultat sur cette tâche.
+
+2. Mon interprétation : la matière est une propriété statistique
+
+Je pense que vous avez potentiellement découvert quelque chose d’intéressant.
+
+Une fenêtre de 0,5 seconde contient énormément d’information spécifique au geste instantané. En moyennant plusieurs observations, on pourrait atténuer ces fluctuations et conserver la structure acoustique persistante.
+
+z_i=z_{\text{surface}}+\epsilon_{\text{geste},i}
+
+\bar z=\frac{1}{K}\sum_{i=1}^{K}z_i
+
+Si les perturbations sont indépendantes et centrées, leur variance est divisée par K.
+
+Cela expliquerait pourquoi une simple moyenne pourrait être préférable à un Transformer qui cherche à modéliser précisément la dynamique temporelle. C’est une hypothèse à vérifier.
+
+3. Ma nouvelle idée : Distributional JEPA
+
+Au lieu d’apprendre uniquement la représentation moyenne d’une surface, apprendre la distribution des observations acoustiques qu’elle produit.
+
+Deux matériaux peuvent avoir une réponse moyenne similaire, mais des fluctuations très différentes.
+
+Pour chaque séquence de huit fenêtres :
+
+\mu=\frac1K\sum_i z_i
+
+\sigma=\sqrt{\frac1K\sum_i(z_i-\mu)^2}
+
+Puis :
+
+z_{\text{surface}}=\operatorname{MLP}([\mu,\sigma])
+
+On applique ensuite exactement la même loss LeJEPA entre deux personnes explorant la même surface.
+
+Variante	Représentation
+J16-mean	Moyenne
+J17a	Moyenne + écart-type
+J17b	Moyenne + écart-type + quantiles
+
+C’est très peu coûteux par rapport à un Transformer. En revanche, les fluctuations pourraient aussi encoder le geste : le contrôle expérimental reste essentiel.
+
+4. AJ2 : une contribution scientifique à conserver
+
+Je ne relancerais aucun entraînement AJ.
+
+En revanche, je demanderais un dernier contrôle peu coûteux sur les représentations sauvegardées : un modèle additif non linéaire.
+
+\hat z_B=f(z_A)+g(u_A,u_B)
+
+Cela permettrait de distinguer un simple effet non linéaire de l’action d’une véritable interaction entre surface et geste.
+
+Le résultat actuel reste intéressant : apprendre à prédire les conséquences d’une action ne garantit pas une représentation transférable entre dispositifs.
+
+5. Ma décision avec le budget restant
+
+Priorité	Expérience	Décision
+1	J6 avec 512 fenêtres par pas	✅ Indispensable
+2	J16-mean transfert sur les 10 dispositifs	✅ Indispensable
+3	J16-mean + paires proches J13a	✅ Si budget
+4	J17a — Distributional JEPA	✅ Si budget
+5	Autres AJ	❌ Arrêt
+
+Je donnerais même la priorité au transfert de J16-mean avant de le combiner avec J13a. C’est votre objectif initial, et on doit savoir rapidement si cette amélioration dépasse Devillard.
+
+Si J16-mean améliore également le transfert inter-dispositifs, vous aurez une histoire scientifique particulièrement élégante : pour apprendre la matière, il serait plus utile d’agréger plusieurs observations de l’interaction que d’en prédire précisément la dynamique.

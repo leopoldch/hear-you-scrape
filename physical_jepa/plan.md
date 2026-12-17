@@ -491,3 +491,22 @@ Elle remplace l'ancien J12 (« combinaison »), qui n'est pas lancé. Ordre : J1
 **Arrêt** : si la vérification 1 échoue, ou si AJ2 ne bat pas l'identité ou l'additif, on l'écrit et on ferme, sans relancer avec d'autres réglages.
 
 **Non testés, faute de budget** : les tailles Tiny, Small et Base du Transformer, la variante avec arrêt de gradient, l'accéléromètre.
+
+## Ajout daté du 17/12/2026, 08:00 UTC : suite de Léo (`physical_jepa/suite_leo_2026-12-17.txt`), avant tout run
+
+Ordre de Léo :
+1. J6 à 512 fenêtres par pas ;
+2. transfert de J16-mean sur les 10 dispositifs ;
+3. si le budget le permet, J16-mean + paires proches J13a ;
+4. si le budget le permet, J17a et J17b (Distributional JEPA) ;
+5. un contrôle additif non linéaire pour AJ2, sans nouvel entraînement AJ.
+
+Chaque point est pré-enregistré ci-dessous avant son run.
+
+### J6-512 : J6 à budget égal à J16-mean (point 1)
+
+- **Bras J12-J6-512** : exactement J12-J6 (Dev-J5, même texture et autre personne, E1, perte LeJEPA, 3 000 pas), mais 256 paires par pas, soit **512 fenêtres**, comme J16-mean (32 paires de séquences de 8).
+- **Protocole J12** : 10 rotations × 3 graines, retrieval à 3 candidats, vecteur d'essai = moyenne des 16 fenêtres (identique pour J16-mean).
+- **Critère** (« le gain de J16-mean vient de l'agrégation, pas du budget ») : J16-mean bat J12-J6-512, borne basse > 0 (bootstrap apparié sur les 60 cellules, 2 000 tirages).
+- **Rapporté aussi** : J12-J6-512 contre J12-J6 (effet du budget seul).
+- **Règle de lecture** : si J16-mean ne bat pas J6-512, le gain de J16 est attribué au budget, et les points 3 et 4 sont à rediscuter avec Léo avant tout lancement.
