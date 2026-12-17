@@ -332,3 +332,24 @@ Retrieval à 3 candidats (hasard 0,333). 10 rotations × 3 graines, 60 cellules 
   - sur les téléphones, elle ne transfère pas : elle fait pire que l'aléatoire, et CLAP domine ;
   - le résultat global est nul parce que les téléphones annulent le gain.
   - Comme la séparation n'est pas le critère pré-enregistré, c'est une **piste**, pas une preuve.
+
+## 17/12 03:10 UTC : J13 (paires selon la distance des conditions, Devillard), `results/physical_jepa/j13/`
+
+| Bras | Protocole J12, top-1 (nouvelles personnes et textures, hasard 0,333) | Rang | Protocole J6-Dev, bacc |
+|---|---|---|---|
+| J13a proches (25 % les plus proches, 65 % d'autres personnes) | **0,675** | 21,2 | 0,686 |
+| J13b aléatoires | 0,630 | 21,2 | 0,675 |
+| J13c très différentes (25 % les plus éloignées, 98 % d'autres personnes) | 0,629 | 21,9 | 0,691 |
+| J13d difficulté croissante | 0,661 | 22,0 | **0,699** |
+| SUP (J12) | 0,653 | 14,9 | (0,711) |
+
+- **Hypothèse de Léo (J13c bat J13a) : ÉCHEC, et l'effet va dans le sens inverse.** J13c − J13a : −0,046 [−0,074 ; −0,020]. Les paires proches généralisent **mieux** aux nouvelles textures.
+- **Rapportés** :
+  - J13c contre J13b : −0,001 [−0,018 ; 0,015] ;
+  - **J13d contre J13b : +0,031 [0,015 ; 0,047]**, la difficulté croissante bat le tirage aléatoire ;
+  - contre la supervision : J13a +0,022 [−0,033 ; 0,080], J13d +0,007, tous deux non significatifs.
+- **Lecture** :
+  - sur des textures nouvelles, des paires faciles (conditions proches, y compris de la même personne) donnent la meilleure représentation (0,675). C'est la meilleure valeur du protocole J12 jusqu'ici, mais elle ne bat pas la supervision de façon significative ;
+  - des paires trop différentes n'aident pas ;
+  - un programme du facile au difficile est meilleur que le hasard ;
+  - sur les textures connues (J6-Dev), tous les bras se valent (0,68 à 0,70).
